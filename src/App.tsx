@@ -1,7 +1,10 @@
 import { useState } from 'react'
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import './App.css'
-import LoginPage from './pages/LoginPage'
+import LoginPage from './pages/login/LoginPage'
+import PasswordReset from './pages/passwordRestart/PasswordRestart'
+import CreateUser from './pages/CreateUser/CreateUser'
+import MenuPrincipal from './pages/MenuPrincipal/MenuPrincipal';
 
 function App() {
   const [count, setCount] = useState(0)
@@ -10,6 +13,9 @@ function App() {
     <BrowserRouter>
     <Routes>
       <Route path="/login" element={<LoginPage />} />
+      <Route path="/reset" element={<PasswordReset/>} />
+      <Route path="/register" element={<CreateUser/>}/>
+      <Route path="/home" element={<MenuPrincipal/>}/>
     </Routes>
     </BrowserRouter>
 
