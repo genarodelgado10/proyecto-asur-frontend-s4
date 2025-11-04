@@ -6,7 +6,7 @@ import PasswordReset from './pages/passwordRestart/PasswordRestart'
 import CreateUser from './pages/CreateUser/CreateUser'
 import MenuPrincipal from './pages/MenuPrincipal/MenuPrincipal';
 import Created from './pages/CreateUser/Created';
-import NewSocio from './pages/CreateUser/NewSocio';
+// import NewSocio from './pages/CreateUser/NewSocio';
 
 function App() {
 
@@ -18,7 +18,6 @@ function App() {
       <Route path="/register" element={<CreateUser/>}/>
       <Route path="/home" element={<MenuPrincipal/>}/>
       <Route path="/register/finish" element={<Created />}/>
-      <Route path="/register/socio" element={<NewSocio/>}/>
     </Routes>
     </BrowserRouter>
 

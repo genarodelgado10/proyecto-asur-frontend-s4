@@ -1,5 +1,5 @@
 import {useState} from "react";
-import "./CreateUser.css";
+import styles from "./CreateUser.module.css";
 import {useNavigate} from "react-router-dom";
 export default function CreateUser(){
     const navigate = useNavigate();
@@ -86,18 +86,18 @@ export default function CreateUser(){
                 <input type="text" placeholder="Primer Apellido" value={priApe} onChange={(e) => setPriApe(e.target.value)} required></input>
                 <input type="text" placeholder="Segundo Apellido" value={segApe} onChange={(e) => setSegApe(e.target.value)} required></input>
 
-                <div id="documento">
-                    <select id="documentype" onChange={(e) => setTipDoc(e.target.value)}>
+                <div id={styles.documento}>
+                    <select id={styles.documentype} onChange={(e) => setTipDoc(e.target.value)}>
                         <option value="ERROR">Tipo de Documento</option>
                         <option value="CI">CI</option>
                         <option value="DNI">DNI</option>
                         <option value="PASAPORTE">Pasaporte</option>
                         <option value="OTRO">Otro</option>
                     </select>
-                    <input type="text" id="nrodocumento" placeholder="Documento" value={doc} onChange={(e) => setDoc(e.target.value)} required></input>
+                    <input type="text" id={styles.nrodocumento} placeholder="Documento" value={doc} onChange={(e) => setDoc(e.target.value)} required></input>
                 </div>
 
-                <input type="date" id="fechaNac" value={fechNac} onChange={(e) => setFechNac(e.target.value)} ></input>
+                <input type="date" id={styles.fechaNac} value={fechNac} onChange={(e) => setFechNac(e.target.value)} ></input>
                 <input type="text" placeholder="Pais" value={pais} onChange={(e) => setPais(e.target.value)} required></input>
                 <input type="text" placeholder="Departamento" value={departamento} onChange={(e) => setDepartamento(e.target.value)} required></input>
                 <input type="text" placeholder="Ciudad" value={ciudad} onChange={(e) => setCiudad(e.target.value)} required></input>
@@ -105,7 +105,7 @@ export default function CreateUser(){
                 <input type="text" placeholder="Numero de puerta" value={nroPuert} onChange={(e) => setNroPuert(e.target.value)} required></input>
                 <input type="text" placeholder="Codigo postal" value={codPost} onChange={(e) => setCodPost(e.target.value)} required></input>
 
-                <select id="tipousuario" onChange={(e) => setTipoUsuario(e.target.value)}>
+                <select id={styles.tipousuario} onChange={(e) => setTipoUsuario(e.target.value)}>
                     <option value="ERROR">Tipo de usuario</option>
                     <option value="NO_SOCIO">No Socio</option>
                     <option value="SOCIO">Socio</option>
