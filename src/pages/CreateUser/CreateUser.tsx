@@ -8,7 +8,7 @@ export default function CreateUser(){
     const [segNom, setSegNom]= useState("");
     const [priApe, setPriApe]= useState("");
     const [segApe, setSegApe]= useState("");
-    const [tipDoc, setTipDoc]= useState("");
+    const [tipDoc, setTipDoc]= useState("ERROR");
     const [doc, setDoc] = useState("");
     const [fechNac, setFechNac] = useState("");
     const [pais, setPais] = useState("");
@@ -17,7 +17,7 @@ export default function CreateUser(){
     const [cal, setCal] = useState("");
     const [nroPuert, setNroPuert] = useState("");
     const [codPost, setCodPost] = useState("");
-    const [tipousuario, setTipoUsuario] = useState("");
+    const [tipousuario, setTipoUsuario] = useState("ERROR");
     const [email, setEmail] = useState("");
     const [contra, setContra] = useState("");
     
@@ -47,6 +47,12 @@ export default function CreateUser(){
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
+        setError("");
+        if(tipDoc === "ERROR"){
+            setError("Tipo de documento erroneo");
+        } else if(tipousuario === "ERROR"){
+            setError("Tipo de usuario erroneo");
+        } else {
         try{
             const response = await fetch("http://localhost:8080/usuarios/crear", {
                 method: "POST",
@@ -66,6 +72,8 @@ export default function CreateUser(){
             console.log(err);
             setError("Error inesperado");
         }
+        }
+        
     }
 
     return(
@@ -83,8 +91,8 @@ export default function CreateUser(){
                         <option value="ERROR">Tipo de Documento</option>
                         <option value="CI">CI</option>
                         <option value="DNI">DNI</option>
-                        <option value="Pasaporte">Pasaporte</option>
-                        <option value="Otro">Otro</option>
+                        <option value="PASAPORTE">Pasaporte</option>
+                        <option value="OTRO">Otro</option>
                     </select>
                     <input type="text" id="nrodocumento" placeholder="Documento" value={doc} onChange={(e) => setDoc(e.target.value)} required></input>
                 </div>
@@ -98,7 +106,7 @@ export default function CreateUser(){
                 <input type="text" placeholder="Codigo postal" value={codPost} onChange={(e) => setCodPost(e.target.value)} required></input>
 
                 <select id="tipousuario" onChange={(e) => setTipoUsuario(e.target.value)}>
-                    <option value="">Tipo de usuario</option>
+                    <option value="ERROR">Tipo de usuario</option>
                     <option value="NO_SOCIO">No Socio</option>
                     <option value="SOCIO">Socio</option>
                 </select>
