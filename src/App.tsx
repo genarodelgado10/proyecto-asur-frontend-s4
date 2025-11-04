@@ -1,12 +1,25 @@
 import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 import './App.css'
+import LoginPage from './pages/login/LoginPage'
+import PasswordReset from './pages/passwordRestart/PasswordRestart'
+import CreateUser from './pages/CreateUser/CreateUser'
+import MenuPrincipal from './pages/MenuPrincipal/MenuPrincipal';
 
 function App() {
   const [count, setCount] = useState(0)
 
   return (
+    <BrowserRouter>
+    <Routes>
+      <Route path="/login" element={<LoginPage />} />
+      <Route path="/reset" element={<PasswordReset/>} />
+      <Route path="/register" element={<CreateUser/>}/>
+      <Route path="/home" element={<MenuPrincipal/>}/>
+    </Routes>
+    </BrowserRouter>
+
+    /*
     <>
       <div>
         <a href="https://vite.dev" target="_blank">
@@ -29,6 +42,7 @@ function App() {
         Click on the Vite and React logos to learn more
       </p>
     </>
+    */
   )
 }
 
