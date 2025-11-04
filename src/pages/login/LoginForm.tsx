@@ -52,7 +52,7 @@ export default function LoginForm(){
         <input type="password" className="password" placeholder="Contraseña" value={passwordd} onChange={(e) => setPassword(e.target.value)} required></input>
         <button type="submit">Ingresar</button>
         {error && <p style={{ color: "red" }}>{error}</p>}
-        <a href="/reset"><p>¿Has olvidado tu contraseña?</p></a>
+        <a href="/reset/ingresar"><p>¿Has olvidado tu contraseña?</p></a>
         <a href="/register"><p>Crear usuario</p></a>
     </form>
     )
