@@ -1,0 +1,30 @@
+input{
+    height: 30px;
+    width: 250px;
+    font-size: 15px;
+    display: block;
+    margin: 0 auto;
+    margin-bottom: 15px;
+    text-align: center;
+    border-radius: 5px;
+    border: none;
+    background-color: #232323;
+}
+img{
+    filter: drop-shadow(0 8px 10px rgba(0,0,0,0.3))
+}
+p{
+    color: white;
+}
+div{
+    background-color: #181818;
+    border-radius: 15px;
+    width: 500px;
+}
+a{
+    text-decoration: underline;
+    color:white;
+}
+a:hover{
+    text-decoration-color: #999999;
+}
