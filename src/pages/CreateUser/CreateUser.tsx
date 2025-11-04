@@ -1,5 +1,118 @@
+import {useState} from "react";
+import "./CreateUser.css";
+import {useNavigate} from "react-router-dom";
 export default function CreateUser(){
+    const navigate = useNavigate();
+    const [error, setError] = useState("");
+    const [priNom, setPriNom]= useState("");
+    const [segNom, setSegNom]= useState("");
+    const [priApe, setPriApe]= useState("");
+    const [segApe, setSegApe]= useState("");
+    const [tipDoc, setTipDoc]= useState("");
+    const [doc, setDoc] = useState("");
+    const [fechNac, setFechNac] = useState("");
+    const [pais, setPais] = useState("");
+    const [departamento, setDepartamento] = useState("");
+    const [ciudad, setCiudad] = useState("");
+    const [cal, setCal] = useState("");
+    const [nroPuert, setNroPuert] = useState("");
+    const [codPost, setCodPost] = useState("");
+    const [tipousuario, setTipoUsuario] = useState("");
+    const [email, setEmail] = useState("");
+    const [contra, setContra] = useState("");
+    
+
+    const usuario = {
+        priNombre: priNom,
+        segNombre: segNom,
+        priApellido: priApe,
+        segApellido: segApe,
+        tipoDocumento: tipDoc,
+        documento: doc,
+        fechaNacimiento: fechNac,
+        id_pais: pais,
+        id_departamento: departamento,
+        id_ciudad: ciudad,
+        calle: cal,
+        nroPuerta: nroPuert,
+        codPostal: codPost,
+        tipoUsuario: tipousuario,
+        correo: email,
+        password: contra
+    }
+
+    const handleReturn = ()=>{
+        navigate("/login");
+    }
+
+    const handleSubmit = async (e: React.FormEvent) => {
+        e.preventDefault();
+        try{
+            const response = await fetch("http://localhost:8080/usuarios/crear", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(usuario)
+            });
+            const data = await response.json();
+            if(data.statusCode){
+                setError(data.message);
+            } else {
+                setError("");
+                navigate("/register/finish");
+            }
+        } catch(err){
+            console.log(err);
+            setError("Error inesperado");
+        }
+    }
+
     return(
-        <h1>Esto es CreateUser</h1>
+        <div className="createUser">
+            <img src="/android-chrome-512x512.png" id="logo"/>
+            <h1>Registro de Usuario</h1>
+            <form onSubmit={handleSubmit}>
+                <input type="text" placeholder="Primer Nombre" value={priNom} onChange={(e) => setPriNom(e.target.value)} required></input>
+                <input type="text" placeholder="Segundo Nombre" value={segNom} onChange={(e) => setSegNom(e.target.value)} ></input>
+                <input type="text" placeholder="Primer Apellido" value={priApe} onChange={(e) => setPriApe(e.target.value)} required></input>
+                <input type="text" placeholder="Segundo Apellido" value={segApe} onChange={(e) => setSegApe(e.target.value)} required></input>
+
+                <div id="documento">
+                    <select id="documentype" onChange={(e) => setTipDoc(e.target.value)}>
+                        <option value="ERROR">Tipo de Documento</option>
+                        <option value="CI">CI</option>
+                        <option value="DNI">DNI</option>
+                        <option value="Pasaporte">Pasaporte</option>
+                        <option value="Otro">Otro</option>
+                    </select>
+                    <input type="text" id="nrodocumento" placeholder="Documento" value={doc} onChange={(e) => setDoc(e.target.value)} required></input>
+                </div>
+
+                <input type="date" id="fechaNac" value={fechNac} onChange={(e) => setFechNac(e.target.value)} ></input>
+                <input type="text" placeholder="Pais" value={pais} onChange={(e) => setPais(e.target.value)} required></input>
+                <input type="text" placeholder="Departamento" value={departamento} onChange={(e) => setDepartamento(e.target.value)} required></input>
+                <input type="text" placeholder="Ciudad" value={ciudad} onChange={(e) => setCiudad(e.target.value)} required></input>
+                <input type="text" placeholder="Calle" value={cal} onChange={(e) => setCal(e.target.value)} required></input>
+                <input type="text" placeholder="Numero de puerta" value={nroPuert} onChange={(e) => setNroPuert(e.target.value)} required></input>
+                <input type="text" placeholder="Codigo postal" value={codPost} onChange={(e) => setCodPost(e.target.value)} required></input>
+
+                <select id="tipousuario" onChange={(e) => setTipoUsuario(e.target.value)}>
+                    <option value="">Tipo de usuario</option>
+                    <option value="NO_SOCIO">No Socio</option>
+                    <option value="SOCIO">Socio</option>
+                </select>
+                
+                <input type="email" placeholder="Correo" value={email} onChange={(e) => setEmail(e.target.value)} required></input>
+                <input type="password" placeholder="Contraseña" value={contra} onChange={(e) => setContra(e.target.value)} required></input>
+                {error && <p style={{ color: "red" }}>{error}</p>}
+                <div className="buttonRow">
+                    <button type="submit" className="">Ingresar</button>
+                    <button type="button" onClick={handleReturn} id="return">Volver</button>
+                </div>
+            </form>
+        </div>
+        
+        
     );
 }

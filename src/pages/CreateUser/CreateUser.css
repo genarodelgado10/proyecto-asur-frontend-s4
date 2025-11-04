@@ -1,0 +1,33 @@
+#documentype{
+    height: 30px;
+    font-size: 15px;
+    background-color: #232323;
+    width: 100px;
+    margin: 0 auto;
+    border: none;
+    border-radius: 5px;
+    text-align: center;
+}
+#nrodocumento{
+    width: 102px;
+}
+#documento{
+    display: flex;
+    justify-content: center;
+    margin: 0 auto;
+    width: 300px;
+}
+#fechaNac{
+    font-family: Helvetica,system-ui, Avenir, Helvetica, Arial, sans-serif;
+}
+#tipousuario{
+    height: 30px;
+    font-size: 15px;
+    background-color: #232323;
+    width: 125px;
+    margin: 0 auto;
+    border: none;
+    margin-bottom: 15px;
+    border-radius: 5px;
+    text-align: center;
+}

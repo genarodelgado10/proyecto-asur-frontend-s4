@@ -5,6 +5,7 @@ import LoginPage from './pages/login/LoginPage'
 import PasswordReset from './pages/passwordRestart/PasswordRestart'
 import CreateUser from './pages/CreateUser/CreateUser'
 import MenuPrincipal from './pages/MenuPrincipal/MenuPrincipal';
+import Created from './pages/CreateUser/Created';
 
 function App() {
   const [count, setCount] = useState(0)
@@ -16,6 +17,7 @@ function App() {
       <Route path="/reset" element={<PasswordReset/>} />
       <Route path="/register" element={<CreateUser/>}/>
       <Route path="/home" element={<MenuPrincipal/>}/>
+      <Route path="/register/finish" element={<Created />}/>
     </Routes>
     </BrowserRouter>
 
