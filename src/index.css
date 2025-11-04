@@ -45,9 +45,12 @@ button {
   background-color: #3b3e99;
   cursor: pointer;
   transition: border-color 0.25s;
+  
 }
 button:hover {
   border-color: #646cff;
+  background-color: #404392;
+
 }
 button:focus,
 button:focus-visible {
@@ -65,4 +68,14 @@ button:focus-visible {
   button {
     background-color: #f9f9f9;
   }
+}
+#logo2 {
+  position: absolute; 
+  top: 20px;          
+  left: 30px;    
+  width: 115px;
+  height: auto;          
+}
+#return{
+  background-color: #101010;
 }
