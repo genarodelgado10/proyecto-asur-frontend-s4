@@ -1,7 +1,7 @@
 import {useState} from "react";
 import {useNavigate} from "react-router-dom";
 
-import "./LoginForm.css"
+import styles from "./LoginForm.module.css";
 
 export default function LoginForm(){
     const navigate = useNavigate(); // Hook que permite navegar por routeo
@@ -47,9 +47,9 @@ export default function LoginForm(){
     }
 
     return(
-    <form onSubmit={handleSubmit} className="login-form">
-        <input type="text" className="user" placeholder="Correo" value={email} onChange={(e) => setEmail(e.target.value)} required></input>
-        <input type="password" className="password" placeholder="Contraseña" value={passwordd} onChange={(e) => setPassword(e.target.value)} required></input>
+    <form onSubmit={handleSubmit} className={styles.loginform}>
+        <input type="text" className={styles.user} placeholder="Correo" value={email} onChange={(e) => setEmail(e.target.value)} required></input>
+        <input type="password" className={styles.password} placeholder="Contraseña" value={passwordd} onChange={(e) => setPassword(e.target.value)} required></input>
         <button type="submit">Ingresar</button>
         {error && <p style={{ color: "red" }}>{error}</p>}
         <a href="/reset"><p>¿Has olvidado tu contraseña?</p></a>

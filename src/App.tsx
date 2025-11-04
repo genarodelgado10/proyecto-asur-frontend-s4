@@ -7,7 +7,6 @@ import CreateUser from './pages/CreateUser/CreateUser'
 import MenuPrincipal from './pages/MenuPrincipal/MenuPrincipal';
 
 function App() {
-  const [count, setCount] = useState(0)
 
   return (
     <BrowserRouter>
