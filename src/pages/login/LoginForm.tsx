@@ -24,17 +24,15 @@ export default function LoginForm(){
                 headers: {
                     "Content-Type": "application/json"
                 },
-                body: JSON.stringify(userLogin)
+                body: JSON.stringify(userLogin),
+                credentials: "include"
             });
-            const data = await response.json();
-            //Verifico si lo que me devuelve el backend es un mensaje de error o el token jwt
-            if(data.statusCode){
-                //Si es un error, lo escribe
-                setError(data.message);
+            if (!response.ok) {
+            // Error de autenticación
+            const errorData = await response.json();
+            setError(errorData.message);
+            return;
             } else {
-                //Si no es un error, guarda el token jwt en el localStorage
-                localStorage.setItem("jwt", data.token);
-                //Limpio el mensaje de error
                 setError("");
                 //Redirijo a /home
                 navigate("/home");
