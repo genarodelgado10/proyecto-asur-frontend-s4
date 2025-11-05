@@ -1,0 +1,29 @@
+.h3{
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 50px;
+    text-align: center;
+}
+.usuario{
+    background-color: #232323;
+    text-align: left;
+}
+.p{
+    display: flex;
+}
+.table{
+    align-items: center;
+    width: auto;
+    background-color: #232323;
+    border-collapse: collapse;
+    border-radius: 6px;
+}
+.div{
+    align-items: center;
+    background-color: #181818;
+    width: auto;
+}
+.tr{
+    width: 500px;
+}

@@ -6,6 +6,7 @@ import PasswordReset from './pages/passwordRestart/PasswordRestart'
 import CreateUser from './pages/CreateUser/CreateUser'
 import MenuPrincipal from './pages/MenuPrincipal/MenuPrincipal';
 import MenuUser from './pages/MenuUser/MenuUser';
+import UserList from './pages/MenuUser/UserList';
 
 function App() {
   const [count, setCount] = useState(0)
@@ -18,6 +19,7 @@ function App() {
       <Route path="/register" element={<CreateUser/>}/>
       <Route path="/home" element={<MenuPrincipal/>}/>
       <Route path="/user" element={<MenuUser />}/>
+      <Route path="/user/list" element={<UserList/>}/>
     </Routes>
     </BrowserRouter>
 

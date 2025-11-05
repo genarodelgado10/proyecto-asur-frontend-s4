@@ -8,5 +8,24 @@
     background: none;
     border: none;
     box-sizing: content-box;
-    
+}
+.botones{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.button{
+    border-radius: 4px;
+    background-color: #232323;
+}
+.button:hover{
+    background-color: #282828;
+    border-color: gray;
+}
+.logo {
+  position: absolute; 
+  top: 20px;          
+  left: 30px;    
+  width: 115px;
+  height: auto;          
 }
