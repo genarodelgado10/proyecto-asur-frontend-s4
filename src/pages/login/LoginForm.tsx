@@ -47,13 +47,16 @@ export default function LoginForm(){
     }
 
     return(
-    <form onSubmit={handleSubmit} className={styles.loginform}>
-        <input type="text" className={styles.user} placeholder="Correo" value={email} onChange={(e) => setEmail(e.target.value)} required></input>
-        <input type="password" className={styles.password} placeholder="Contraseña" value={passwordd} onChange={(e) => setPassword(e.target.value)} required></input>
-        <button type="submit">Ingresar</button>
-        {error && <p style={{ color: "red" }}>{error}</p>}
-        <a href="/reset"><p>¿Has olvidado tu contraseña?</p></a>
-        <a href="/register"><p>Crear usuario</p></a>
-    </form>
+        <div className={styles.div}>
+        <form onSubmit={handleSubmit} className={styles.loginform}>
+            <input type="text" className={`${styles.user} ${styles.input}`} placeholder="Correo" value={email} onChange={(e) => setEmail(e.target.value)} required></input>
+            <input type="password" className={`${styles.password} ${styles.input}`} placeholder="Contraseña" value={passwordd} onChange={(e) => setPassword(e.target.value)} required></input>
+            <button type="submit">Ingresar</button>
+            {error && <p style={{ color: "red" }}>{error}</p>}
+            <a className={styles.a} href="/reset"><p className={styles.p}>¿Has olvidado tu contraseña?</p></a>
+            <a className={styles.a} href="/register"><p className={styles.p}>Crear usuario</p></a>
+            </form>
+        </div>
+    
     )
 }
