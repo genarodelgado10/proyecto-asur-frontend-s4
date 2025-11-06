@@ -9,7 +9,6 @@ import TokenValidate from './pages/passwordRestart/TokenValidate';
 import NewPassword from './pages/passwordRestart/NewPassword';
 
 function App() {
-  const [count, setCount] = useState(0)
 
   return (
     <BrowserRouter>

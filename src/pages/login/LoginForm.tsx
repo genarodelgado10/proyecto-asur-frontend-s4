@@ -1,7 +1,7 @@
 import {useState} from "react";
 import {useNavigate }from "react-router-dom";
 
-import "./LoginForm.css"
+import styles from "./LoginForm.module.css";
 
 export default function LoginForm(){
     const navigate = useNavigate(); // Hook que permite navegar por routeo
@@ -24,17 +24,15 @@ export default function LoginForm(){
                 headers: {
                     "Content-Type": "application/json"
                 },
-                body: JSON.stringify(userLogin)
+                body: JSON.stringify(userLogin),
+                credentials: "include"
             });
-            const data = await response.json();
-            //Verifico si lo que me devuelve el backend es un mensaje de error o el token jwt
-            if(data.statusCode){
-                //Si es un error, lo escribe
-                setError(data.message);
+            if (!response.ok) {
+            // Error de autenticación
+            const errorData = await response.json();
+            setError(errorData.message);
+            return;
             } else {
-                //Si no es un error, guarda el token jwt en el localStorage
-                localStorage.setItem("jwt", data.token);
-                //Limpio el mensaje de error
                 setError("");
                 //Redirijo a /home
                 navigate("/home");
@@ -47,13 +45,16 @@ export default function LoginForm(){
     }
 
     return(
-    <form onSubmit={handleSubmit} className="login-form">
-        <input type="text" className="user" placeholder="Correo" value={email} onChange={(e) => setEmail(e.target.value)} required></input>
-        <input type="password" className="password" placeholder="Contraseña" value={passwordd} onChange={(e) => setPassword(e.target.value)} required></input>
-        <button type="submit">Ingresar</button>
-        {error && <p style={{ color: "red" }}>{error}</p>}
-        <a href="/reset/ingresar"><p>¿Has olvidado tu contraseña?</p></a>
-        <a href="/register"><p>Crear usuario</p></a>
-    </form>
+        <div className={styles.div}>
+        <form onSubmit={handleSubmit} className={styles.loginform}>
+            <input type="text" className={`${styles.user} ${styles.input}`} placeholder="Correo" value={email} onChange={(e) => setEmail(e.target.value)} required></input>
+            <input type="password" className={`${styles.password} ${styles.input}`} placeholder="Contraseña" value={passwordd} onChange={(e) => setPassword(e.target.value)} required></input>
+            <button type="submit">Ingresar</button>
+            {error && <p style={{ color: "red" }}>{error}</p>}
+            <a className={styles.a} href="/reset"><p className={styles.p}>¿Has olvidado tu contraseña?</p></a>
+            <a className={styles.a} href="/register"><p className={styles.p}>Crear usuario</p></a>
+            </form>
+        </div>
+    
     )
 }
