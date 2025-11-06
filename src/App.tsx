@@ -5,6 +5,9 @@ import LoginPage from './pages/login/LoginPage'
 import PasswordReset from './pages/passwordRestart/PasswordRestart'
 import CreateUser from './pages/CreateUser/CreateUser'
 import MenuPrincipal from './pages/MenuPrincipal/MenuPrincipal';
+import UsuariosListadoPage from "./pages/ListUsers/UsuariosListadoPage.tsx";
+
+
 
 function App() {
 
@@ -15,6 +18,7 @@ function App() {
       <Route path="/reset" element={<PasswordReset/>} />
       <Route path="/register" element={<CreateUser/>}/>
       <Route path="/home" element={<MenuPrincipal/>}/>
+      <Route path="/usuarioslistado" element={<UsuariosListadoPage/>} />
     </Routes>
     </BrowserRouter>
 

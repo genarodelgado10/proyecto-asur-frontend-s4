@@ -1,0 +1,47 @@
+.container {
+    background-color: #181818;
+    color: white;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.title {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.table th,
+.table td {
+    padding: 10px;
+    border-bottom: 1px solid #333;
+}
+
+.table th {
+    background-color: #202020;
+    text-align: left;
+}
+
+.activo {
+    color: #22c55e;
+    font-weight: bold;
+}
+
+.inactivo {
+    color: #ef4444;
+    font-weight: bold;
+}
+
+.loading {
+    color: #aaa;
+    text-align: center;
+}
+
+.error {
+    color: #ef4444;
+    text-align: center;
+}
