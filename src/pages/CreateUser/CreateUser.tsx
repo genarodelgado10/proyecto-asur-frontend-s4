@@ -77,14 +77,14 @@ export default function CreateUser(){
     }
 
     return(
-        <div className="createUser">
-            <img src="/android-chrome-512x512.png" id="logo"/>
-            <h1>Registro de Usuario</h1>
+        <div className={styles.div}>
+            <img src="/android-chrome-512x512.png" id={styles.logo}/>
+            <h1 className={styles.h1}>Registro de Usuario</h1>
             <form onSubmit={handleSubmit}>
-                <input type="text" placeholder="Primer Nombre" value={priNom} onChange={(e) => setPriNom(e.target.value)} required></input>
-                <input type="text" placeholder="Segundo Nombre" value={segNom} onChange={(e) => setSegNom(e.target.value)} ></input>
-                <input type="text" placeholder="Primer Apellido" value={priApe} onChange={(e) => setPriApe(e.target.value)} required></input>
-                <input type="text" placeholder="Segundo Apellido" value={segApe} onChange={(e) => setSegApe(e.target.value)} required></input>
+                <input className={styles.input} type="text" placeholder="Primer Nombre" value={priNom} onChange={(e) => setPriNom(e.target.value)} required></input>
+                <input className={styles.input} type="text" placeholder="Segundo Nombre" value={segNom} onChange={(e) => setSegNom(e.target.value)} ></input>
+                <input className={styles.input} type="text" placeholder="Primer Apellido" value={priApe} onChange={(e) => setPriApe(e.target.value)} required></input>
+                <input className={styles.input} type="text" placeholder="Segundo Apellido" value={segApe} onChange={(e) => setSegApe(e.target.value)} required></input>
 
                 <div id={styles.documento}>
                     <select id={styles.documentype} onChange={(e) => setTipDoc(e.target.value)}>
@@ -94,16 +94,16 @@ export default function CreateUser(){
                         <option value="PASAPORTE">Pasaporte</option>
                         <option value="OTRO">Otro</option>
                     </select>
-                    <input type="text" id={styles.nrodocumento} placeholder="Documento" value={doc} onChange={(e) => setDoc(e.target.value)} required></input>
+                    <input className={styles.input} type="text" id={styles.nrodocumento} placeholder="Documento" value={doc} onChange={(e) => setDoc(e.target.value)} required></input>
                 </div>
 
-                <input type="date" id={styles.fechaNac} value={fechNac} onChange={(e) => setFechNac(e.target.value)} ></input>
-                <input type="text" placeholder="Pais" value={pais} onChange={(e) => setPais(e.target.value)} required></input>
-                <input type="text" placeholder="Departamento" value={departamento} onChange={(e) => setDepartamento(e.target.value)} required></input>
-                <input type="text" placeholder="Ciudad" value={ciudad} onChange={(e) => setCiudad(e.target.value)} required></input>
-                <input type="text" placeholder="Calle" value={cal} onChange={(e) => setCal(e.target.value)} required></input>
-                <input type="text" placeholder="Numero de puerta" value={nroPuert} onChange={(e) => setNroPuert(e.target.value)} required></input>
-                <input type="text" placeholder="Codigo postal" value={codPost} onChange={(e) => setCodPost(e.target.value)} required></input>
+                <input className={styles.input} type="date" id={styles.fechaNac} value={fechNac} onChange={(e) => setFechNac(e.target.value)} ></input>
+                <input className={styles.input} type="text" placeholder="Pais" value={pais} onChange={(e) => setPais(e.target.value)} required></input>
+                <input className={styles.input} type="text" placeholder="Departamento" value={departamento} onChange={(e) => setDepartamento(e.target.value)} required></input>
+                <input className={styles.input} type="text" placeholder="Ciudad" value={ciudad} onChange={(e) => setCiudad(e.target.value)} required></input>
+                <input className={styles.input} type="text" placeholder="Calle" value={cal} onChange={(e) => setCal(e.target.value)} required></input>
+                <input className={styles.input} type="text" placeholder="Numero de puerta" value={nroPuert} onChange={(e) => setNroPuert(e.target.value)} required></input>
+                <input className={styles.input} type="text" placeholder="Codigo postal" value={codPost} onChange={(e) => setCodPost(e.target.value)} required></input>
 
                 <select id={styles.tipousuario} onChange={(e) => setTipoUsuario(e.target.value)}>
                     <option value="ERROR">Tipo de usuario</option>
@@ -111,10 +111,10 @@ export default function CreateUser(){
                     <option value="SOCIO">Socio</option>
                 </select>
                 
-                <input type="email" placeholder="Correo" value={email} onChange={(e) => setEmail(e.target.value)} required></input>
-                <input type="password" placeholder="Contraseña" value={contra} onChange={(e) => setContra(e.target.value)} required></input>
+                <input className={styles.input} type="email" placeholder="Correo" value={email} onChange={(e) => setEmail(e.target.value)} required></input>
+                <input className={styles.input} type="password" placeholder="Contraseña" value={contra} onChange={(e) => setContra(e.target.value)} required></input>
                 {error && <p style={{ color: "red" }}>{error}</p>}
-                <div className="buttonRow">
+                <div className={styles.buttonRow}>
                     <button type="submit" className="">Ingresar</button>
                     <button type="button" onClick={handleReturn} id="return">Volver</button>
                 </div>

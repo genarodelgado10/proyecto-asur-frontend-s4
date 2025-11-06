@@ -7,6 +7,8 @@ import CreateUser from './pages/CreateUser/CreateUser'
 import MenuPrincipal from './pages/MenuPrincipal/MenuPrincipal';
 import Created from './pages/CreateUser/Created';
 // import NewSocio from './pages/CreateUser/NewSocio';
+import TokenValidate from './pages/passwordRestart/TokenValidate';
+import NewPassword from './pages/passwordRestart/NewPassword';
 
 function App() {
 
@@ -14,10 +16,13 @@ function App() {
     <BrowserRouter>
     <Routes>
       <Route path="/login" element={<LoginPage />} />
-      <Route path="/reset" element={<PasswordReset/>} />
+      <Route path="/reset/ingresar" element={<PasswordReset/>} />
       <Route path="/register" element={<CreateUser/>}/>
       <Route path="/home" element={<MenuPrincipal/>}/>
       <Route path="/register/finish" element={<Created />}/>
+      <Route path="/reset/token" element={<TokenValidate/>}/>
+      <Route path="/reset/end" element={<NewPassword/>} />
+
     </Routes>
     </BrowserRouter>
 

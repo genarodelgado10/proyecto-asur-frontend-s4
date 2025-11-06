@@ -31,3 +31,34 @@
     border-radius: 5px;
     text-align: center;
 }
+.input{
+    height: 30px;
+    width: 250px;
+    font-size: 15px;
+    display: block;
+    margin: 0 auto;
+    margin-bottom: 15px;
+    text-align: center;
+    border-radius: 5px;
+    border: none;
+    background-color: #232323;
+}
+#logo{
+    width: 150px;
+    height: auto;
+    filter: drop-shadow(0 8px 10px rgba(0,0,0,0.3))
+}
+.div{
+    padding: 25px;
+    background-color: #181818;
+    border-radius: 15px;
+    width: 500px;
+}
+.buttonRow{
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+.h1{
+    text-shadow: 2px 2px 4px black;
+}
