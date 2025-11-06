@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import './App.css'
 import LoginPage from './pages/login/LoginPage'
@@ -7,6 +6,8 @@ import CreateUser from './pages/CreateUser/CreateUser'
 import MenuPrincipal from './pages/MenuPrincipal/MenuPrincipal';
 import TokenValidate from './pages/passwordRestart/TokenValidate';
 import NewPassword from './pages/passwordRestart/NewPassword';
+import Unauthorized from './pages/error/Unauthorized/Unauthorized';
+import Sessionended from './pages/error/ended-session/Ended-session';
 
 function App() {
 
@@ -19,6 +20,8 @@ function App() {
       <Route path="/home" element={<MenuPrincipal/>}/>
       <Route path="/reset/token" element={<TokenValidate/>}/>
       <Route path="/reset/end" element={<NewPassword/>} />
+      <Route path="/error/unauthorized" element={<Unauthorized/>} />
+      <Route path="/error/expired" element={<Sessionended />} />
     </Routes>
     </BrowserRouter>
 
