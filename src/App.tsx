@@ -1,10 +1,11 @@
-import { useState } from 'react'
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import './App.css'
 import LoginPage from './pages/login/LoginPage'
 import PasswordReset from './pages/passwordRestart/PasswordRestart'
 import CreateUser from './pages/CreateUser/CreateUser'
 import MenuPrincipal from './pages/MenuPrincipal/MenuPrincipal';
+import CreateSpace from './pages/CreateSpace/CreateSpace';
+import CreatedSpace from './pages/CreateSpace/Created';
 
 function App() {
 
@@ -15,6 +16,8 @@ function App() {
       <Route path="/reset" element={<PasswordReset/>} />
       <Route path="/register" element={<CreateUser/>}/>
       <Route path="/home" element={<MenuPrincipal/>}/>
+      <Route path="/spaces/create" element={<CreateSpace />} />
+      <Route path="/spaces/finish" element={<CreatedSpace />} />
     </Routes>
     </BrowserRouter>
 
