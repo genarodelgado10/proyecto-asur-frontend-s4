@@ -9,20 +9,23 @@ import MenuActividadS from './pages/Actividad/MenuActividadSocio';
 import MenuActividadA from './pages/Actividad/MenuActividadAux';
 import CrearActividad from './pages/Actividad/CrearActividad';
 
+import TokenValidate from './pages/passwordRestart/TokenValidate';
+import NewPassword from './pages/passwordRestart/NewPassword';
 
 function App() {
-  const [count, setCount] = useState(0)
 
   return (
     <BrowserRouter>
     <Routes>
       <Route path="/login" element={<LoginPage />} />
-      <Route path="/reset" element={<PasswordReset/>} />
+      <Route path="/reset/ingresar" element={<PasswordReset/>} />
       <Route path="/register" element={<CreateUser/>}/>
       <Route path="/home" element={<MenuPrincipal/>}/>
       <Route path="/menuactividadS" element={<MenuActividadS />} />
       <Route path="/menuactividadA" element={<MenuActividadA />} />
       <Route path="/crearActividad" element={<CrearActividad />} />
+      <Route path="/reset/token" element={<TokenValidate/>}/>
+      <Route path="/reset/end" element={<NewPassword/>} />
     </Routes>
     </BrowserRouter>
 
