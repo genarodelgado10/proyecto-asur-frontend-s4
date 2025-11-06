@@ -21,8 +21,3 @@
 .a:hover{
     text-decoration-color: #999999;
 }
-.buttonRow{
-    display: flex;
-    justify-content: center;
-    gap: 10px;
-}
