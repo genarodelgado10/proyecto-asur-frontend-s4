@@ -1,1 +1,2 @@
-export { default } from './Actividad'
+export { default } from './MenuActividadSocio'
+
