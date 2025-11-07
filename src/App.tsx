@@ -4,8 +4,6 @@ import LoginPage from './pages/login/LoginPage'
 import PasswordReset from './pages/passwordRestart/PasswordRestart'
 import CreateUser from './pages/CreateUser/CreateUser'
 import MenuPrincipal from './pages/MenuPrincipal/MenuPrincipal';
-import TokenValidate from './pages/passwordRestart/TokenValidate';
-import NewPassword from './pages/passwordRestart/NewPassword';
 import CreateSpace from './pages/CreateSpace/CreateSpace';
 import CreatedSpace from './pages/CreateSpace/Created';
 
@@ -15,11 +13,9 @@ function App() {
     <BrowserRouter>
     <Routes>
       <Route path="/login" element={<LoginPage />} />
-      <Route path="/reset/ingresar" element={<PasswordReset/>} />
+      <Route path="/reset" element={<PasswordReset/>} />
       <Route path="/register" element={<CreateUser/>}/>
       <Route path="/home" element={<MenuPrincipal/>}/>
-      <Route path="/reset/token" element={<TokenValidate/>}/>
-      <Route path="/reset/end" element={<NewPassword/>} />
       <Route path="/spaces/create" element={<CreateSpace />} />
       <Route path="/spaces/finish" element={<CreatedSpace />} />
     </Routes>
