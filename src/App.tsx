@@ -22,11 +22,13 @@ function App() {
           <Route path="/reset/ingresar" element={<PasswordReset/>} />
           <Route path="/register" element={<CreateUser/>}/>
           <Route path="/home" element={<MenuPrincipal/>}/>
+          <Route path="/register/finish" element={<Created />}/>
           <Route path="/reset/token" element={<TokenValidate/>}/>
           <Route path="/reset/end" element={<NewPassword/>} />
           <Route path="/error/unauthorized" element={<Unauthorized/>} />
           <Route path="/error/expired" element={<Sessionended />} />
           <Route path="/usuarioslistado" element={<UsuariosListadoPage/>} />
+
         </Routes>
       </BrowserRouter>
 
