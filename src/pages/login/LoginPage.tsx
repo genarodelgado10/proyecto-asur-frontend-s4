@@ -8,6 +8,5 @@ export default function LoginPage(){
             <h1 className={styles.h1}>Inicio de sesión</h1>
             <LoginForm/>
         </div>
-        
     )
 }

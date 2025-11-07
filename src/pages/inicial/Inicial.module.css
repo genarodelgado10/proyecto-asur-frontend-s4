@@ -1,0 +1,63 @@
+.h1{
+    text-shadow: 2px 2px 4px black;
+    margin-top: 10px;
+    margin-bottom: 0;
+}
+#logo{
+    width: 150px;
+    height: auto;
+    filter: drop-shadow(0 0px 5px rgba(0,0,0,0.3))
+}
+#logo:hover{
+    transform: scale(1.1);
+    transition: 0.2s;
+}
+.div{
+    display: block;
+    padding: 25px;
+    background-color: #181818;
+    margin: 0 auto;
+    border-radius: 15px;
+    width: 200px;
+    filter: drop-shadow(0 0px 5px rgba(0,0,0,0.3));
+}
+.redes{
+    display:flex;
+    justify-content: center;
+    gap: 20px;
+}
+.facebook{
+    width: 64px;
+    height: 64px;
+    filter: drop-shadow(0 0px 5px rgba(0,0,0,0.3));
+}
+.facebook:hover{
+    transform: scale(1.1);
+    transition: 0.2s;
+}
+.a{
+    width:64px;
+    height: 64px;
+    border-radius: 100%;
+}
+.a:hover{
+    cursor:pointer;
+}
+.instagram{
+    width: 64px;
+    height: 64px;
+    filter: drop-shadow(0 8px 10px rgba(0,0,0,0.3));
+    border-radius: 100%;
+}
+.instagram:hover{
+    transform: scale(1.1);
+    transition: 0.2s;
+}
+.h2{
+    text-shadow: 2px 2px 4px black;
+    width: 200px;
+    word-wrap: break-word;
+}
+.bienvenido{
+    display: flex;
+}

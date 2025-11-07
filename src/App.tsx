@@ -6,6 +6,7 @@ import CreateUser from './pages/CreateUser/CreateUser'
 import MenuPrincipal from './pages/MenuPrincipal/MenuPrincipal';
 import TokenValidate from './pages/passwordRestart/TokenValidate';
 import NewPassword from './pages/passwordRestart/NewPassword';
+import Inicial from './pages/inicial/Inicial';
 
 function App() {
 
@@ -13,6 +14,7 @@ function App() {
     <>
       <BrowserRouter>
       <Routes>
+      <Route path="/" element={<Inicial />}/>
       <Route path="/login" element={<LoginPage />} />
       <Route path="/reset/ingresar" element={<PasswordReset/>} />
       <Route path="/register" element={<CreateUser/>}/>
@@ -22,10 +24,7 @@ function App() {
     </Routes>
     </BrowserRouter>
 
-    <img src="/android-chrome-512x512.png" id={styles.logo}/>
-    <div className={styles.div}>
-      <h2>ASUR</h2>
-    </div>
+    
 
     </>
     
