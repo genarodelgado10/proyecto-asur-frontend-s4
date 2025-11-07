@@ -11,50 +11,48 @@ import NewPassword from './pages/passwordRestart/NewPassword';
 import Unauthorized from './pages/error/Unauthorized/Unauthorized';
 import Sessionended from './pages/error/ended-session/Ended-session';
 
-
-
 function App() {
 
-  return (
-      <BrowserRouter>
-        <Routes>
-          <Route path="/login" element={<LoginPage />} />
-          <Route path="/reset/ingresar" element={<PasswordReset/>} />
-          <Route path="/register" element={<CreateUser/>}/>
-          <Route path="/home" element={<MenuPrincipal/>}/>
-          <Route path="/reset/token" element={<TokenValidate/>}/>
-          <Route path="/reset/end" element={<NewPassword/>} />
-          <Route path="/error/unauthorized" element={<Unauthorized/>} />
-          <Route path="/error/expired" element={<Sessionended />} />
-          <Route path="/usuarioslistado" element={<UsuariosListadoPage/>} />
-        </Routes>
-      </BrowserRouter>
+    return (
+        <BrowserRouter>
+            <Routes>
+                <Route path="/login" element={<LoginPage />} />
+                <Route path="/reset/ingresar" element={<PasswordReset/>} />
+                <Route path="/register" element={<CreateUser/>}/>
+                <Route path="/home" element={<MenuPrincipal/>}/>
+                <Route path="/register/finish" element={<Created />}/>
+                <Route path="/reset/token" element={<TokenValidate/>}/>
+                <Route path="/reset/end" element={<NewPassword/>} />
+                <Route path="/error/unauthorized" element={<Unauthorized/>} />
+                <Route path="/error/expired" element={<Sessionended />} />
+            </Routes>
+        </BrowserRouter>
 
-    /*
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-    */
-  )
+        /*
+        <>
+          <div>
+            <a href="https://vite.dev" target="_blank">
+              <img src={viteLogo} className="logo" alt="Vite logo" />
+            </a>
+            <a href="https://react.dev" target="_blank">
+              <img src={reactLogo} className="logo react" alt="React logo" />
+            </a>
+          </div>
+          <h1>Vite + React</h1>
+          <div className="card">
+            <button onClick={() => setCount((count) => count + 1)}>
+              count is {count}
+            </button>
+            <p>
+              Edit <code>src/App.tsx</code> and save to test HMR
+            </p>
+          </div>
+          <p className="read-the-docs">
+            Click on the Vite and React logos to learn more
+          </p>
+        </>
+        */
+    )
 }
 
 export default App
