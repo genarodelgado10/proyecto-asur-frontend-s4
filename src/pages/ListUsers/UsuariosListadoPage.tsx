@@ -29,18 +29,19 @@ export default function UsuariosListadoPage() {
     useEffect(() => {
         const fetchUsuarios = async () => {
             try {
-                const token = localStorage.getItem("jwt");
+                /* const token = localStorage.getItem("jwt");
                 if (!token) {
                     setError("No se encontró el token. Iniciá sesión nuevamente.");
                     return;
                 }
-
+                */
+                
                 const res = await fetch(API_URL, {
                     method: "GET",
                     headers: {
                         "Content-Type": "application/json",
-                        "Authorization": `Bearer ${token}`,
                     },
+                    credentials: "include",
                 });
 
                 if (!res.ok) {
