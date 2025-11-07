@@ -31,7 +31,7 @@ export default function Inicial(){
             </div>
             </div>
             <div className={styles.abajo}>
-                <p className={styles.p}>Bienvenidos a la página oficial de ASUR! Somos la institución social más antigua de la Comunidad Sorda Uruguaya, fundada el 5 de mayo de 1928.</p>
+                <p className={styles.p}>Bienvenidos a la página oficial de ASUR. Somos la institución social más antigua de la Comunidad Sorda Uruguaya, fundada el 5 de mayo de 1928.</p>
             </div>
         </div>
             
