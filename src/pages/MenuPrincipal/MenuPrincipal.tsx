@@ -1,12 +1,22 @@
+
 import { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import styles from "./MenuPrincipal.module.css";
 
+import { obtainUserAuth, isUserAuth } from "/api/authService.ts";
+import type { Usuario } from "/types/UsuarioResponse";
+
 export default function MenuPrincipal() {
+ 
   const [open, setOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
 
+  
+  const [user, setUser] = useState<Usuario | null>(null);
+  const [validar, setValidar] = useState<boolean | null>(null);
+
+  
   useEffect(() => {
     const onResize = () => {
       if (window.innerWidth > 900 && open) setOpen(false);
@@ -15,6 +25,7 @@ export default function MenuPrincipal() {
     return () => window.removeEventListener("resize", onResize);
   }, [open]);
 
+  
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
       if (!open) return;
@@ -31,6 +42,37 @@ export default function MenuPrincipal() {
     setOpen(false);
   };
 
+
+  useEffect(() => {
+    const fetchUser = async () => {
+      try {
+        const usuario = await obtainUserAuth();
+        setUser(usuario);
+      } catch {
+        setUser(null);
+      }
+    };
+
+    const checkAuth = async () => {
+      try {
+        const isAuth = await isUserAuth();
+        setValidar(isAuth);
+      } catch {
+        setValidar(false);
+      }
+    };
+
+    fetchUser();
+    checkAuth();
+  }, []);
+
+  
+  useEffect(() => {
+    if (validar === false) {
+      navigate("/login");
+    }
+  }, [validar, navigate]);
+
   return (
     <div className={styles.page}>
       <header className={styles.header}>
@@ -44,11 +86,7 @@ export default function MenuPrincipal() {
               goTo("/home");
             }}
           >
-            <img
-              src="/android-chrome-512x512.png"
-              alt="Logo ASUR"
-              className={styles.logo}
-            />
+            <img src="/android-chrome-512x512.png" alt="Logo ASUR" className={styles.logo} />
           </a>
 
           <nav className={styles.nav} aria-label="Principal">
@@ -62,19 +100,17 @@ export default function MenuPrincipal() {
           </nav>
 
           <button className={styles.login} onClick={() => goTo("/login")}>
-            Login
+            {user ? `Salir (${user.priNombre})` : "Login"}
           </button>
 
           <button
-            className={styles.burger}
             aria-label="Abrir menú"
-            aria-expanded={open}
-            aria-controls="mobile-menu"
+            className={styles.burger}
             onClick={() => setOpen((v) => !v)}
           >
-            <span className={open ? styles.burgerBarOpen : styles.burgerBar} />
-            <span className={open ? styles.burgerBarOpen : styles.burgerBar} />
-            <span className={open ? styles.burgerBarOpen : styles.burgerBar} />
+            <span />
+            <span />
+            <span />
           </button>
         </div>
 
@@ -91,18 +127,25 @@ export default function MenuPrincipal() {
           <a href="#" onClick={(e) => { e.preventDefault(); goTo("/auditoria"); }}>Auditoría</a>
           <a href="#" onClick={(e) => { e.preventDefault(); goTo("/espacios"); }}>Espacios</a>
           <button className={styles.loginMobile} onClick={() => goTo("/login")}>
-            Login
+            {user ? `Salir (${user.priNombre})` : "Login"}
           </button>
         </div>
       </header>
 
       <main className={styles.hero}>
         <div className={styles.card}>
-          <img
-            src="/asur.png"
-            alt="Asociación de Sordos del Uruguay"
-            className={styles.heroImg}
-          />
+          {/* Imagen central */}
+          <img src="/asur.png" alt="Asociación de Sordos del Uruguay" className={styles.heroImg} />
+          {/* Estado de auth (mantengo lo de develop, pero integrado) */}
+          <div className={styles.authState}>
+            {validar === null ? (
+              <p>Esperando...</p>
+            ) : validar ? (
+              <p>Usuario autenticado {user ? `— Bienvenido ${user.priNombre}` : ""}</p>
+            ) : (
+              <p>Usuario no autenticado</p>
+            )}
+          </div>
         </div>
       </main>
     </div>
