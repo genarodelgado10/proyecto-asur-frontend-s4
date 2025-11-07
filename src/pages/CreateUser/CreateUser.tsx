@@ -42,7 +42,7 @@ export default function CreateUser(){
     }
 
     const handleReturn = ()=>{
-        navigate("/login");
+        navigate(-1);
     }
 
     const handleSubmit = async (e: React.FormEvent) => {
