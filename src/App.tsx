@@ -4,7 +4,8 @@ import LoginPage from './pages/login/LoginPage'
 import PasswordReset from './pages/passwordRestart/PasswordRestart'
 import CreateUser from './pages/CreateUser/CreateUser'
 import MenuPrincipal from './pages/MenuPrincipal/MenuPrincipal';
-import UsuariosListadoPage from "./pages/ListUsers/UsuariosListadoPage.tsx";
+import Created from './pages/CreateUser/Created';
+// import NewSocio from './pages/CreateUser/NewSocio';
 import TokenValidate from './pages/passwordRestart/TokenValidate';
 import NewPassword from './pages/passwordRestart/NewPassword';
 import Unauthorized from './pages/error/Unauthorized/Unauthorized';
