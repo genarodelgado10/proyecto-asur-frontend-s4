@@ -4,7 +4,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: #232323;
+  background-color: #101010;
+  padding-block: 16px 24px;
 }
 
 .card {
@@ -40,14 +41,14 @@
   gap: 1rem;
 }
 
-label {
+.form label {
   color: #ccc;
   text-align: left;
   font-size: 1.5rem;
 }
 
-input,
-textarea {
+.form input,
+.form textarea {
   width: 100%;
   padding: 0.7rem;
   border: none;
@@ -56,11 +57,19 @@ textarea {
   color: #ccc;
   font-size: 1.4rem;
   resize: none;
+  box-sizing: border-box;
 }
 
-input:focus,
-textarea:focus {
+.form input:focus,
+.form textarea:focus {
   outline: 2px solid #3b3e99;
+}
+
+.charCount {
+  font-size: 0.9rem;
+  color: #9aa0ff;
+  text-align: right;
+  margin-top: -0.4rem;
 }
 
 .buttons {
@@ -70,7 +79,7 @@ textarea:focus {
   margin-top: 1rem;
 }
 
-button {
+.buttons button {
   width: 45%;
   padding: 1.1rem 1.4rem;
   border: none;
@@ -79,9 +88,11 @@ button {
   font-weight: 500;
   cursor: pointer;
   transition: all 0.3s ease;
+  background-color: #3b3e99;
+  color: #fff;
 }
 
-button:hover {
+.buttons button:hover {
   background-color: #404392;
 }
 
@@ -95,14 +106,14 @@ button:hover {
 
 .confirmBox {
   margin-top: 1.8rem;
-  background: #121212;  
+  background: #121212;
   padding: 1.2rem;
   border-radius: 10px;
   width: 100%;
   color: #eaeaea;
-  text-align: center; 
-  font-size: 1.4rem;  
-  font-weight: 500;  
+  text-align: center;
+  font-size: 1.4rem;
+  font-weight: 500;
 }
 
 .confirmActions {
@@ -110,4 +121,27 @@ button:hover {
   display: flex;
   gap: 1rem;
   justify-content: center;
+}
+
+.confirmActions button {
+  padding: 0.9rem 1.4rem;
+  border-radius: 8px;
+  border: none;
+  background-color: #3b3e99;
+  color: #fff;
+  font-size: 1.3rem;
+  cursor: pointer;
+  transition: background-color 0.25s;
+}
+
+.confirmActions button:hover {
+  background-color: #404392;
+}
+
+.cancelBtn {
+  background-color: #2a2a2a;
+}
+
+.cancelBtn:hover {
+  background-color: #3b3e99;
 }
