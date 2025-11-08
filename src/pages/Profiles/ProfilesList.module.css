@@ -1,0 +1,229 @@
+.page {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #232323;
+}
+
+.card {
+  background-color: #101010;
+  padding: 3.5rem 4.5rem;
+  border-radius: 18px;
+  box-shadow: 0 0 30px rgba(0,0,0,.5);
+  width: 880px;
+  max-width: 98vw;
+  text-align: center;
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.logo {
+  width: 140px;
+  height: auto;
+  margin-bottom: 1.5rem;
+}
+
+.title {
+  font-size: 2.1rem;
+  color: #ffffff;
+  margin-bottom: 1.2rem; 
+}
+
+
+.filters {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr auto;  
+  gap: 14px;                               
+  align-items: end;
+  margin: 6px 0 18px;
+}
+
+
+
+.filterItem label {
+  display: block;
+  font-size: 1.3rem;
+  color: #9aa0ff;
+  margin: 0 0 6px 2px;
+  text-align: left;
+  margin-bottom: 4px;  
+}
+
+.filterItem input,
+.filterItem select {
+  width: 100%;
+  height: 46px;  
+  border-radius: 10px;
+  border: 1px solid #2b2b2b;
+  background: #161616;
+  color: #e9eaff;
+  padding: 0 9px;
+  outline: none;
+  font-size: 1.1rem;  
+}
+.btnClear {
+  height: 36px;
+  padding: 0 8px;        
+  min-width: 110px;      
+  border-radius: 10px;
+  border: 1px solid #2b2b2b;
+  background: #232323;
+  color: #eef0ff;        
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  margin-left: 0;       
+  justify-self: end;     
+  width: auto;           
+}
+
+.btnClear:hover,
+.btnClear:focus-visible {
+  background: #2b2b2b;
+  color: #ffffff;
+  border-color: #3a3a3a;
+}
+
+
+@media (max-width: 720px) {
+  .filters {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+}
+
+
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  margin-bottom: 2rem;
+  color: #fff;
+  font-size: 1.15rem;
+}
+
+.table thead th {
+  padding: 1rem;
+  color: #87a5ff;
+  font-weight: 600;
+  font-size: 1.25rem;
+  border-bottom: 2px solid #555;
+  text-align: center;
+}
+
+.table tbody tr {
+  position: relative;
+}
+.table tbody tr::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: #444;
+  pointer-events: none;
+}
+
+.table tbody td {
+  padding: 1rem;
+  text-align: center;
+  color: #ddd;
+  font-size: 1.15rem;
+}
+
+
+.activo {
+  color: #7dff9a;
+  font-weight: 700;
+  letter-spacing: .3px;
+}
+.inactivo {
+  color: #ff9a9a;
+  font-weight: 700;
+  letter-spacing: .3px;
+}
+
+
+.actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: .6rem;
+  flex-wrap: nowrap;
+}
+
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 38px;
+  padding: 0 16px;
+  min-width: 95px;
+  margin: 0;
+  border: none;
+  border-radius: 10px;
+  background-color: #3b3e99;
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform .2s ease, background-color .2s ease;
+}
+button:hover { background-color: #404392; transform: scale(1.07); }
+
+.btnDelete { background-color: #b33131; }
+.btnDelete:hover { background-color: #d14747; }
+
+.btnReactivar { background-color: #2f7d2f; min-width: 110px; }
+.btnReactivar:hover { background-color: #37a037; }
+
+
+.confirmBox {
+  margin-top: 1.4rem;
+  background: #121212;
+  padding: 1.2rem 1.4rem;
+  border: 1px solid #2b2b2b;
+  border-radius: 10px;
+  width: 100%;
+}
+
+.confirmText {
+  color: #d9dbff;
+  font-size: 1.15rem;
+  font-weight: 600;
+  text-align: center;
+  margin: 0 0 0.9rem 0;
+}
+
+.confirmActions {
+  margin-top: 0.4rem;
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.confirmBtn {
+  background-color: #3b3e99;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  height: 42px;
+  padding: 0 18px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color .2s ease, transform .2s ease;
+}
+.confirmBtn:hover { background-color: #4a4ec2; transform: scale(1.04); }
+
+.cancelBtn {
+  background-color: #2a2a2a;
+}
+.cancelBtn:hover { background-color: #3b3e99; }
+
+
+.muted { color: #b8bbf0; text-align: center; }
