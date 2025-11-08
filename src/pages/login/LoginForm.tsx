@@ -61,7 +61,7 @@ export default function LoginForm() {
                 {error && <p style={{ color: "red" }}>{error}</p>}
 
                 <div className={styles.linksContainer}>
-                    <a className={`${styles.a} ${styles.p}`} href="/reset">
+                    <a className={`${styles.a} ${styles.p}`} href="/reset/ingresar">
                         ¿Has olvidado tu contraseña?
                     </a>
                     <a className={`${styles.a} ${styles.p}`} href="/register">
