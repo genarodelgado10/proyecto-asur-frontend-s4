@@ -1,34 +1,20 @@
 .body {
-
     min-height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
-
+    padding: 20px;
 }
-
 
 .card {
     background: #2a2a2a;
     border-radius: 15px;
     padding: 30px;
-    width: 85%;
-    max-width: 950px;
+    width: 95%;
+    max-width: 1100px;
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
     color: white;
-}
-
-.title {
-    text-align: center;
-    font-size: 1.8rem;
-    margin-bottom: 25px;
-    color: #f3f4f6;
-}
-
-.error {
-    color: #ef4444;
-    text-align: center;
-    margin-bottom: 20px;
+    overflow-x: auto;
 }
 
 .table {
@@ -37,6 +23,8 @@
     background-color: #333;
     border-radius: 10px;
     overflow: hidden;
+    table-layout: auto;
+    word-wrap: break-word;
 }
 
 .table th,
@@ -44,6 +32,13 @@
     padding: 12px 16px;
     text-align: left;
     border-bottom: 1px solid #444;
+    white-space: nowrap;
+}
+
+.table td {
+    text-overflow: ellipsis;
+    overflow: hidden;
+    max-width: 250px;
 }
 
 .table th {
@@ -133,4 +128,3 @@
     margin-top: 20px;
     font-style: italic;
 }
-
