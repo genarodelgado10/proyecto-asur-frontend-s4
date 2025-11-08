@@ -1,6 +1,6 @@
 import {useState} from "react";
 import {useNavigate} from "react-router-dom";
-import "./PasswordRestart.css";
+import styles from "./PasswordRestart.module.css"
 
 export default function PasswordRestart(){
     const navigate = useNavigate();
@@ -32,14 +32,17 @@ export default function PasswordRestart(){
     return(
         <>
         <img src="/android-chrome-512x512.png" id="logo2"/>
-            <h2>Ingresa tu correo para restablecer tu contraseña</h2>
+        <div className={styles.div}>
+        <h2>Ingresa tu correo para restablecer tu contraseña</h2>
             <form onSubmit={handleSubmit}>
-                <input type="text" placeholder="Correo" value={email} onChange={(e) => setEmail(e.target.value)} required ></input>
-                <div className="buttonRow">
-                    <button type="submit" className="">Ingresar</button>
+                <input className={styles.input} type="text" placeholder="Correo" value={email} onChange={(e) => setEmail(e.target.value)} required ></input>
+                <div className={styles.buttonRow}>
+                    <button type="submit">Ingresar</button>
                     <button type="button" onClick={handleReturn} id="return">Volver</button>
                 </div>
             </form>
+
+        </div>
         </>
     );
 }
