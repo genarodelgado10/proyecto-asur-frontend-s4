@@ -1,6 +1,7 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import "./App.css";
 
+
 import LoginPage from "./pages/login/LoginPage";
 import PasswordReset from "./pages/passwordRestart/PasswordRestart";
 import CreateUser from "./pages/CreateUser/CreateUser";
@@ -8,6 +9,7 @@ import MenuPrincipal from "./pages/MenuPrincipal/MenuPrincipal";
 import Created from "./pages/CreateUser/Created";
 import TokenValidate from "./pages/passwordRestart/TokenValidate";
 import NewPassword from "./pages/passwordRestart/NewPassword";
+import Inicial from "./pages/inicial/Inicial";
 import Unauthorized from "./pages/error/Unauthorized/Unauthorized";
 import Sessionended from "./pages/error/ended-session/Ended-session";
 
@@ -18,13 +20,14 @@ import ProfilesList from "./pages/Profiles/ProfilesList";
 import ProfilesEdit from "./pages/Profiles/ProfilesEdit";
 
 
-import UsuariosListadoPage from "@/pages/ListUsers/UsuariosListadoPage.tsx";
+import UsuariosListadoPage from "@/pages/ListsUsers/UsuariosListadoPage.tsx";
 
-
-function App() {
+export default function App() {
   return (
     <BrowserRouter>
       <Routes>
+       
+        <Route path="/" element={<Inicial />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/reset/ingresar" element={<PasswordReset />} />
         <Route path="/register" element={<CreateUser />} />
@@ -42,11 +45,10 @@ function App() {
         <Route path="/profiles/:id/edit" element={<ProfilesEdit />} />
 
        
-        <Route path="/usuarioslistado" element={<UsuariosListadoPage />} />
+        <Route path="/usuariosListado" element={<UsuariosListadoPage />} />
       </Routes>
     </BrowserRouter>
   );
 }
 
 export default App;
-
