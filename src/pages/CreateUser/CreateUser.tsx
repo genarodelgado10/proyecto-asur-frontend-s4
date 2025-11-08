@@ -1,8 +1,9 @@
-import {useState} from "react";
+import {useState, useEffect} from "react";
 import styles from "./CreateUser.module.css";
-import {useNavigate} from "react-router-dom";
+import {useLocation, useNavigate} from "react-router-dom";
 export default function CreateUser(){
     const navigate = useNavigate();
+    const location = useLocation();
     const [error, setError] = useState("");
     const [priNom, setPriNom]= useState("");
     const [segNom, setSegNom]= useState("");
@@ -20,6 +21,14 @@ export default function CreateUser(){
     const [tipousuario, setTipoUsuario] = useState("ERROR");
     const [email, setEmail] = useState("");
     const [contra, setContra] = useState("");
+    
+    useEffect(()=> {
+        const params = new URLSearchParams(location.search);
+        const emailFromUrl = params.get("email");
+        if(emailFromUrl){
+            setEmail(emailFromUrl);
+    }
+    },[location.search]);
     
 
     const usuario = {

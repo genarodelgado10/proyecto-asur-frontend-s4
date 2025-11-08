@@ -59,4 +59,16 @@
     background-color: #0063d1;
     transform: scale(1.02);
 }
-
+.googlelogin{
+    width: 32px;
+    height: 32px;
+    border-radius: 100%;
+    display: block;
+    margin: 0 auto;
+    transition: 0.2s ease;
+    margin-top: 10px;
+}
+.googlelogin:hover{
+    transform: scale(1.1);
+    filter: brightness(1.3);
+}
