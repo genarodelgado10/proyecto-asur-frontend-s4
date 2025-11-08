@@ -1,3 +1,4 @@
+
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import LoginPage from './pages/login/LoginPage'
 import PasswordReset from './pages/passwordRestart/PasswordRestart'
@@ -10,6 +11,8 @@ import NewPassword from './pages/passwordRestart/NewPassword';
 import Inicial from './pages/inicial/Inicial';
 import Unauthorized from './pages/error/Unauthorized/Unauthorized';
 import Sessionended from './pages/error/ended-session/Ended-session';
+import UsuariosListadoPage from "@/pages/ListUsers/UsuariosListadoPage.tsx";
+
 
 function App() {
 
@@ -27,10 +30,9 @@ function App() {
       <Route path="/reset/end" element={<NewPassword/>} />
       <Route path="/error/unauthorized" element={<Unauthorized/>} />
       <Route path="/error/expired" element={<Sessionended />} />
+      <Route path="/usuarioslistado" element={<UsuariosListadoPage/>} />
     </Routes>
     </BrowserRouter>
-
-    
 
     </>
     
