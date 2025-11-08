@@ -6,7 +6,7 @@ export default defineConfig({
   plugins: [react()],
   resolve: {
     alias: {
-      '@': path.resolve(__dirname, './src'),  // 👈 crea un alias '@' que apunta a 'src'
+      '@': path.resolve(__dirname, './src'),
     },
   },
 });

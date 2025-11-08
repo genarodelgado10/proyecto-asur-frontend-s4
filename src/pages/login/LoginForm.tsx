@@ -63,7 +63,7 @@ export default function LoginForm(){
                     onChange={(e) => setPassword(e.target.value)}
                     required
                 />
-                <button type="submit">Ingresar</button>
+                <button className={styles.button} type="submit">Ingresar</button>
                 {error && <p style={{ color: "red" }}>{error}</p>}
 
                 <a className={`${styles.a} ${styles.p}`} href="/reset">

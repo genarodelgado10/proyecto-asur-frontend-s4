@@ -27,9 +27,3 @@
 .div:hover {
     box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6);
 }
-
-body {
-    background: radial-gradient(circle at top, #2a2a2a, #1a1a1a);
-    font-family: 'Segoe UI', sans-serif;
-    color: #f2f2f2;
-}

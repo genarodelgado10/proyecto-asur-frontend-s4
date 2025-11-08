@@ -41,7 +41,7 @@
     white-space: pre;
 }
 
-button {
+.button {
     width: 100%;
     padding: 10px;
     border-radius: 6px;
@@ -54,11 +54,8 @@ button {
     transition: background 0.2s ease-in-out, transform 0.1s;
 }
 
-button:hover {
+.button:hover {
     background-color: #0063d1;
     transform: scale(1.02);
 }
 
-body {
-    background-color: #232323;
-}
