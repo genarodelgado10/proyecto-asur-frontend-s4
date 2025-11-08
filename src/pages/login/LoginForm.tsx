@@ -37,13 +37,6 @@ export default function LoginForm() {
             console.error("Error en login:", err);
         }
     };
-    const abrirVentana = () => {
-    window.open(
-      "http://localhost:8080/oauth2/authorization/google",     // URL
-      "_blank",                     // nombre (o _blank para nueva)
-      "width=800,height=600"        // opciones: tamaño, posición, etc.
-    );
-  };
   
 
     return (
@@ -85,7 +78,7 @@ export default function LoginForm() {
                     >
                         Regresar
                     </a>
-                    <a><img onClick={abrirVentana} className={styles.googlelogin} src="Google__G__logo.svg.png"></img></a>
+                    <a href="http://localhost:8080/oauth2/authorization/google"><img className={styles.googlelogin} src="Google__G__logo.svg.png"></img></a>
                 </div>
             </form>
         </div>
