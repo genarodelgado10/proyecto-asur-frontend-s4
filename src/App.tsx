@@ -1,6 +1,5 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import "./App.css";
-
+import "./index.css";
 
 import LoginPage from "./pages/login/LoginPage";
 import PasswordReset from "./pages/passwordRestart/PasswordRestart";
@@ -13,20 +12,18 @@ import Inicial from "./pages/inicial/Inicial";
 import Unauthorized from "./pages/error/Unauthorized/Unauthorized";
 import Sessionended from "./pages/error/ended-session/Ended-session";
 
-
 import ProfilesMenu from "./pages/Profiles/ProfilesMenu";
 import ProfilesCreate from "./pages/Profiles/ProfilesCreate";
 import ProfilesList from "./pages/Profiles/ProfilesList";
 import ProfilesEdit from "./pages/Profiles/ProfilesEdit";
 
-
-import UsuariosListadoPage from "@/pages/ListsUsers/UsuariosListadoPage.tsx";
+// ✅ OJO: carpeta correcta es ListUsers (sin 's' después de List)
+import UsuariosListadoPage from "./pages/ListUsers/UsuariosListadoPage";
 
 export default function App() {
   return (
     <BrowserRouter>
       <Routes>
-       
         <Route path="/" element={<Inicial />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/reset/ingresar" element={<PasswordReset />} />
@@ -38,17 +35,13 @@ export default function App() {
         <Route path="/error/unauthorized" element={<Unauthorized />} />
         <Route path="/error/expired" element={<Sessionended />} />
 
-       
         <Route path="/profiles" element={<ProfilesMenu />} />
         <Route path="/profiles/new" element={<ProfilesCreate />} />
         <Route path="/profiles/list" element={<ProfilesList />} />
         <Route path="/profiles/:id/edit" element={<ProfilesEdit />} />
 
-       
         <Route path="/usuariosListado" element={<UsuariosListadoPage />} />
       </Routes>
     </BrowserRouter>
   );
 }
-
-export default App;
