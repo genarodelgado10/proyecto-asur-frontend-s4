@@ -17,7 +17,7 @@ import Inicial from './pages/inicial/Inicial';
 import Unauthorized from './pages/error/Unauthorized/Unauthorized';
 import Sessionended from './pages/error/ended-session/Ended-session';
 import UsuariosListadoPage from "@/pages/ListUsers/UsuariosListadoPage.tsx";
-
+import DatosPropiosPage from "@/pages/DatosPropios/DatosPropios.tsx";
 
 
 function App() {
@@ -41,6 +41,7 @@ function App() {
       <Route path="/error/unauthorized" element={<Unauthorized/>} />
       <Route path="/error/expired" element={<Sessionended />} />
       <Route path="/usuarioslistado" element={<UsuariosListadoPage/>} />
+      <Route path="/datospropios" element={<DatosPropiosPage/>} />
     </Routes>
     </BrowserRouter>
 
