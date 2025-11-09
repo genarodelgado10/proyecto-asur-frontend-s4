@@ -281,7 +281,7 @@ export default function UsuariosListadoPage() {
                             </label>
                             <label>
                                 Segundo apellido
-                                <input type="text" value={segApellido} onChange={(e) => setSegApellido(e.target.value)} />
+                                <input type="text" required value={segApellido} onChange={(e) => setSegApellido(e.target.value)} />
                             </label>
                             <label>
                                 Tipo de usuario
