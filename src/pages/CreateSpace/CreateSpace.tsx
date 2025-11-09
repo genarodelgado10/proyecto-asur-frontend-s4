@@ -57,19 +57,22 @@ export default function CreateSpace() {
         if (msg) { setError(msg); return; }
 
         try {
-            const token = localStorage.getItem("jwt") ?? "";
             const resp = await fetch(`${API_BASE}/espacios/crear`, {
                 method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                    "Authorization": `Bearer ${token}`,
-                },
+                headers: { "Content-Type": "application/json" },
+                credentials: "include",              // manda cookie
                 body: JSON.stringify(espacio),
             });
 
             const ct = resp.headers.get("content-type") ?? "";
             const raw = await resp.text();
             const data = ct.includes("application/json") && raw ? JSON.parse(raw) : null;
+
+            if (resp.status === 401) {
+                setError("Sesión expirada. Iniciá sesión nuevamente.");
+                navigate("/login");
+                return;
+            }
 
             if (!resp.ok) {
                 setError(data?.message || (raw || `Error ${resp.status}`));
