@@ -269,7 +269,7 @@ export default function UsuariosListadoPage() {
                         <form className={styles.modalBody} onSubmit={handleGuardarCambios}>
                             <label>
                                 Nombre
-                                <input type="text" value={priNombre} onChange={(e) => setPriNombre(e.target.value)} />
+                                <input type="text" required value={priNombre} onChange={(e) => setPriNombre(e.target.value)} />
                             </label>
                             <label>
                                 Segundo nombre
@@ -277,7 +277,7 @@ export default function UsuariosListadoPage() {
                             </label>
                             <label>
                                 Apellido
-                                <input type="text" value={priApellido} onChange={(e) => setPriApellido(e.target.value)} />
+                                <input type="text" required value={priApellido} onChange={(e) => setPriApellido(e.target.value)} />
                             </label>
                             <label>
                                 Segundo apellido
