@@ -1,28 +1,62 @@
-.input{
-    height: 30px;
-    width: 250px;
+.input {
+    height: 38px;
+    width: 100%;
     font-size: 15px;
     display: block;
-    margin: 0 auto;
-    margin-bottom: 15px;
+    margin: 0 auto 15px;
     text-align: center;
-    border-radius: 5px;
+    border-radius: 6px;
     border: none;
-    background-color: #232323;
-}
-.p{
+    background-color: #2f2f2f;
     color: white;
+    transition: all 0.2s ease-in-out;
 }
 
-.a{
+.input:focus {
+    outline: none;
+    background-color: #3a3a3a;
+    box-shadow: 0 0 7px #2c2c32;
+}
+
+.p {
+
+    color: #d0d0d0;
+}
+
+
+.a {
     text-decoration: underline;
-    color:white;
+    color: #b0b0b0;
+    font-size: 14px;
+    cursor: pointer;
+    margin-top: 5px;
 }
-.a:hover{
-    text-decoration-color: #999999;
+
+.a:hover {
+    color: #ffffff;
 }
-.buttonRow{
-    display: flex;
-    justify-content: center;
-    gap: 10px;
+
+/* fuerza salto de línea entre enlaces sin que se vuelva bloque */
+.a + .a::before {
+    content: "\A";
+    white-space: pre;
 }
+
+.button {
+    width: 100%;
+    padding: 10px;
+    border-radius: 6px;
+    border: none;
+    background-color: #007bff;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    margin-bottom:10px;
+    transition: background 0.2s ease-in-out, transform 0.1s;
+}
+
+.button:hover {
+    background-color: #0063d1;
+    transform: scale(1.02);
+}
+

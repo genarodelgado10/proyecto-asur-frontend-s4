@@ -1,0 +1,64 @@
+#documentype{
+    height: 30px;
+    font-size: 15px;
+    background-color: #232323;
+    width: 100px;
+    margin: 0 auto;
+    border: none;
+    border-radius: 5px;
+    text-align: center;
+}
+#nrodocumento{
+    width: 102px;
+}
+#documento{
+    display: flex;
+    justify-content: center;
+    margin: 0 auto;
+    width: 300px;
+}
+#fechaNac{
+    font-family: Helvetica,system-ui, Avenir, Helvetica, Arial, sans-serif;
+}
+#tipousuario{
+    height: 30px;
+    font-size: 15px;
+    background-color: #232323;
+    width: 125px;
+    margin: 0 auto;
+    border: none;
+    margin-bottom: 15px;
+    border-radius: 5px;
+    text-align: center;
+}
+.input{
+    height: 30px;
+    width: 250px;
+    font-size: 15px;
+    display: block;
+    margin: 0 auto;
+    margin-bottom: 15px;
+    text-align: center;
+    border-radius: 5px;
+    border: none;
+    background-color: #232323;
+}
+#logo{
+    width: 150px;
+    height: auto;
+    filter: drop-shadow(0 8px 10px rgba(0,0,0,0.3))
+}
+.div{
+    padding: 25px;
+    background-color: #181818;
+    border-radius: 15px;
+    width: 500px;
+}
+.buttonRow{
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+.h1{
+    text-shadow: 2px 2px 4px black;
+}
