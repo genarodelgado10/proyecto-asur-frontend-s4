@@ -5,40 +5,44 @@
   align-items: center;
   justify-content: flex-start;
 
-  width: 100%; 
-  min-height: 34em;     
+  width: 800px; 
+  min-height: 50em;     
   background-color: #4a4a4a; 
   color: #ffffff;
-
-  padding-top: 1.5cm;
+  border-radius: 20px;
+  padding-top: 5rem;
 }
 
 .title {
   font-size: 1.8rem;
-  margin-bottom: 1rem;
+  margin-bottom: 3rem;
   color: #ffffff;
+  margin-top: 1rem;
 }
 
 .form {
   display: flex;
   flex-direction: column;
-  width: 300px;
+  width: 400px;
   gap: 10px;
 }
 
 .form label {
   font-weight: 600;
+  text-align: left;
 }
 
 .form input,
 .form textarea {
-  padding: 8px;
+  resize: vertical;
+  padding: 10px;
   border-radius: 6px;
   border: 1px solid #616161;
 }
 
 .button {
   margin-top: 10px;
+  margin-bottom: 80px;
   background-color: #6c63ff;
   color: white;
   border: none;
@@ -46,3 +50,38 @@
   border-radius: 6px;
   cursor: pointer;
 }
+
+input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  accent-color: #202ae2;
+  cursor: pointer;
+  vertical-align: middle;
+  position: relative;
+  top: -1px;
+  margin-left: 10px !important;  
+  margin: 15px;       
+}
+
+.select {
+  width: 400px;
+  padding: 8px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  background-color: #3b3b3b;
+  color: #ffffff;
+  font-size: 16px;
+  cursor: pointer;
+  margin-bottom: 10px;
+}
+
+.select:hover {
+  border-color: #888;
+}
+
+.select:focus {
+  outline: none;
+  border-color: #f7ffb3;
+  box-shadow: 0 0 4px #818181;
+}
+

@@ -4,7 +4,6 @@ import { useNavigate } from "react-router-dom";
 const MenuActividadA = () => {
   const navigate = useNavigate();
   return (
-    <div className={styles.wrapper}>
       <div className={styles.container}>
         <h1 className={styles.title}>Menú de actividades</h1>
 
@@ -32,7 +31,6 @@ const MenuActividadA = () => {
           </button>
         </div>
       </div>
-    </div>
   );
 };
 
