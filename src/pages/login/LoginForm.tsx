@@ -37,6 +37,7 @@ export default function LoginForm() {
             console.error("Error en login:", err);
         }
     };
+  
 
     return (
         <div className={styles.div}>
@@ -77,6 +78,7 @@ export default function LoginForm() {
                     >
                         Regresar
                     </a>
+                    <a href="http://localhost:8080/oauth2/authorization/google"><img className={styles.googlelogin} src="Google__G__logo.svg.png"></img></a>
                 </div>
             </form>
         </div>
