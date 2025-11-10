@@ -1,18 +1,22 @@
 :root {
   --btn-text: #ffffff;
-  --btn-bg: linear-gradient(180deg, #1a2d5c, #0d1a3a);
-  --btn-hover: linear-gradient(180deg, #274d9b, #0f2150);
-  --btn-border: #2f66ff;
+  --btn-bg: linear-gradient(180deg, #3a3a3a, #1f1f1f);   /* gris oscuro */
+  --btn-hover: linear-gradient(180deg, #4a4a4a, #2a2a2a); /* hover gris */
+  --btn-border: #787878; 
   --btn-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
 }
 
 .page {
-  min-height: 100svh;
-  width: 100vw;
+  
   overflow-x: hidden;
-  background: #000;
+  
   color: #fff;
-  position: relative;
+   position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  background: #000;
   left: calc((100vw - 100%) / 2 * -1);
 }
 
@@ -58,9 +62,9 @@
   font-size: 22px;
   letter-spacing: 0.5px;
   color: #ffffff;
-  background: linear-gradient(180deg, #1f6aff, #003cff);
-  border: 2px solid #ffffff;
-  box-shadow: 0 6px 16px rgba(47, 102, 255, 0.45);
+  background: linear-gradient(180deg, #3a3a3a, #1f1f1f);   /* gris oscuro */
+  border: 2px solid #787878;                               /* gris medio */
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);           
   cursor: pointer;
   transition: all 0.25s ease-in-out;
   align-self: flex-start;
@@ -69,9 +73,10 @@
 }
 
 .login:hover {
-  background: linear-gradient(180deg, #4785ff, #1e54ff);
+  background: linear-gradient(180deg, #4a4a4a, #2a2a2a);   /* gris hover */
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
   transform: translateY(-3px) scale(1.05);
-  box-shadow: 0 0 20px rgba(47, 102, 255, 0.6);
+  
 }
 
 .navBar {
