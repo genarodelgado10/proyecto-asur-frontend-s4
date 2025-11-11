@@ -20,6 +20,12 @@ import ProfilesCreate from "./pages/Profiles/ProfilesCreate";
 import ProfilesList from "./pages/Profiles/ProfilesList";
 import ProfilesEdit from "./pages/Profiles/ProfilesEdit";
 
+import FunctionalitiesMenu from "./pages/Functionalities/FunctionalitiesMenu";
+import FunctionalitiesCreate from "./pages/Functionalities/FunctionalitiesCreate";
+import FunctionalitiesList from "./pages/Functionalities/FunctionalitiesList";
+import FunctionalitiesEdit from "./pages/Functionalities/FunctionalitiesEdit";
+
+
 import UsuariosListadoPage from "./pages/ListUsers/UsuariosListadoPage";
 
 export default function App() {
@@ -49,6 +55,13 @@ export default function App() {
         <Route path="/profiles/new" element={<ProfilesCreate />} />
         <Route path="/profiles/list" element={<ProfilesList />} />
         <Route path="/profiles/:id/edit" element={<ProfilesEdit />} />
+
+        {/* funcionalidades (feature/funcionalidades) */}
+        <Route path="/functionalities" element={<FunctionalitiesMenu />} />
+        <Route path="/functionalities/new" element={<FunctionalitiesCreate />} />
+        <Route path="/functionalities/list" element={<FunctionalitiesList />} />
+        <Route path="/functionalities/:id/edit" element={<FunctionalitiesEdit />} />
+
 
         {/* usuarios (usa siempre la misma ruta) */}
         <Route path="/usuariosListado" element={<UsuariosListadoPage />} />

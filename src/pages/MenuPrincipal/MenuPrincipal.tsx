@@ -77,10 +77,10 @@ export default function MenuPrincipal() {
         <div className={styles.navBar}>
           <nav className={styles.nav} aria-label="Navegación principal">
             <a href="#" onClick={(e) => { e.preventDefault(); goTo("/home"); }}>Inicio</a>
-            <a href="#" onClick={(e) => { e.preventDefault(); goTo("/usuarioslistado"); }}>Usuarios</a>
+            <a href="#" onClick={(e) => { e.preventDefault(); goTo("/usuariosListado"); }}>Usuarios</a>
             <a href="#" onClick={(e) => { e.preventDefault(); goTo("/profiles"); }}>Perfiles</a>
-            <a href="#" onClick={(e) => { e.preventDefault(); goTo("/funcionalidades"); }}>Funcionalidades</a>
-            <a href="#" onClick={(e) => { e.preventDefault(); goTo("/actividades"); }}>Actividades</a>
+            <a href="#" onClick={(e) => { e.preventDefault(); goTo("/functionalities"); }}>Funcionalidades</a>
+            <a href="#" onClick={(e) => { e.preventDefault(); goTo("/activities"); }}>Actividades</a>
             <a href="#" onClick={(e) => { e.preventDefault(); goTo("/auditoria"); }}>Auditoría</a>
             <a href="#" onClick={(e) => { e.preventDefault(); goTo("/spaces"); }}>Espacios</a>
           </nav>
