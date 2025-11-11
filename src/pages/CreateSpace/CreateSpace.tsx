@@ -1,14 +1,12 @@
-import { useState } from "react";
+import { useState} from "react";
 import styles from "./CreateSpace.module.css";
 import { useNavigate } from "react-router-dom";
-
 const API_BASE = "http://localhost:8080";
+
 
 export default function CreateSpace() {
     const navigate = useNavigate();
-
     const [error, setError] = useState<string>("");
-
     const [nombre, setNombre] = useState<string>("");
     const [capacidad, setCapacidad] = useState<string>("");
     const [precioSocio, setPrecioSocio] = useState<string>("");

@@ -7,7 +7,7 @@ import CreateUser from './pages/CreateUser/CreateUser'
 import MenuPrincipal from './pages/MenuPrincipal/MenuPrincipal';
 import CreateSpace from './pages/CreateSpace/CreateSpace';
 import CreatedSpace from './pages/CreateSpace/Created';
-
+import MenuEspacios from './pages/Spaces/MenuEspacios';
 
 import Created from './pages/CreateUser/Created';
 // import NewSocio from './pages/CreateUser/NewSocio';
@@ -17,6 +17,7 @@ import Inicial from './pages/inicial/Inicial';
 import Unauthorized from './pages/error/Unauthorized/Unauthorized';
 import Sessionended from './pages/error/ended-session/Ended-session';
 import UsuariosListadoPage from "@/pages/ListUsers/UsuariosListadoPage.tsx";
+
 
 
 
@@ -32,6 +33,7 @@ function App() {
       <Route path="/register" element={<CreateUser/>}/>
       <Route path="/home" element={<MenuPrincipal/>}/>
 
+      <Route path="/spaces/menu" element={<MenuEspacios />} />
       <Route path="/spaces/create" element={<CreateSpace />} />
       <Route path="/spaces/finish" element={<CreatedSpace />} />
 
