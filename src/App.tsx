@@ -19,8 +19,8 @@ import ProfilesMenu from "./pages/Profiles/ProfilesMenu";
 import ProfilesCreate from "./pages/Profiles/ProfilesCreate";
 import ProfilesList from "./pages/Profiles/ProfilesList";
 import ProfilesEdit from "./pages/Profiles/ProfilesEdit";
-
 import UsuariosListadoPage from "./pages/ListUsers/UsuariosListadoPage";
+import ProtectedRoute from "./middleware/ProtectedRoute";
 
 export default function App() {
   return (
@@ -31,11 +31,11 @@ export default function App() {
         <Route path="/login" element={<LoginPage />} />
         <Route path="/reset/ingresar" element={<PasswordReset />} />
         <Route path="/register" element={<CreateUser />} />
-        <Route path="/home" element={<MenuPrincipal />} />
+        <Route path="/home" element={<ProtectedRoute element={<MenuPrincipal/>}/>} />
 
         {/* espacios (develop) */}
-        <Route path="/spaces/create" element={<CreateSpace />} />
-        <Route path="/spaces/finish" element={<CreatedSpace />} />
+        <Route path="/spaces/create" element={<ProtectedRoute element={<CreateSpace />} roles={["ADMIN", "AUXILIAR_ADMINISTRATIVO"]}/>} />
+        <Route path="/spaces/finish" element={<ProtectedRoute element={<CreatedSpace />} roles={["ADMIN", "AUXILIAR_ADMINISTRATIVO"]}/>} />
 
         {/* registro y errores */}
         <Route path="/register/finish" element={<Created />} />
@@ -45,13 +45,13 @@ export default function App() {
         <Route path="/error/expired" element={<Sessionended />} />
 
         {/* perfiles (feature/perfil) */}
-        <Route path="/profiles" element={<ProfilesMenu />} />
-        <Route path="/profiles/new" element={<ProfilesCreate />} />
-        <Route path="/profiles/list" element={<ProfilesList />} />
-        <Route path="/profiles/:id/edit" element={<ProfilesEdit />} />
+        <Route path="/profiles" element={<ProtectedRoute element={<ProfilesMenu />} roles={["ADMIN"]}/>} />
+        <Route path="/profiles/new" element={<ProtectedRoute element={<ProfilesCreate />} roles={["ADMIN"]}/>} />
+        <Route path="/profiles/list" element={<ProtectedRoute element={<ProfilesList />} roles={["ADMIN"]}/>} />
+        <Route path="/profiles/:id/edit" element={<ProtectedRoute element={<ProfilesEdit />} roles={["ADMIN"]}/>} />
 
         {/* usuarios (usa siempre la misma ruta) */}
-        <Route path="/usuariosListado" element={<UsuariosListadoPage />} />
+        <Route path="/usuariosListado" element={<ProtectedRoute element={<UsuariosListadoPage />} roles={["ADMIN", "AUXILIAR_ADMINISTRATIVO"]}/>} />
       </Routes>
     </BrowserRouter>
   );
