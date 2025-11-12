@@ -26,7 +26,7 @@ export default function CreateSpace() {
         observacion: observacion.trim() || null,
     };
 
-    const handleReturn = () => navigate("/home");
+    const handleReturn = () => navigate("/spaces/menu");
 
     const validate = () => {
         if (!espacio.nombre) return "El nombre es obligatorio.";

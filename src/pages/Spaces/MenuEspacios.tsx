@@ -81,7 +81,7 @@ export default function MenuEspacios() {
                 <div className={styles.header}>
                     <button
                         className={styles.backBtn}
-                        onClick={() => navigate(-1)}
+                        onClick={() => navigate("/home")}
                         aria-label="Volver"
                         title="Volver"
                     >
