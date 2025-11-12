@@ -8,12 +8,6 @@ import CreatedSpace from './pages/CreateSpace/Created';
 import MenuEspacios from './pages/Spaces/MenuEspacios';
 import "./index.css";
 
-import LoginPage from "./pages/login/LoginPage";
-import PasswordReset from "./pages/passwordRestart/PasswordRestart";
-import CreateUser from "./pages/CreateUser/CreateUser";
-import MenuPrincipal from "./pages/MenuPrincipal/MenuPrincipal";
-import CreateSpace from "./pages/CreateSpace/CreateSpace";
-import CreatedSpace from "./pages/CreateSpace/Created";
 import Created from "./pages/CreateUser/Created";
 // import NewSocio from "./pages/CreateUser/NewSocio";
 import TokenValidate from "./pages/passwordRestart/TokenValidate";
@@ -31,7 +25,6 @@ import UsuariosListadoPage from "./pages/ListUsers/UsuariosListadoPage";
 
 
 
-function App() {
 
 export default function App() {
   return (
@@ -45,8 +38,6 @@ export default function App() {
         <Route path="/home" element={<MenuPrincipal />} />
 
       <Route path="/spaces/menu" element={<MenuEspacios />} />
-      <Route path="/spaces/create" element={<CreateSpace />} />
-      <Route path="/spaces/finish" element={<CreatedSpace />} />
 
         {/* espacios (develop) */}
         <Route path="/spaces/create" element={<CreateSpace />} />
