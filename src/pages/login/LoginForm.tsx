@@ -25,16 +25,26 @@ export default function LoginForm() {
                 credentials: "include"
             });
 
-            if (!response.ok) {
-                const errorData = await response.json();
-                setError(errorData.message);
-                return;
-            } else {
-                setError("");
-                navigate("/home");
-            }
+           if (!response.ok) {
+    let errorMessage = "Error al iniciar sesión";
+
+    try {
+        const text = await response.text();
+        if (text) {
+            const errorData = JSON.parse(text);
+            errorMessage = errorData.message || errorMessage;
+        }
+    } catch (_) {
+        // ignoramos si no hay cuerpo o no es JSON
+    }
+
+    setError(errorMessage);
+    return;
+} else {
+    setError("");
+    navigate("/home");
+}
         } catch (err) {
-            console.error("Error en login:", err);
         }
     };
   

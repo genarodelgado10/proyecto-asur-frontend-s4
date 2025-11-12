@@ -4,7 +4,7 @@ export default function Created() {
     const navigate = useNavigate();
 
     const handleReturn = () => {
-        navigate("/home");
+        navigate("/spaces/menu");
     };
 
     return (

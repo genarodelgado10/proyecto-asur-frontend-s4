@@ -2,14 +2,13 @@ import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import styles from "./MenuPrincipal.module.css";
 
-import { obtainUserAuth, isUserAuth } from "../../api/authService";
+import { obtainUserAuth, logout } from "../../api/authService";
 import type { Usuario } from "../../types/UsuarioResponse";
 
 export default function MenuPrincipal() {
   const navigate = useNavigate();
 
   const [user, setUser] = useState<Usuario | null>(null);
-  const [validar, setValidar] = useState<boolean | null>(null);
 
   const goTo = (path: string) => {
     navigate(path);
@@ -25,23 +24,13 @@ export default function MenuPrincipal() {
       }
     };
 
-    const checkAuth = async () => {
-      try {
-        const isAuth = await isUserAuth();
-        setValidar(isAuth);
-      } catch {
-        setValidar(false);
-      }
-    };
-
     fetchUser();
-    checkAuth();
   }, []);
 
-
-  useEffect(() => {
-    if (validar === false) navigate("/login");
-  }, [validar, navigate]);
+  const handleCerrar = async () =>{
+    await logout();
+    navigate("/login");
+  }
 
   return (
     <div className={styles.page}>
@@ -67,7 +56,7 @@ export default function MenuPrincipal() {
           <button
             className={styles.login}
             type="button"
-            onClick={() => goTo("/login")}
+            onClick={handleCerrar}
           >
             {user ? `Cerrar sesion (${user.priNombre})` : "Login"}
           </button>
@@ -94,16 +83,6 @@ export default function MenuPrincipal() {
             alt="Asociación de Sordos del Uruguay"
             className={styles.heroImg}
           />
-
-          <div className={styles.authState}>
-            {validar === null ? (
-              <p>Esperando...</p>
-            ) : validar ? (
-              <p>Usuario autenticado {user ? `— Bienvenido ${user.priNombre}` : ""}</p>
-            ) : (
-              <p>Usuario no autenticado</p>
-            )}
-          </div>
         </div>
       </main>
     </div>
