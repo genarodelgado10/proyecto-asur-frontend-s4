@@ -21,6 +21,16 @@ import ProfilesCreate from "./pages/Profiles/ProfilesCreate";
 import ProfilesList from "./pages/Profiles/ProfilesList";
 import ProfilesEdit from "./pages/Profiles/ProfilesEdit";
 
+import ProfilesAccessMenu from "./pages/Profiles/Access-Funcionalities/ProfilesAccessMenu";
+import ProfilesAccessAssign from "./pages/Profiles/Access-Funcionalities/ProfilesAccessAssign";
+import ProfilesAccessList from "./pages/Profiles/Access-Funcionalities/ProfilesAccessList";
+
+import FunctionalitiesMenu from "./pages/Functionalities/FunctionalitiesMenu";
+import FunctionalitiesCreate from "./pages/Functionalities/FunctionalitiesCreate";
+import FunctionalitiesList from "./pages/Functionalities/FunctionalitiesList";
+import FunctionalitiesEdit from "./pages/Functionalities/FunctionalitiesEdit";
+
+
 import UsuariosListadoPage from "./pages/ListUsers/UsuariosListadoPage";
 import ProtectedRoute from "./middleware/ProtectedRoute";
 
@@ -56,6 +66,18 @@ export default function App() {
         <Route path="/profiles/new" element={<ProfilesCreate />} />
         <Route path="/profiles/list" element={<ProfilesList />} />
         <Route path="/profiles/:id/edit" element={<ProfilesEdit />} />
+
+        {/* accesos de funcionalidades */}
+        <Route path="/profiles/access" element={<ProfilesAccessMenu />} />
+        <Route path="/profiles/access/assign" element={<ProfilesAccessAssign />} />
+        <Route path="/profiles/access/list" element={<ProfilesAccessList />} />
+
+        {/* funcionalidades */}
+        <Route path="/functionalities" element={<FunctionalitiesMenu />} />
+        <Route path="/functionalities/new" element={<FunctionalitiesCreate />} />
+        <Route path="/functionalities/list" element={<FunctionalitiesList />} />
+        <Route path="/functionalities/:id/edit" element={<FunctionalitiesEdit />} />
+
 
         {/* usuarios (usa siempre la misma ruta) */}
         <Route path="/usuariosListado" element={<ProtectedRoute element={<UsuariosListadoPage />} roles={["ADMIN", "AUXILIAR_ADMINISTRATIVO"]}/>} />
