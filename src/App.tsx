@@ -1,4 +1,11 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import LoginPage from './pages/login/LoginPage'
+import PasswordReset from './pages/passwordRestart/PasswordRestart'
+import CreateUser from './pages/CreateUser/CreateUser'
+import MenuPrincipal from './pages/MenuPrincipal/MenuPrincipal';
+import CreateSpace from './pages/CreateSpace/CreateSpace';
+import CreatedSpace from './pages/CreateSpace/Created';
+import MenuEspacios from './pages/Spaces/MenuEspacios';
 import "./index.css";
 
 import LoginPage from "./pages/login/LoginPage";
@@ -22,6 +29,10 @@ import ProfilesEdit from "./pages/Profiles/ProfilesEdit";
 
 import UsuariosListadoPage from "./pages/ListUsers/UsuariosListadoPage";
 
+
+
+function App() {
+
 export default function App() {
   return (
     <BrowserRouter>
@@ -32,6 +43,10 @@ export default function App() {
         <Route path="/reset/ingresar" element={<PasswordReset />} />
         <Route path="/register" element={<CreateUser />} />
         <Route path="/home" element={<MenuPrincipal />} />
+
+      <Route path="/spaces/menu" element={<MenuEspacios />} />
+      <Route path="/spaces/create" element={<CreateSpace />} />
+      <Route path="/spaces/finish" element={<CreatedSpace />} />
 
         {/* espacios (develop) */}
         <Route path="/spaces/create" element={<CreateSpace />} />
