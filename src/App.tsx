@@ -38,8 +38,6 @@ export default function App() {
         <Route path="/home" element={<MenuPrincipal />} />
 
       <Route path="/spaces/menu" element={<MenuEspacios />} />
-      <Route path="/spaces/create" element={<CreateSpace />} />
-      <Route path="/spaces/finish" element={<CreatedSpace />} />
 
         {/* espacios (develop) */}
         <Route path="/spaces/create" element={<CreateSpace />} />
