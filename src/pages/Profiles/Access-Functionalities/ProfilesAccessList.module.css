@@ -1,0 +1,193 @@
+.page {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-block: 16px 24px;
+}
+
+.card {
+  background-color: #101010;
+  padding: 3.5rem 4.5rem;
+  border-radius: 18px;
+  box-shadow: 0 0 30px rgba(0,0,0,.5);
+  width: 880px;
+  max-width: 98vw;
+  text-align: center;
+  transition: transform .3s ease, box-shadow .3s ease;
+  overflow: hidden;
+}
+
+.logo {
+  width: 140px;
+  height: auto;
+  margin-bottom: 1.5rem;
+}
+
+.title {
+  font-size: 2.1rem;
+  color: #ffffff;
+  margin-bottom: 1.2rem;
+}
+
+.filters {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  align-items: end;
+  margin: 6px 0 18px;
+}
+
+.filterItem label {
+  display: block;
+  font-size: 1.3rem;
+  color: #9aa0ff;
+  margin: 0 0 6px 2px;
+  text-align: left;
+}
+
+.select {
+  width: 100%;
+  height: 42px;
+  border-radius: 10px;
+  border: 1px solid #2b2b2b;
+  background: #161616;
+  color: #e9eaff;
+  padding: 0 9px;
+  outline: none;
+  font-size: 1.1rem;
+  box-sizing: border-box;
+}
+
+.btnClear {
+  height: 42px;
+  padding: 0 12px;
+  min-width: 140px;
+  border-radius: 10px;
+  border: 1px solid #2b2b2b;
+  background: #232323;
+  color: #eef0ff;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+}
+.btnClear:hover { background: #2b2b2b; color: #fff; border-color: #3a3a3a; }
+
+@media (max-width: 720px) {
+  .filters { grid-template-columns: 1fr; gap: 10px; }
+}
+
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  margin-bottom: 1rem;
+  color: #fff;
+  font-size: 1.05rem;
+  background: #111;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.table thead th {
+  padding: 1rem;
+  font-size: 1.25rem;          
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #c7cbff;               
+  text-shadow: 0 0 6px rgba(111,130,255,0.4);
+  border-bottom: 2px solid #5d63ff;
+  text-align: center;
+}
+
+.table tbody tr {
+  position: relative;
+}
+.table tbody tr::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: #444;
+  pointer-events: none;
+}
+
+.table tbody td {
+  padding: 1rem;
+  text-align: center;
+  color: #ddd;
+  font-size: 1.15rem;
+}
+
+
+.actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: .6rem;
+  flex-wrap: nowrap;
+}
+
+.btnDelete,
+.confirmBtn,
+.cancelBtn,
+.btnVolver {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  padding: 0 16px;
+  min-width: 120px;
+  margin: 0;
+  border: none;
+  border-radius: 10px;
+  background-color: #3b3e99;
+  color: #fff;
+  font-size: 1.2rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color .2s ease, filter .2s ease;
+}
+
+.btnVolver { margin-top: .5rem; }
+
+.confirmBtn:hover,
+.cancelBtn:hover,
+.btnVolver:hover {
+  background-color: #404392;
+  filter: brightness(1.05);
+}
+
+.btnDelete { background-color: #b33131; }
+.btnDelete:hover { background-color: #d14747; }
+
+.confirmBox {
+  margin-top: 1.4rem;
+  background: #121212;
+  padding: 1.2rem 1.4rem;
+  border: 1px solid #2b2b2b;
+  border-radius: 10px;
+  width: 100%;
+}
+
+.confirmText {
+  color: #d9dbff;
+  font-size: 1.15rem;
+  font-weight: 600;
+  text-align: center;
+  margin: 0 0 0.9rem 0;
+}
+
+.confirmActions {
+  margin-top: 0.4rem;
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.muted { color: #b8bbf0; text-align: center; }

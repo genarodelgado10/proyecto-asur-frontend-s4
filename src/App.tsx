@@ -20,6 +20,10 @@ import ProfilesCreate from "./pages/Profiles/ProfilesCreate";
 import ProfilesList from "./pages/Profiles/ProfilesList";
 import ProfilesEdit from "./pages/Profiles/ProfilesEdit";
 
+import ProfilesAccessMenu from "./pages/Profiles/Access-Functionalities/ProfilesAccessMenu";
+import ProfilesAccessAssign from "./pages/Profiles/Access-Functionalities/ProfilesAccessAssign";
+import ProfilesAccessList from "./pages/Profiles/Access-Functionalities/ProfilesAccessList";
+
 import FunctionalitiesMenu from "./pages/Functionalities/FunctionalitiesMenu";
 import FunctionalitiesCreate from "./pages/Functionalities/FunctionalitiesCreate";
 import FunctionalitiesList from "./pages/Functionalities/FunctionalitiesList";
@@ -55,6 +59,11 @@ export default function App() {
         <Route path="/profiles/new" element={<ProfilesCreate />} />
         <Route path="/profiles/list" element={<ProfilesList />} />
         <Route path="/profiles/:id/edit" element={<ProfilesEdit />} />
+
+        {/* acceso de funcionalidades (dentro de perfiles) */}
+        <Route path="/profiles/access" element={<ProfilesAccessMenu />} />
+        <Route path="/profiles/access/assign" element={<ProfilesAccessAssign />} />
+        <Route path="/profiles/access/list" element={<ProfilesAccessList />} />
 
         {/* funcionalidades (feature/funcionalidades) */}
         <Route path="/functionalities" element={<FunctionalitiesMenu />} />
