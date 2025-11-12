@@ -1,6 +1,9 @@
 import {useState, useEffect} from "react";
 import styles from "./CreateUser.module.css";
 import {useLocation, useNavigate} from "react-router-dom";
+import type { PaisResponse } from "@/types/PaisResponse";
+import type { CiudadResponse } from "@/types/CiudadResponse";
+import type { DepartamentoResponse } from "@/types/DepartamentoResponse";
 export default function CreateUser(){
     const navigate = useNavigate();
     const location = useLocation();
@@ -12,23 +15,58 @@ export default function CreateUser(){
     const [tipDoc, setTipDoc]= useState("ERROR");
     const [doc, setDoc] = useState("");
     const [fechNac, setFechNac] = useState("");
-    const [pais, setPais] = useState("");
-    const [departamento, setDepartamento] = useState("");
-    const [ciudad, setCiudad] = useState("");
+    const [pais, setPais] = useState<number | "">(0);
+    const [departamento, setDepartamento] = useState<number | "">(0);
+    const [ciudad, setCiudad] = useState<number | "">(0);
     const [cal, setCal] = useState("");
     const [nroPuert, setNroPuert] = useState("");
     const [codPost, setCodPost] = useState("");
     const [tipousuario, setTipoUsuario] = useState("ERROR");
     const [email, setEmail] = useState("");
     const [contra, setContra] = useState("");
+
+    const [paises, setPaises] = useState<PaisResponse[]>([]);
+    const [ciudades, setCiudades] = useState<CiudadResponse[]>([]);
+    const [departamentos, setDepartamentos] = useState<DepartamentoResponse[]>([]);
     
+
+
     useEffect(()=> {
         const params = new URLSearchParams(location.search);
         const emailFromUrl = params.get("email");
         if(emailFromUrl){
             setEmail(emailFromUrl);
-    }
-    },[location.search]);
+        }
+    },[location.search],);
+    useEffect(() => {
+        fetch("http://localhost:8080/pais/listar", {
+        method: "GET",
+        headers:{
+            "Content-type": "application/json",
+        }
+    }).then((res) => res.json())
+        .then((data) => setPaises(data))
+        .catch(console.error);
+
+        fetch("http://localhost:8080/departamento/listar", {
+            method: "GET",
+            headers:{
+                "Content-type": "application/json",
+            }
+        }).then((res) => res.json())
+        .then((data) => setDepartamentos(data))
+        .catch(console.error);
+
+        fetch("http://localhost:8080/ciudad/listar", {
+            method: "GET",
+            headers:{
+                "Content-type": "application/json",
+            }
+        }).then((res) => res.json())
+        .then((data) => setCiudades(data))
+        .catch(console.error);
+}, []);
+
     
 
     const usuario = {
@@ -61,6 +99,12 @@ export default function CreateUser(){
             setError("Tipo de documento erroneo");
         } else if(tipousuario === "ERROR"){
             setError("Tipo de usuario erroneo");
+        } else if(pais == 0){
+            setError("Pais erroneo")
+        } else if(departamento == 0){
+            setError("Departamento erroneo")
+        } else if(ciudad == 0){
+            setError("Ciudad erronea")
         } else {
         try{
             const response = await fetch("http://localhost:8080/usuarios/crear", {
@@ -107,9 +151,30 @@ export default function CreateUser(){
                 </div>
 
                 <input className={styles.input} type="date" id={styles.fechaNac} value={fechNac} onChange={(e) => setFechNac(e.target.value)} ></input>
-                <input className={styles.input} type="text" placeholder="Pais" value={pais} onChange={(e) => setPais(e.target.value)} required></input>
-                <input className={styles.input} type="text" placeholder="Departamento" value={departamento} onChange={(e) => setDepartamento(e.target.value)} required></input>
-                <input className={styles.input} type="text" placeholder="Ciudad" value={ciudad} onChange={(e) => setCiudad(e.target.value)} required></input>
+                <select className={styles.select} value={pais} onChange={(e) => setPais(Number(e.target.value))}>
+                    <option value="0">Selecciona un pais</option>
+                    {paises.map((pais) => (
+                        <option key={pais.id} value={pais.id}>
+                            {pais.nombre}
+                        </option>
+                    ))}
+                </select>
+                <select className={styles.select} value={departamento} onChange={(e) => setDepartamento(Number(e.target.value))}>
+                    <option value="0">Selecciona un departamento</option>
+                    {departamentos.map((departamento) => (
+                        <option key={departamento.id} value={departamento.id}>
+                            {departamento.nombre}
+                        </option>
+                    ))}
+                </select>
+                <select className={styles.select} value={ciudad} onChange={(e) => setCiudad(Number(e.target.value))}>
+                    <option value="0">Selecciona una ciudad</option>
+                    {ciudades.map((ciudad) => (
+                        <option key={ciudad.id} value={ciudad.id}>
+                            {ciudad.nombre}
+                        </option>
+                    ))}
+                </select>                
                 <input className={styles.input} type="text" placeholder="Calle" value={cal} onChange={(e) => setCal(e.target.value)} required></input>
                 <input className={styles.input} type="text" placeholder="Numero de puerta" value={nroPuert} onChange={(e) => setNroPuert(e.target.value)} required></input>
                 <input className={styles.input} type="text" placeholder="Codigo postal" value={codPost} onChange={(e) => setCodPost(e.target.value)} required></input>
