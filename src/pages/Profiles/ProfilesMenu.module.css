@@ -4,7 +4,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding-block: 16px 24px; 
+  padding-block: 16px 24px;
 }
 
 .card {
@@ -16,14 +16,13 @@
   flex-direction: column;
   align-items: center;
   text-align: center;
-  width: 700px;      
-  max-width: 96vw;      
+  width: 700px;
+  max-width: 96vw;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-
 .logo {
-  width: 140px; 
+  width: 140px;
   height: auto;
   margin-bottom: 1.5rem;
 }
@@ -42,9 +41,10 @@
 }
 
 .buttonPrimary,
-.buttonSecondary {
+.buttonSecondary,
+.buttonAccent {
   width: 100%;
-  padding: 1rem;   
+  padding: 1rem;
   border: none;
   border-radius: 8px;
   font-size: 1.2rem;
@@ -68,5 +68,15 @@
 }
 
 .buttonSecondary:hover {
+  background-color: #3b3e99;
+}
+
+.buttonAccent {
+  background-color: #1e1e1e;
+  color: white;
+  border: 1px solid #3b3e99;
+}
+
+.buttonAccent:hover {
   background-color: #3b3e99;
 }

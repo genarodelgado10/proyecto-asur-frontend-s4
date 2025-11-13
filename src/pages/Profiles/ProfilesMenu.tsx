@@ -3,7 +3,7 @@ import styles from "./ProfilesMenu.module.css";
 
 export default function ProfilesMenu() {
   const navigate = useNavigate();
-  const logo = "/android-chrome-512x512.png"; 
+  const logo = "/android-chrome-512x512.png";
 
   return (
     <div className={styles.page}>
@@ -12,11 +12,26 @@ export default function ProfilesMenu() {
         <h1 className={styles.title}>Gestión de Perfiles</h1>
 
         <div className={styles.actions}>
-          <button onClick={() => navigate("/profiles/new")} className={styles.buttonPrimary}>
+          <button
+            onClick={() => navigate("/profiles/new")}
+            className={styles.buttonPrimary}
+          >
             Ingresar Perfil
           </button>
-          <button onClick={() => navigate("/profiles/list")} className={styles.buttonSecondary}>
+
+          <button
+            onClick={() => navigate("/profiles/list")}
+            className={styles.buttonSecondary}
+          >
             Listado de Perfiles
+          </button>
+
+          <button
+            onClick={() => navigate("/profiles/access")}
+            className={styles.buttonAccent}
+            aria-label="Acceso de funcionalidades por perfil"
+          >
+            Acceso de funcionalidades
           </button>
         </div>
       </div>
