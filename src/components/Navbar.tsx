@@ -8,25 +8,26 @@ export default function Navbar(){
     return (
         <>
         <header className={styles.header}>
-            <nav className={styles.navBar}>
                 <div className={styles.navContainer}>
-                    <button className={styles.burger}>
-                    </button>
                     <div className={styles.logo}>
                         <img src="android-chrome-512x512.png"/>
                     </div>
+
+                    <nav className={styles.navCenter}>
+                        <a onClick={(e) => { e.preventDefault(); goTo("/home");}} className={styles.a}>Inicio</a>
+                        <a onClick={(e) => { e.preventDefault(); goTo("/usuarioslistado"); }} className={styles.a}>Usuario</a>
+                        <a onClick={(e) => { e.preventDefault(); goTo("/actividad"); }} className={styles.a}>Actividad</a>
+                        <a onClick={(e) => { e.preventDefault(); goTo("/spaces/menu"); }} className={styles.a}>Espacios</a>
+                        <a onClick={(e) => { e.preventDefault(); goTo("/profiles"); }} className={styles.a}>Perfiles</a>
+                        <a className={styles.a}>Funcionalidades</a>
+                        <a className={styles.a}>Auditorias</a>
+                    </nav>
 
                     <div className={styles.user}>
                         <span className={styles.username}>Nombre del usuario</span>
                     </div>
 
-                    <div className={styles.navLinks}>
-                        <a>Actividad</a>
-                        <a>Proyectos</a>
-                        <a>actividad</a>
-                    </div>
                 </div>
-            </nav>
         </header>
 
 
