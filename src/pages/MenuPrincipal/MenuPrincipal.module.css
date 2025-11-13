@@ -15,7 +15,7 @@
   left: 0;
   height: 100%;
   width: 100%;
-  background: #000;
+  background: #232323;
   left: calc((100vw - 100%) / 2 * -1);
 }
 
@@ -26,7 +26,7 @@
   z-index: 50;
   width: 100%;
   backdrop-filter: saturate(130%) blur(8px);
-  background: linear-gradient(180deg, rgba(20, 30, 60, 0.9), rgba(0, 0, 0, 0.9));
+  background: #232323;
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
 }
@@ -61,8 +61,8 @@
   font-size: 22px;
   letter-spacing: 0.5px;
   color: #ffffff;
-  background: linear-gradient(180deg, #3a3a3a, #1f1f1f);   /* gris oscuro */
-  border: 2px solid #787878;                               /* gris medio */
+  background: linear-gradient(180deg, #3a3a3a, #1f1f1f);   
+  border: 2px solid #787878;                               
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);           
   cursor: pointer;
   transition: all 0.25s ease-in-out;
@@ -72,7 +72,7 @@
 }
 
 .login:hover {
-  background: linear-gradient(180deg, #4a4a4a, #2a2a2a);   /* gris hover */
+  background: linear-gradient(180deg, #4a4a4a, #2a2a2a);   
   box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
   transform: translateY(-3px) scale(1.05);
   
@@ -100,7 +100,7 @@
   font-size: 22px;
   color: var(--btn-text);
   text-decoration: none;
-  background: var(--btn-bg);
+  background: #232323;
   border: 1px solid var(--btn-border);
   box-shadow: var(--btn-shadow);
   transition: transform 0.12s ease, filter 0.12s ease, background 0.12s ease;
@@ -115,30 +115,25 @@
   min-height: calc(100svh - 120px);
   display: flex;
   justify-content: center;
-  align-items: flex-start;
-  padding-top: 60px;
+  align-items: center;    
+  padding-top: 0;    
 }
 .card {
   width: min(1400px, 92vw);
   display: flex;
   justify-content: center;
   border-radius: 24px;
-  background: none;
+  background: #232323;
   overflow: hidden;
 }
 .heroImg {
   width: 110%;
   max-width: 1500px;
-  transform: scale(1.15); 
-  transform-origin: center;
   object-fit: contain;
-  filter: brightness(0.9) contrast(1.1);
-  background: #000;
-  padding: 10px;
-  border-radius: 16px;
   display: block;
   margin: 0 auto;
 }
+
 
 .burger,
 .burgerBar,
@@ -147,6 +142,23 @@
 .mobileMenuOpen {
   display: none !important;
 }
+
+.authState {
+  position: absolute;
+  top: 25px;                     
+  left: 50%;                     
+  transform: translateX(-50%);   
+  font-size: 22px;               
+  font-weight: 700;              
+  color: #e5e8ff;                
+  text-shadow: 0 2px 3px rgba(0, 0, 0, 0.6); 
+  opacity: 0.95;
+  z-index: 120;
+  pointer-events: none;          
+  white-space: nowrap;          
+}
+
+
 
 @media (max-width: 900px) {
   .nav a {
