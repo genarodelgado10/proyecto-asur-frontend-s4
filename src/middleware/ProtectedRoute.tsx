@@ -19,9 +19,9 @@ export default function ProtectedRoute({ element, roles}: ProtectedRouteProps) {
                     setAuthorized(false)
                     return;
                 } else {
-                    setAuthorized(true);
                     const user = await obtainUserAuth();
-                    setUserRole(user?.tipoUsuario || null);
+                    setUserRole(user.tipoUsuario);
+                    setAuthorized(true);
                 }
             } catch {
                 setAuthorized(false);
@@ -29,7 +29,7 @@ export default function ProtectedRoute({ element, roles}: ProtectedRouteProps) {
         };
 
         checkAuth();
-    }, [roles]);
+    }, []);
 
     if(authorized === null){
         return <div>Cargando...</div>;
