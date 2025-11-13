@@ -21,9 +21,10 @@ import ProfilesCreate from "./pages/Profiles/ProfilesCreate";
 import ProfilesList from "./pages/Profiles/ProfilesList";
 import ProfilesEdit from "./pages/Profiles/ProfilesEdit";
 
-import ProfilesAccessMenu from "./pages/Profiles/Access-Funcionalities/ProfilesAccessMenu";
-import ProfilesAccessAssign from "./pages/Profiles/Access-Funcionalities/ProfilesAccessAssign";
-import ProfilesAccessList from "./pages/Profiles/Access-Funcionalities/ProfilesAccessList";
+import ProfilesAccessMenu from "./pages/Profiles/Access-Functionalities/ProfilesAccessMenu";
+import ProfilesAccessAssign from "./pages/Profiles/Access-Functionalities/ProfilesAccessAssign";
+import ProfilesAccessList from "./pages/Profiles/Access-Functionalities/ProfilesAccessList";
+
 
 import FunctionalitiesMenu from "./pages/Functionalities/FunctionalitiesMenu";
 import FunctionalitiesCreate from "./pages/Functionalities/FunctionalitiesCreate";
