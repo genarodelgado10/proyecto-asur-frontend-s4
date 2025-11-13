@@ -13,7 +13,6 @@ const commonOpts: RequestInit = {
   credentials: "include",
   headers: {
     "Content-Type": "application/json",
-    Authorization: `Bearer ${localStorage.getItem("jwt") || ""}`,
   },
 };
 
@@ -66,12 +65,16 @@ export async function listarFuncionalidades(params?: {
   if (params?.page != null) qs.set("page", String(params.page));
   if (params?.size != null) qs.set("size", String(params.size));
 
-  const url = `${BASE_URL}/funcionalidades/listar${qs.toString() ? `?${qs.toString()}` : ""}`;
+  const url = `${BASE_URL}/funcionalidades/listar${
+    qs.toString() ? `?${qs.toString()}` : ""
+  }`;
+
   const res = await fetch(url, { ...commonOpts, method: "GET" });
   if (!res.ok) throw new Error("Error al obtener las funcionalidades");
 
   const data = await res.json();
-  return (Array.isArray(data) ? data : []).map(fromDTO);
+  const items = Array.isArray(data) ? data : data?.content ?? [];
+  return items.map(fromDTO);
 }
 
 export async function obtenerFuncionalidad(id: number): Promise<Funcionalidad> {
@@ -112,7 +115,7 @@ export async function actualizarFuncionalidad(
   data: { nombre: string; descripcion: string; estado: EstadoFunc }
 ): Promise<void> {
   const payload = toRequest({
-    nombre: data.nombre,                         
+    nombre: data.nombre,
     descripcion: data.descripcion,
     estado: data.estado === "ACTIVO",
   });
