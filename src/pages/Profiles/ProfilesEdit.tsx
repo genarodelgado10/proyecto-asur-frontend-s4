@@ -72,6 +72,7 @@ export default function ProfilesEdit() {
         nombre: nombre.trim(),
         descripcion: descripcion.trim(),
       });
+      alert(`✅ Perfil "${nombre}" modificado correctamente.`);
       navigate("/profiles/list");
     } catch (e: any) {
       alert(e?.message ?? "Error al actualizar el perfil");
@@ -80,6 +81,7 @@ export default function ProfilesEdit() {
       setConfirmVisible(false);
     }
   };
+
 
   return (
     <div className={styles.page}>

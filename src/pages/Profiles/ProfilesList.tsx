@@ -73,8 +73,14 @@ export default function ProfilesList() {
   const handleConfirm = async () => {
     if (!perfilSeleccionado || !accion) return;
     try {
-      if (accion === "ELIMINAR") await eliminarPerfil(perfilSeleccionado.id);
-      if (accion === "REACTIVAR") await reactivarPerfil(perfilSeleccionado.id);
+      if (accion === "ELIMINAR") {
+        await eliminarPerfil(perfilSeleccionado.id);
+        alert(`🗑️ Perfil "${perfilSeleccionado.nombre}" eliminado correctamente.`);
+      }
+      if (accion === "REACTIVAR") {
+        await reactivarPerfil(perfilSeleccionado.id);
+        alert(`🔄 Perfil "${perfilSeleccionado.nombre}" reactivado correctamente.`);
+      }
       await recargar();
     } catch (e: any) {
       alert(e?.message ?? "Error en la operación");
@@ -84,6 +90,7 @@ export default function ProfilesList() {
       setAccion(null);
     }
   };
+
 
   return (
     <div className={styles.page}>
