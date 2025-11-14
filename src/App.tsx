@@ -58,17 +58,17 @@ export default function App() {
         <Route path="/error/expired" element={<Sessionended />} />
 
         {/* perfiles (feature/perfil) */}
-        <Route path="/profiles" element={<ProfilesMenu />} />
-        <Route path="/profiles/new" element={<ProfilesCreate />} />
-        <Route path="/profiles/list" element={<ProfilesList />} />
-        <Route path="/profiles/:id/edit" element={<ProfilesEdit />} />
+        <Route path="/profiles" element={<ProtectedRoute element={<ProfilesMenu/>} roles={["ADMIN"]}/>} />
+        <Route path="/profiles/new" element={<ProtectedRoute element={<ProfilesCreate/>} roles={["ADMIN"]}/>} />
+        <Route path="/profiles/list" element={<ProtectedRoute element={<ProfilesList/>} roles={["ADMIN"]}/>} />
+        <Route path="/profiles/:id/edit" element={<ProtectedRoute element={<ProfilesEdit/>} roles={["ADMIN"]}/>} />
 
   
         {/* funcionalidades */}
-        <Route path="/functionalities" element={<FunctionalitiesMenu />} />
-        <Route path="/functionalities/new" element={<FunctionalitiesCreate />} />
-        <Route path="/functionalities/list" element={<FunctionalitiesList />} />
-        <Route path="/functionalities/:id/edit" element={<FunctionalitiesEdit />} />
+        <Route path="/functionalities" element={<ProtectedRoute element={<FunctionalitiesMenu/>} roles={["ADMIN"]}/>} />
+        <Route path="/functionalities/new" element={<ProtectedRoute element={<FunctionalitiesCreate/>} roles={["ADMIN"]}/>} />
+        <Route path="/functionalities/list" element={<ProtectedRoute element={<FunctionalitiesList/>} roles={["ADMIN"]}/>} />
+        <Route path="/functionalities/:id/edit" element={<ProtectedRoute element={<FunctionalitiesEdit/>} roles={["ADMIN"]}/>} />
 
 
         {/* usuarios (usa siempre la misma ruta) */}

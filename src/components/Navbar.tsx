@@ -1,16 +1,38 @@
 import { useNavigate } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { obtainUserAuth, logout } from "@/api/authService";
 import styles from "./Navbar.module.css"
+import type { Usuario } from "@/types/UsuarioResponse";
 export default function Navbar(){
+    const [user, setUser] = useState<Usuario | null>(null);
       const navigate = useNavigate();
       const goTo = (path: string) => {
         navigate(path);
         };
+
+          useEffect(() => {
+            const fetchUser = async () => {
+              try {
+                const usuario = await obtainUserAuth();
+                setUser(usuario);
+              } catch {
+                setUser(null);
+              }
+            };
+        
+            fetchUser();
+          }, []);
+
+          const handleCerrar = async () =>{
+                await logout();
+                navigate("/login");
+          }
     return (
         <>
-        <header className={styles.header}>
+        <header className={styles.headerNav}>
                 <div className={styles.navContainer}>
-                    <div className={styles.logo}>
-                        <img src="android-chrome-512x512.png"/>
+                    <div className={styles.logoNav}>
+                        <img src="/android-chrome-512x512.png"/>
                     </div>
 
                     <nav className={styles.navCenter}>
@@ -19,12 +41,19 @@ export default function Navbar(){
                         <a onClick={(e) => { e.preventDefault(); goTo("/actividad"); }} className={styles.a}>Actividad</a>
                         <a onClick={(e) => { e.preventDefault(); goTo("/spaces/menu"); }} className={styles.a}>Espacios</a>
                         <a onClick={(e) => { e.preventDefault(); goTo("/profiles"); }} className={styles.a}>Perfiles</a>
-                        <a className={styles.a}>Funcionalidades</a>
+                        <a onClick={(e) => { e.preventDefault(); goTo("/functionalities"); }} className={styles.a}>Funcionalidades</a>
                         <a className={styles.a}>Auditorias</a>
                     </nav>
 
-                    <div className={styles.user}>
-                        <span className={styles.username}>Nombre del usuario</span>
+                    <div className={styles.userNav}>
+                        {user ? (
+                            <>
+                        <span className={styles.username}>{user?.priNombre} {user?.priApellido}</span>
+                        <a onClick={handleCerrar} className={styles.cerrar}>Cerrar sesion</a>
+                            </>
+                        ):(
+                            <a href="/login">Iniciar sesion</a>
+                        )}
                     </div>
 
                 </div>

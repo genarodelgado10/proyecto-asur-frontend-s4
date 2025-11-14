@@ -1,12 +1,15 @@
 import { useNavigate } from "react-router-dom";
 import styles from "./ProfilesMenu.module.css";
+import Navbar from '@/components/Navbar';
 
 export default function ProfilesMenu() {
   const navigate = useNavigate();
   const logo = "/android-chrome-512x512.png"; 
 
   return (
-    <div className={styles.page}>
+    <>
+            <Navbar/>
+            <div className={styles.page}>
       <div className={styles.card}>
         <img src={logo} alt="Logo ASUR" className={styles.logo} />
         <h1 className={styles.title}>Gestión de Perfiles</h1>
@@ -21,5 +24,7 @@ export default function ProfilesMenu() {
         </div>
       </div>
     </div>
+    </>
+    
   );
 }
