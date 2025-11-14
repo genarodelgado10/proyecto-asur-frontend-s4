@@ -36,6 +36,8 @@ export default function Navbar(){
                     </div>
 
                     <nav className={styles.navCenter}>
+                        {user?.tipoUsuario == "ADMIN" ? (
+                            <>
                         <a onClick={(e) => { e.preventDefault(); goTo("/home");}} className={styles.a}>Inicio</a>
                         <a onClick={(e) => { e.preventDefault(); goTo("/usuarioslistado"); }} className={styles.a}>Usuario</a>
                         <a onClick={(e) => { e.preventDefault(); goTo("/actividad"); }} className={styles.a}>Actividad</a>
@@ -43,6 +45,42 @@ export default function Navbar(){
                         <a onClick={(e) => { e.preventDefault(); goTo("/profiles"); }} className={styles.a}>Perfiles</a>
                         <a onClick={(e) => { e.preventDefault(); goTo("/functionalities"); }} className={styles.a}>Funcionalidades</a>
                         <a className={styles.a}>Auditorias</a>
+
+                            </>
+                        ) : (
+                            <></>
+                        )}
+                        {user?.tipoUsuario == "AUXILIAR_ADMINISTRATIVO" ? (
+                            <>
+                        <a onClick={(e) => { e.preventDefault(); goTo("/home");}} className={styles.a}>Inicio</a>
+                        <a onClick={(e) => { e.preventDefault(); goTo("/usuarioslistado"); }} className={styles.a}>Usuario</a>
+                        <a onClick={(e) => { e.preventDefault(); goTo("/actividad"); }} className={styles.a}>Actividad</a>
+                        <a onClick={(e) => { e.preventDefault(); goTo("/spaces/menu"); }} className={styles.a}>Espacios</a>
+                            </>
+                        ) : (
+                            <></>
+                        )}
+                        {user?.tipoUsuario == "SOCIO" ? (
+                            <>
+                        <a onClick={(e) => { e.preventDefault(); goTo("/home");}} className={styles.a}>Inicio</a>
+                        <a onClick={(e) => { e.preventDefault(); goTo("/actividad"); }} className={styles.a}>Actividad</a>
+                        <a onClick={(e) => { e.preventDefault(); goTo("/spaces/menu"); }} className={styles.a}>Espacios</a>
+                            </>
+                        ) : (
+                            <></>
+                        )}
+                        {user?.tipoUsuario == "NO_SOCIO" ? (
+                            <>
+                        <a onClick={(e) => { e.preventDefault(); goTo("/home");}} className={styles.a}>Inicio</a>
+                        <a onClick={(e) => { e.preventDefault(); goTo("/actividad"); }} className={styles.a}>Actividad</a>
+                        <a onClick={(e) => { e.preventDefault(); goTo("/spaces/menu"); }} className={styles.a}>Espacios</a>
+                            </>
+                        ) : (
+                            <></>
+                        )}
+
+                        
+                        
                     </nav>
 
                     <div className={styles.userNav}>
