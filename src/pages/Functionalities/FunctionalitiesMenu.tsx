@@ -1,11 +1,15 @@
 import { useNavigate } from "react-router-dom";
 import styles from "./FunctionalitiesMenu.module.css";
+import Navbar from '@/components/Navbar';
+
 
 export default function FunctionalitiesMenu() {
   const navigate = useNavigate();
   const logo = "/android-chrome-512x512.png"; 
 
   return (
+    <>
+    <Navbar/>
     <div className={styles.page}>
       <div className={styles.card}>
         <img src={logo} alt="Logo ASUR" className={styles.logo} />
@@ -29,5 +33,7 @@ export default function FunctionalitiesMenu() {
         </div>
       </div>
     </div>
+    </>
+    
   );
 }

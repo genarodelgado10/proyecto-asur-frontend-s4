@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import styles from "./MenuSpaces.module.css";
+import Navbar from '@/components/Navbar';
+
 
 import { obtainUserAuth, isUserAuth } from "@/api/authService";
 import type { Usuario } from "@/types/UsuarioResponse";
@@ -67,15 +69,21 @@ export default function MenuEspacios() {
 
     if (loading) {
         return (
-            <div className={styles.page}>
+            <>
+                <Navbar/>
+                <div className={styles.page}>
                 <div className={styles.card} style={{ textAlign: "center", padding: "3rem" }}>
-                    <div style={{ opacity: 0.7 }}>Cargando…</div>
+                <div style={{ opacity: 0.7 }}>Cargando…</div>
                 </div>
             </div>
+            </>
+            
         );
     }
 
     return (
+        <>
+        <Navbar/>
         <div className={styles.page}>
             <div className={styles.card}>
                 <div className={styles.header}>
@@ -121,5 +129,7 @@ export default function MenuEspacios() {
                 </div>
             </div>
         </div>
+        </>
+        
     );
 }

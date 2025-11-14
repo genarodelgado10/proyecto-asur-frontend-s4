@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import Navbar from '@/components/Navbar';
 import styles from "./UsuariosListadoPage.module.css";
 
 const API = "http://localhost:8080/usuarios";
@@ -156,7 +157,9 @@ export default function UsuariosListadoPage() {
     const doc = (u: Usuario) => u.nroDocumento ?? u.documento ?? "";
 
     return (
-        <div className={styles.body}>
+    <>
+    <Navbar/>
+    <div className={styles.body}>
             <div className={styles.card}>
                 <h1 className={styles.title}>Gestión de Usuarios</h1>
 
@@ -314,5 +317,7 @@ export default function UsuariosListadoPage() {
                 </div>
             )}
         </div>
+    </>
+        
     );
 }

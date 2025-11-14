@@ -1,4 +1,5 @@
 import styles from './Inicial.module.css'
+import Navbar from '@/components/Navbar';
 import { useNavigate } from 'react-router-dom';
 
 export default function Inicial(){
@@ -13,6 +14,7 @@ export default function Inicial(){
 
     return (
         <>
+        <Navbar/>
         <div className={styles.landing}>
             <div className={styles.arriba}>
             <div className={styles.izq}>

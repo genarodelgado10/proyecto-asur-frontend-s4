@@ -1,81 +1,11 @@
-import { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
 import styles from "./MenuPrincipal.module.css";
-
-import { obtainUserAuth, logout } from "../../api/authService";
-import type { Usuario } from "../../types/UsuarioResponse";
+import Navbar from '@/components/Navbar';
 
 export default function MenuPrincipal() {
-  const navigate = useNavigate();
-
-  const [user, setUser] = useState<Usuario | null>(null);
-
-  const goTo = (path: string) => {
-    navigate(path);
-  };
-
-  useEffect(() => {
-    const fetchUser = async () => {
-      try {
-        const usuario = await obtainUserAuth();
-        setUser(usuario);
-      } catch {
-        setUser(null);
-      }
-    };
-
-    fetchUser();
-  }, []);
-
-  const handleCerrar = async () =>{
-    await logout();
-    navigate("/login");
-  }
-
   return (
-    <div className={styles.page}>
-      <header className={styles.header}>
-        
-        <div className={styles.headerInner}>
-          <a
-            href="#"
-            className={styles.brand}
-            aria-label="Ir al inicio"
-            onClick={(e) => {
-              e.preventDefault();
-              goTo("/home");
-            }}
-          >
-            <img
-              src="/android-chrome-512x512.png"
-              alt="Logo ASUR"
-              className={styles.logo}
-            />
-          </a>
-
-          <button
-            className={styles.login}
-            type="button"
-            onClick={handleCerrar}
-          >
-            {user ? `Cerrar sesion (${user.priNombre})` : "Login"}
-          </button>
-        </div>
-
-        
-        <div className={styles.navBar}>
-          <nav className={styles.nav} aria-label="Navegación principal">
-            <a href="#" onClick={(e) => { e.preventDefault(); goTo("/home"); }}>Inicio</a>
-            <a href="#" onClick={(e) => { e.preventDefault(); goTo("/usuariosListado"); }}>Usuarios</a>
-            <a href="#" onClick={(e) => { e.preventDefault(); goTo("/profiles"); }}>Perfiles</a>
-            <a href="#" onClick={(e) => { e.preventDefault(); goTo("/functionalities"); }}>Funcionalidades</a>
-            <a href="#" onClick={(e) => { e.preventDefault(); goTo("/activities"); }}>Actividades</a>
-            <a href="#" onClick={(e) => { e.preventDefault(); goTo("/auditoria"); }}>Auditoría</a>
-            <a href="#" onClick={(e) => { e.preventDefault(); goTo("/spaces"); }}>Espacios</a>
-          </nav>
-        </div>
-      </header>
-
+    <>
+        <Navbar/>
+      <div className={styles.page}>
       <main className={styles.hero}>
         <div className={styles.card}>
           <img
@@ -86,5 +16,7 @@ export default function MenuPrincipal() {
         </div>
       </main>
     </div>
+    </>
+    
   );
 }
