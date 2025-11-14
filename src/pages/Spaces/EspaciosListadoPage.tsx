@@ -37,6 +37,8 @@ type ApiEspacio = Partial<{
     esp_observacion: string | null;
 }>;
 
+
+
 function isApiEspacioArray(v: unknown): v is ApiEspacio[] {
     return Array.isArray(v);
 }
@@ -53,6 +55,16 @@ function mapApiToEspacio(e: ApiEspacio): Espacio {
         estado: Boolean(e.estado),
     };
 }
+
+type EditForm = {
+    id: number;
+    nombre: string;
+    capacidad: string;
+    precio_socio: string;
+    precio_no_socio: string;
+    vigprecio: string;
+    observacion: string;
+};
 
 const API = "http://localhost:8080/espacios";
 
@@ -78,6 +90,64 @@ export default function EspaciosListadoPage() {
 
     const [activadoOk, setActivadoOk] = useState<string | null>(null);
 
+    const [editOpen, setEditOpen] = useState<EditForm | null>(null);
+
+    const [updateOk, setUpdateOk] = useState<string | null>(null); // nombre del espacio actualizado
+
+
+    const openEditar = (e: Espacio) => {
+        setEditOpen({
+            id: e.id,
+            nombre: e.nombre,
+            capacidad: String(e.capacidad ?? ""),
+            precio_socio: e.precio_socio != null ? String(e.precio_socio) : "",
+            precio_no_socio: e.precio_no_socio != null ? String(e.precio_no_socio) : "",
+            vigprecio: e.vigprecio ? e.vigprecio.substring(0, 10) : "",
+            observacion: e.observacion ?? ""
+        });
+    };
+
+    const closeEditar = () => setEditOpen(null);
+
+    const handleEditChange = (field: keyof EditForm, value: string) => {
+        setEditOpen(prev => prev ? { ...prev, [field]: value } : prev);
+    };
+
+    const submitEditar = async (ev: React.FormEvent) => {
+        ev.preventDefault();
+        if (!editOpen) return;
+
+        // payload para DTO de actualización
+        const payload = {
+            capacidad: Number(editOpen.capacidad),
+            precio_socio: Number(editOpen.precio_socio),
+            precio_no_socio: Number(editOpen.precio_no_socio),
+            vigprecio: editOpen.vigprecio,
+            observacion: editOpen.observacion?.trim() ?? ""
+        };
+
+        try {
+            setToggleBusyId(editOpen.id);
+
+            const res = await fetch(`${API}/actualizar/${editOpen.id}`, {
+                method: "PUT",
+                credentials: "include",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload)
+            });
+            if (!res.ok) throw new Error(await res.text());
+
+            // Refrescamos y mostramos confirmación
+            await fetchEspacios();
+            setUpdateOk(editOpen.nombre);
+            closeEditar();
+        } catch (err) {
+            setError("No se pudo actualizar el espacio.");
+            setErrorDetail(err instanceof Error ? err.message : String(err));
+        } finally {
+            setToggleBusyId(null);
+        }
+    };
 
     const fetchEspacios = async (): Promise<void> => {
         try {
@@ -127,9 +197,6 @@ export default function EspaciosListadoPage() {
     const totalPaginas = Math.max(1, Math.ceil(filtrados.length / porPagina));
     const pageSlice = filtrados.slice((pagina - 1) * porPagina, (pagina - 1) * porPagina + porPagina);
 
-    const handleEditar = (e: Espacio) => {
-        window.alert(`(TODO) Editar espacio: ${e.nombre} (id=${e.id})`);
-    };
 
     const handleToggleEstado = async (esp: Espacio) => {
         //  confirmación
@@ -259,7 +326,7 @@ export default function EspaciosListadoPage() {
                         <td>{e.vigprecio ? e.vigprecio.substring(0, 10) : "-"}</td>
                         <td>
                             <div className={styles.actions}>
-                                <button className={styles.btnPrimary} onClick={() => handleEditar(e)}>Editar</button>
+                                <button className={styles.btnPrimary} onClick={() => openEditar(e)}>Editar</button>
                             </div>
                         </td>
                         <td>
@@ -301,7 +368,108 @@ export default function EspaciosListadoPage() {
                 </button>
             </div>
 
-            {/* confirmación de baja */}
+            {/* Editar espacio */}
+            {editOpen && (
+                <div className={styles.overlay} role="dialog" aria-modal="true">
+                    <div className={styles.modal}>
+                        <h3 className={styles.modalTitle}>Modificar espacio — {editOpen.nombre}</h3>
+
+                        <form className={styles.formGrid} onSubmit={submitEditar}>
+                            <div className={styles.field}>
+                                <label className={styles.label}>Capacidad</label>
+                                <input
+                                    className={styles.input}
+                                    type="number"
+                                    min={1}
+                                    required
+                                    value={editOpen.capacidad}
+                                    onChange={(e) => handleEditChange("capacidad", e.target.value)}
+                                />
+                            </div>
+
+                            <div className={styles.field}>
+                                <label className={styles.label}>Precio socio</label>
+                                <input
+                                    className={styles.input}
+                                    type="number"
+                                    step="0.01"
+                                    min={0}
+                                    required
+                                    value={editOpen.precio_socio}
+                                    onChange={(e) => handleEditChange("precio_socio", e.target.value)}
+                                />
+                            </div>
+
+                            <div className={styles.field}>
+                                <label className={styles.label}>Precio no socio</label>
+                                <input
+                                    className={styles.input}
+                                    type="number"
+                                    step="0.01"
+                                    min={0}
+                                    required
+                                    value={editOpen.precio_no_socio}
+                                    onChange={(e) => handleEditChange("precio_no_socio", e.target.value)}
+                                />
+                            </div>
+
+                            <div className={styles.field}>
+                                <label className={styles.label}>Vigencia precio</label>
+                                <input
+                                    className={`${styles.input} ${styles.date}`}
+                                    type="date"
+                                    required
+                                    value={editOpen.vigprecio}
+                                    onChange={(e) => handleEditChange("vigprecio", e.target.value)}
+                                />
+                            </div>
+
+                            <div className={`${styles.field} ${styles.colSpan2}`}>
+                                <label className={styles.label}>Observación</label>
+                                <textarea
+                                    className={styles.textarea}
+                                    maxLength={100}
+                                    value={editOpen.observacion}
+                                    onChange={(e) => handleEditChange("observacion", e.target.value)}
+                                    placeholder="Observación (máx. 100 caracteres)"
+                                />
+                            </div>
+
+                            <div className={styles.modalActions}>
+                                <button type="button" className={styles.btnGhost} onClick={closeEditar}>
+                                    Cancelar
+                                </button>
+                                <button
+                                    type="submit"
+                                    className={styles.btnPrimary}
+                                    disabled={toggleBusyId === editOpen.id}
+                                >
+                                    Guardar cambios
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            )}
+
+            {/* Confirmación de actualización */}
+            {updateOk && (
+                <div className={styles.overlay} role="dialog" aria-modal="true">
+                    <div className={styles.modal}>
+                        <h3 className={`${styles.modalTitle} ${styles.successTitle}`}>Cambios guardados</h3>
+                        <p className={styles.modalText}>
+                            El espacio <strong>{updateOk}</strong> se actualizó correctamente.
+                        </p>
+                        <div className={styles.modalActions}>
+                            <button className={styles.btnPrimary} onClick={() => setUpdateOk(null)}>
+                                Entendido
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            )}
+
+            {/* Confirmación de baja */}
             {confirmBaja && (
                 <div className={styles.overlay} role="dialog" aria-modal="true">
                     <div className={styles.modal}>

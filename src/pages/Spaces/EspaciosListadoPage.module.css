@@ -212,3 +212,33 @@
 .btnDanger:disabled{ opacity:.6; cursor: not-allowed; }
 
 .successTitle { color: #34d399; }
+
+/*  Formulario del modal de edición Admin  */
+
+.formGrid{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 8px;
+}
+.field{ display: flex; flex-direction: column; gap: 6px; }
+.label{ font-size: 13px; color: #bbb; }
+.textarea{
+    border: 1px solid #333;
+    border-radius: 8px;
+    padding: 10px;
+    background: #222;
+    color: #f5f5f5;
+    resize: vertical;
+    min-height: 70px;
+}
+.colSpan2{ grid-column: span 2; }
+
+
+
+/* Icono del calendario vig-precio */
+.input.date::-webkit-calendar-picker-indicator {
+    width: 22px;
+    height: 15px;
+    cursor: pointer;
+}
