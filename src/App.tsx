@@ -1,4 +1,5 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import ProtectedRoute from "./middleware/ProtectedRoute";
 
 import LoginPage from "./pages/login/LoginPage";
 import PasswordReset from "./pages/passwordRestart/PasswordRestart";
@@ -8,6 +9,7 @@ import CreateSpace from "./pages/CreateSpace/CreateSpace";
 import CreatedSpace from "./pages/CreateSpace/Created";
 import MenuEspacios from "./pages/Spaces/MenuEspacios";
 
+import UsuariosListadoPage from "./pages/ListUsers/UsuariosListadoPage";
 import Created from "./pages/CreateUser/Created";
 import TokenValidate from "./pages/passwordRestart/TokenValidate";
 import NewPassword from "./pages/passwordRestart/NewPassword";
@@ -22,13 +24,15 @@ import ProfilesList from "./pages/Profiles/ProfilesList";
 import ProfilesEdit from "./pages/Profiles/ProfilesEdit";
 
 // --- Profiles Access Functionalities ---
-import ProfilesAccessMenu from "./pages/Profiles/Access-Funcionalities/ProfilesAccessMenu";
-import ProfilesAccessAssign from "./pages/Profiles/Access-Funcionalities/ProfilesAccessAssign";
-import ProfilesAccessList from "./pages/Profiles/Access-Funcionalities/ProfilesAccessList";
+import ProfilesAccessMenu from "./pages/Profiles/Access-Functionalities/ProfilesAccessMenu";
+import ProfilesAccessAssign from "./pages/Profiles/Access-Functionalities/ProfilesAccessAssign";
+import ProfilesAccessList from "./pages/Profiles/Access-Functionalities/ProfilesAccessList";
 
 // --- Functionalities ---
 import FunctionalitiesMenu from "./pages/Functionalities/FunctionalitiesMenu";
 import FunctionalitiesCreate from "./pages/Functionalities/FunctionalitiesCreate";
+import FunctionalitiesList from "./pages/Functionalities/FunctionalitiesList";
+import FunctionalitiesEdit from "./pages/Functionalities/FunctionalitiesEdit";
 
 import "./index.css";
 
@@ -37,45 +41,48 @@ export default function App() {
     <BrowserRouter>
       <Routes>
 
-        {/* inicio */}
+        {/* comunes */}
         <Route path="/" element={<Inicial />} />
-
-        {/* login */}
         <Route path="/login" element={<LoginPage />} />
-        <Route path="/password-reset" element={<PasswordReset />} />
-        <Route path="/passwordreset/token" element={<TokenValidate />} />
-        <Route path="/passwordreset/newpassword" element={<NewPassword />} />
+        <Route path="/reset/ingresar" element={<PasswordReset />} />
+        <Route path="/register" element={<CreateUser />} />
+        <Route path="/home" element={<ProtectedRoute element={<MenuPrincipal/>}/>} />
 
-        {/* errores */}
-        <Route path="/unauthorized" element={<Unauthorized />} />
-        <Route path="/session-ended" element={<Sessionended />} />
+        <Route path="/spaces/menu" element={<ProtectedRoute element={<MenuEspacios/>}/> } />
 
-        {/* usuarios */}
-        <Route path="/users/create" element={<CreateUser />} />
-        <Route path="/users/created" element={<Created />} />
+        {/* espacios (develop) */}
+        <Route path="/spaces/create" element={<ProtectedRoute element={<CreateSpace />} roles={["ADMIN", "AUXILIAR_ADMINISTRATIVO"]}/>} />
+        <Route path="/spaces/finish" element={<ProtectedRoute element={<CreatedSpace />} roles={["ADMIN", "AUXILIAR_ADMINISTRATIVO"]}/>} />
 
-        {/* espacios */}
-        <Route path="/spaces/menu" element={<MenuEspacios />} />
-        <Route path="/spaces/create" element={<CreateSpace />} />
-        <Route path="/spaces/created" element={<CreatedSpace />} />
+        {/* registro y errores */}
+        <Route path="/register/finish" element={<Created />} />
+        <Route path="/reset/token" element={<TokenValidate />} />
+        <Route path="/reset/end" element={<NewPassword />} />
+        <Route path="/error/unauthorized" element={<Unauthorized />} />
+        <Route path="/error/expired" element={<Sessionended />} />
 
-        {/* menu principal */}
-        <Route path="/menu" element={<MenuPrincipal />} />
+        {/* usuarios (usa siempre la misma ruta) */}
+        <Route path="/usuariosListado" element={<ProtectedRoute element={<UsuariosListadoPage />} roles={["ADMIN", "AUXILIAR_ADMINISTRATIVO"]}/>} />
+
 
         {/* perfiles */}
-        <Route path="/profiles/menu" element={<ProfilesMenu />} />
-        <Route path="/profiles/create" element={<ProfilesCreate />} />
-        <Route path="/profiles/list" element={<ProfilesList />} />
-        <Route path="/profiles/id/edit" element={<ProfilesEdit />} />
+        <Route path="/profiles" element={<ProtectedRoute element={<ProfilesMenu />} roles={["ADMIN"]}/>} />
+        <Route path="/profiles/new" element={<ProtectedRoute element={<ProfilesCreate />} roles={["ADMIN"]}/>} />
+        <Route path="/profiles/list" element={<ProtectedRoute element={<ProfilesList />} roles={["ADMIN"]}/>} />
+        <Route path="/profiles/id/edit" element={<ProtectedRoute element={<ProfilesEdit />} roles={["ADMIN"]}/>} />
 
         {/* accesos de funcionalidades */}
-        <Route path="/profiles/access" element={<ProfilesAccessMenu />} />
-        <Route path="/profiles/access/assign" element={<ProfilesAccessAssign />} />
-        <Route path="/profiles/access/list" element={<ProfilesAccessList />} />
+        <Route path="/profiles/access" element={<ProtectedRoute element={<ProfilesAccessMenu />} roles={["ADMIN"]}/>} />
+        <Route path="/profiles/access/assign" element={<ProtectedRoute element={<ProfilesAccessAssign />} roles={["ADMIN"]}/>} />
+        <Route path="/profiles/access/list" element={<ProtectedRoute element={<ProfilesAccessList />} roles={["ADMIN"]}/>} />
 
         {/* funcionalidades */}
-        <Route path="/functionalities" element={<FunctionalitiesMenu />} />
-        <Route path="/functionalities/new" element={<FunctionalitiesCreate />} />
+        <Route path="/functionalities" element={<ProtectedRoute element={<FunctionalitiesMenu />} roles={["ADMIN"]}/>} />
+        <Route path="/functionalities/new" element={<ProtectedRoute element={<FunctionalitiesCreate />} roles={["ADMIN"]}/>} />
+        <Route path="/functionalities/list" element={<ProtectedRoute element={<FunctionalitiesList />} roles={["ADMIN"]}/>} />
+        <Route path="/functionalities/:id/edit" element={<ProtectedRoute element={<FunctionalitiesEdit />} roles={["ADMIN"]}/>} />
+
+
 
       </Routes>
     </BrowserRouter>
