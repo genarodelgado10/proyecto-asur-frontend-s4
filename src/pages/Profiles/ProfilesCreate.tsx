@@ -35,6 +35,7 @@ export default function ProfilesCreate() {
         nombre: nombre.trim(),
         descripcion: descripcion.trim(),
       });
+      alert(`✅ Perfil "${nombre}" creado correctamente.`);
       navigate("/profiles/list");
     } catch (e: any) {
       alert(e?.message ?? "Error al crear el perfil");
@@ -43,6 +44,7 @@ export default function ProfilesCreate() {
       setConfirmVisible(false);
     }
   };
+
 
   return (
     <div className={styles.page}>
