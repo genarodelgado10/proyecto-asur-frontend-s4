@@ -22,9 +22,9 @@ import ProfilesList from "./pages/Profiles/ProfilesList";
 import ProfilesEdit from "./pages/Profiles/ProfilesEdit";
 
 // --- Profiles Access Functionalities ---
-import ProfilesAccessMenu from "./pages/Profiles/Access-Funcionalities/ProfilesAccessMenu";
-import ProfilesAccessAssign from "./pages/Profiles/Access-Funcionalities/ProfilesAccessAssign";
-import ProfilesAccessList from "./pages/Profiles/Access-Funcionalities/ProfilesAccessList";
+import ProfilesAccessMenu from "./pages/Profiles/Access-Functionalities/ProfilesAccessMenu";
+import ProfilesAccessAssign from "./pages/Profiles/Access-Functionalities/ProfilesAccessAssign";
+import ProfilesAccessList from "./pages/Profiles/Access-Functionalities/ProfilesAccessList";
 
 // --- Functionalities ---
 import FunctionalitiesMenu from "./pages/Functionalities/FunctionalitiesMenu";
