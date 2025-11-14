@@ -21,6 +21,7 @@ import ProfilesCreate from "./pages/Profiles/ProfilesCreate";
 import ProfilesList from "./pages/Profiles/ProfilesList";
 import ProfilesEdit from "./pages/Profiles/ProfilesEdit";
 import UsuariosListadoPage from "./pages/ListUsers/UsuariosListadoPage";
+import EspaciosListadoPage from "./pages/Spaces/EspaciosListadoPage";
 import ProtectedRoute from "./middleware/ProtectedRoute";
 
 
@@ -37,11 +38,13 @@ export default function App() {
         <Route path="/register" element={<CreateUser />} />
         <Route path="/home" element={<ProtectedRoute element={<MenuPrincipal/>}/>} />
 
-      <Route path="/spaces/menu" element={<MenuEspacios />} />
+
 
         {/* espacios (develop) */}
+        <Route path="/spaces/menu" element={<MenuEspacios />} />
         <Route path="/spaces/create" element={<ProtectedRoute element={<CreateSpace />} roles={["ADMIN", "AUXILIAR_ADMINISTRATIVO"]}/>} />
         <Route path="/spaces/finish" element={<ProtectedRoute element={<CreatedSpace />} roles={["ADMIN", "AUXILIAR_ADMINISTRATIVO"]}/>} />
+        <Route  path="/spaces/list"  element={<ProtectedRoute element={<EspaciosListadoPage />}  roles={["ADMIN", "AUXILIAR_ADMINISTRATIVO"]}/>}/>
 
         {/* registro y errores */}
         <Route path="/register/finish" element={<Created />} />
