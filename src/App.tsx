@@ -23,6 +23,8 @@ import ProfilesCreate from "./pages/Profiles/ProfilesCreate";
 import ProfilesList from "./pages/Profiles/ProfilesList";
 import ProfilesEdit from "./pages/Profiles/ProfilesEdit";
 
+import EspaciosListadoPage from "./pages/Spaces/EspaciosListadoPage";
+
 // --- Profiles Access Functionalities ---
 import ProfilesAccessMenu from "./pages/Profiles/Access-Functionalities/ProfilesAccessMenu";
 import ProfilesAccessAssign from "./pages/Profiles/Access-Functionalities/ProfilesAccessAssign";
@@ -47,12 +49,13 @@ export default function App() {
         <Route path="/reset/ingresar" element={<PasswordReset />} />
         <Route path="/register" element={<CreateUser />} />
         <Route path="/home" element={<ProtectedRoute element={<MenuPrincipal/>}/>} />
-
         <Route path="/spaces/menu" element={<ProtectedRoute element={<MenuEspacios/>}/> } />
 
         {/* espacios (develop) */}
+        <Route path="/spaces/menu" element={<MenuEspacios />} />
         <Route path="/spaces/create" element={<ProtectedRoute element={<CreateSpace />} roles={["ADMIN", "AUXILIAR_ADMINISTRATIVO"]}/>} />
         <Route path="/spaces/finish" element={<ProtectedRoute element={<CreatedSpace />} roles={["ADMIN", "AUXILIAR_ADMINISTRATIVO"]}/>} />
+        <Route  path="/spaces/list"  element={<ProtectedRoute element={<EspaciosListadoPage />}  roles={["ADMIN", "AUXILIAR_ADMINISTRATIVO"]}/>}/>
 
         {/* registro y errores */}
         <Route path="/register/finish" element={<Created />} />
