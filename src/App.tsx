@@ -22,9 +22,8 @@ import ProfilesMenu from "./pages/Profiles/ProfilesMenu";
 import ProfilesCreate from "./pages/Profiles/ProfilesCreate";
 import ProfilesList from "./pages/Profiles/ProfilesList";
 import ProfilesEdit from "./pages/Profiles/ProfilesEdit";
-import UsuariosListadoPage from "./pages/ListUsers/UsuariosListadoPage";
+
 import EspaciosListadoPage from "./pages/Spaces/EspaciosListadoPage";
-import ProtectedRoute from "./middleware/ProtectedRoute";
 
 // --- Profiles Access Functionalities ---
 import ProfilesAccessMenu from "./pages/Profiles/Access-Functionalities/ProfilesAccessMenu";
