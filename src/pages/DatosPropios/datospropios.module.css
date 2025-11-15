@@ -1,0 +1,206 @@
+.card {
+    width: 900px;
+    background: #111;
+    border-radius: 22px;
+    padding: 40px;
+    box-shadow: 0 0 30px rgba(0,0,0,0.6);
+}
+
+.title {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #fff;
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.errorBar {
+    background: rgba(255,60,60,0.09);
+    color: #ff4f4f;
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 20px;
+    text-align: center;
+    font-weight: 500;
+    border: 1px solid rgba(255,60,60,0.2);
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.grid2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+label {
+    display: flex;
+    flex-direction: column;
+    font-size: 14px;
+    color: #ddd;
+    font-weight: 500;
+}
+
+input {
+    margin-top: 6px;
+    padding: 12px 14px;
+    border: 1px solid #333;
+    border-radius: 12px;
+    background: #fff;
+    font-size: 15px;
+    transition: 0.25s ease;
+}
+
+input:hover {
+    border-color: #666;
+}
+
+input:focus {
+    border-color: #00c2ff;
+    box-shadow: 0 0 7px rgba(0,194,255,0.4);
+    outline: none;
+}
+
+button {
+    padding: 12px 20px;
+    background: #00c2ff;
+    color: #111;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #09d2ff;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.buttons {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 10px;
+}
+
+/* === BOTÓN CAMBIO DE CONTRASEÑA === */
+.btnCambiarPw {
+    margin-top: 25px;
+    background: transparent;
+    color: #00c2ff;
+    border: 1px solid #00c2ff;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btnCambiarPw:hover {
+    background: #00c2ff;
+    color: #111;
+    box-shadow: 0 0 10px rgba(0, 194, 255, 0.6);
+}
+
+/* === MODAL === */
+.modalOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.65);
+    backdrop-filter: blur(6px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: fadeIn 0.3s ease;
+    z-index: 1000;
+}
+
+.modal {
+    background: rgba(20,20,20,0.95);
+    color: #fff;
+    border-radius: 16px;
+    padding: 30px;
+    width: 400px;
+    box-shadow: 0 0 25px rgba(37, 37, 37, 1);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    animation: slideUp 0.3s ease;
+}
+
+.modal h2 {
+    text-align: center;
+    margin-bottom: 5px;
+    color: #00c2ff;
+}
+
+.modalError {
+    background: rgba(255, 60, 60, 0.1);
+    color: #ff4f4f;
+    border: 1px solid rgba(255, 60, 60, 0.3);
+    border-radius: 8px;
+    padding: 10px;
+    text-align: center;
+    font-size: 14px;
+    animation: fadeIn 0.3s ease;
+}
+
+.modal input {
+    background: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 12px;
+    color: #111;
+    font-size: 15px;
+    outline: none;
+    transition: box-shadow 0.2s;
+}
+
+.modal input:focus {
+    box-shadow: 0 0 8px rgba(0,194,255,0.6);
+}
+
+.modalButtons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+}
+
+.btnCancelar {
+    background: #222;
+    color: #fff;
+    border: 1px solid #555;
+}
+
+.btnCancelar:hover {
+    background: #333;
+    border-color: #777;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideUp {
+    from { transform: translateY(30px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.loading {
+    text-align: center;
+    padding: 50px;
+    color: #fff;
+    font-size: 18px;
+}
