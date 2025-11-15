@@ -1,0 +1,124 @@
+:root {
+  --btn-text: #ffffff;
+  --btn-bg: linear-gradient(180deg, #3a3a3a, #1f1f1f);   
+  --btn-hover: linear-gradient(180deg, #4a4a4a, #2a2a2a); 
+  --btn-border: #787878; 
+  --btn-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
+}
+
+.page { 
+  overflow-x: hidden;
+  color: #fff;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  background: #232323;
+  left: calc((100vw - 100%) / 2 * -1);
+}
+
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  width: 100%;
+  backdrop-filter: saturate(130%) blur(8px);
+  background: #232323;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+}
+
+
+.headerInner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 40px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+.logo {
+  height: clamp(70px, 8vh, 100px);
+  width: auto;
+  display: block;
+  transition: transform 0.2s ease;
+}
+.logo:hover {
+  transform: scale(1.05);
+}
+
+.login {
+  padding: 14px 32px;
+  border-radius: 9999px;
+  font-weight: 800;
+  font-size: 22px;
+  letter-spacing: 0.5px;
+  color: #ffffff;
+  background: linear-gradient(180deg, #3a3a3a, #1f1f1f);   
+  border: 2px solid #787878;                               
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);           
+  cursor: pointer;
+  transition: all 0.25s ease-in-out;
+  align-self: flex-start;
+  margin-top: 6px;
+  margin-right: 40px;   
+}
+
+.login:hover {
+  background: linear-gradient(180deg, #4a4a4a, #2a2a2a);   
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+  transform: translateY(-3px) scale(1.05);
+  
+}
+
+.hero {
+  min-height: calc(100svh - 120px);
+  display: flex;
+  justify-content: center;
+  align-items: center;    
+  padding-top: 0;    
+}
+.card {
+  width: min(1400px, 92vw);
+  display: flex;
+  justify-content: center;
+  border-radius: 24px;
+  background: #232323;
+  overflow: hidden;
+}
+.heroImg {
+  width: 110%;
+  max-width: 1500px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
+}
+
+
+.burger,
+.burgerBar,
+.burgerBarOpen,
+.mobileMenu,
+.mobileMenuOpen {
+  display: none !important;
+}
+
+.authState {
+  position: absolute;
+  top: 25px;                     
+  left: 50%;                     
+  transform: translateX(-50%);   
+  font-size: 22px;               
+  font-weight: 700;              
+  color: #e5e8ff;                
+  text-shadow: 0 2px 3px rgba(0, 0, 0, 0.6); 
+  opacity: 0.95;
+  z-index: 120;
+  pointer-events: none;          
+  white-space: nowrap;          
+}
