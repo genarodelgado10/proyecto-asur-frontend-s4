@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router-dom';
-import styles from './ended-session.module.css'
+import styles from './Ended-session.module.css';
 
 export default function Endedsession(){
     const navigate = useNavigate();
