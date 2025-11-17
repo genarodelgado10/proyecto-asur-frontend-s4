@@ -57,6 +57,10 @@ export default function App() {
         <Route path="/spaces/finish" element={<ProtectedRoute element={<CreatedSpace />} roles={["ADMIN", "AUXILIAR_ADMINISTRATIVO"]}/>} />
         <Route  path="/spaces/list"  element={<ProtectedRoute element={<EspaciosListadoPage />}  roles={["ADMIN", "AUXILIAR_ADMINISTRATIVO"]}/>}/>
 
+        {/* Reserva Espacios */}
+        <Route path="/spaces/reservations/create" element={<ReserveSpace />} />
+
+
         {/* registro y errores */}
         <Route path="/register/finish" element={<Created />} />
         <Route path="/reset/token" element={<TokenValidate />} />
