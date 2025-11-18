@@ -66,8 +66,8 @@ export default function App() {
           <Route path="/error/expired" element={<Sessionended />} />
 
           {/* usuarios (usa siempre la misma ruta) */}
-          <Route path="/usuariosListado" element={<ProtectedRoute element={<UsuariosListadoPage />} roles={["ADMIN", "AUXILIAR_ADMINISTRATIVO"]}/>} />
-          <Route path="/usuarioDatos" element={<ProtectedRoute element={<DatosPropios/>} />} />
+          <Route path="/user/userlist" element={<ProtectedRoute element={<UsuariosListadoPage />} roles={["ADMIN", "AUXILIAR_ADMINISTRATIVO"]}/>} />
+          <Route path="/user/data" element={<ProtectedRoute element={<DatosPropios/>} />} />
 
 
           {/* perfiles */}
