@@ -8,6 +8,7 @@ import MenuPrincipal from "./pages/MenuPrincipal/MenuPrincipal";
 import CreateSpace from "./pages/CreateSpace/CreateSpace";
 import CreatedSpace from "./pages/CreateSpace/Created";
 import MenuEspacios from "./pages/Spaces/MenuEspacios";
+import ReserveSpace from "./pages/Spaces/ReserveSpace";
 
 import UsuariosListadoPage from "./pages/ListUsers/UsuariosListadoPage";
 import Created from "./pages/CreateUser/Created";

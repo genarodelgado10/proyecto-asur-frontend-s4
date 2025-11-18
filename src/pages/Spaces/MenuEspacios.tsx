@@ -104,14 +104,7 @@ export default function MenuEspacios() {
                 <h1 className={styles.title}>Gestión de Espacios</h1>
                 <p className={styles.subtitle}>Elegí una opción</p>
 
-                {/* Solo Administrador */}
 
-                <div className={styles.actions}>
-                    {canAdminActions && (
-                    <button onClick={() => navigate("/spaces/list")} className={`${styles.button} ${styles.primary}`}>
-                        Listado de espacios
-                    </button>
-                    )}
 
                     {/* Solo Administrador */}
                     {canAdminActions && (
@@ -122,13 +115,21 @@ export default function MenuEspacios() {
 
                     {/* Todos los Usuarios */}
                     <div className={styles.actions}>
-
                         <button
                             onClick={() => navigate("/spaces/reservations/create")}
-                            className={`${styles.button} ${styles.primary}`}
+                            className={`${styles.button} ${styles.secondary}`}
                         >
                             Reservar espacio
                         </button>
+
+                        {/* Solo Administrador */}
+
+                        <div className={styles.actions}>
+                            {canAdminActions && (
+                                <button onClick={() => navigate("/spaces/list")} className={`${styles.button} ${styles.secondary}`}>
+                                    Listado de espacios
+                                </button>
+                            )}
 
                     <button onClick={() => navigate("/spaces/reservations")} className={`${styles.button} ${styles.secondary}`}>
                         Listado de reserva de espacios

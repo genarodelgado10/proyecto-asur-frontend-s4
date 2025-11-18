@@ -1,6 +1,12 @@
-import { useState } from "react";
+import { useState, useMemo, type FormEvent } from "react";
 import styles from "./ReserveSpace.module.css";
 import { useNavigate } from "react-router-dom";
+import type { Espacio } from "./espaciosShared";
+import {
+    isApiEspacioArray,
+    mapApiToEspacio,
+    ESPACIOS_API,
+} from "./espaciosShared";
 
 const API_BASE = "http://localhost:8080";
 
@@ -16,10 +22,16 @@ export default function ReserveSpace() {
     const [cantidadPersonas, setCantidadPersonas] = useState<string>("");
     const [importeSenia, setImporteSenia] = useState<string>("");
 
+    // espacios para el selector
+    const [espacios, setEspacios] = useState<Espacio[]>([]);
+    const [cargandoEspacios, setCargandoEspacios] = useState<boolean>(false);
+    const [errorEspacios, setErrorEspacios] = useState<string>("");
+    const [selectorAbierto, setSelectorAbierto] = useState<boolean>(false);
+
     // Solo dígitos (0-9)
     const onlyDigits = (v: string) => v.replace(/\D/g, "");
 
-    // Dto
+    // DTO
     const reserva = {
         id_espacio: Number(idEspacio),
         fecha_reserva: fechaReserva,
@@ -31,9 +43,64 @@ export default function ReserveSpace() {
 
     const handleReturn = () => navigate("/spaces/menu");
 
+    // ====== carga de espacios activos para el selector ======
+    const fetchEspaciosActivos = async () => {
+        try {
+            setCargandoEspacios(true);
+            setErrorEspacios("");
+
+            const qs = new URLSearchParams();
+            qs.set("estado", "true");
+            qs.set("pagenumber", "0");
+            qs.set("pagesize", "1000");
+
+            const res = await fetch(`${ESPACIOS_API}/listar/filtro?${qs.toString()}`, {
+                credentials: "include",
+            });
+
+            if (!res.ok) throw new Error(await res.text());
+
+            const raw: unknown = await res.json();
+            if (!isApiEspacioArray(raw)) throw new Error("Formato de respuesta inválido.");
+
+            const mapped = raw.map(mapApiToEspacio).filter(e => e.estado);
+            setEspacios(mapped);
+        } catch (err) {
+            console.error("Error cargando espacios:", err);
+            setErrorEspacios(
+                err instanceof Error ? err.message : "No se pudo cargar el listado de espacios."
+            );
+        } finally {
+            setCargandoEspacios(false);
+        }
+    };
+
+    // Abrir selector (si no hay datos aún, los carga)
+    const abrirSelector = () => {
+        setSelectorAbierto(true);
+        if (espacios.length === 0 && !cargandoEspacios) {
+            void fetchEspaciosActivos();
+        }
+    };
+
+    const cerrarSelector = () => {
+        setSelectorAbierto(false);
+    };
+
+    // Espacio actualmente elegido (para mostrar nombre en el formulario)
+    const espacioSeleccionado = useMemo(
+        () => espacios.find(e => String(e.id) === idEspacio) || null,
+        [espacios, idEspacio]
+    );
+
+    const handleSeleccionEspacio = (esp: Espacio) => {
+        setIdEspacio(String(esp.id));
+        setSelectorAbierto(false);
+    };
+
     const validate = (): string => {
         if (!/^\d+$/.test(idEspacio) || reserva.id_espacio <= 0) {
-            return "El ID de espacio es obligatorio y debe ser un entero mayor a 0.";
+            return "Debés seleccionar un espacio válido.";
         }
 
         if (!fechaReserva) return "La fecha de la actividad es obligatoria.";
@@ -54,7 +121,7 @@ export default function ReserveSpace() {
         return "";
     };
 
-    const handleSubmit = async (e: React.FormEvent) => {
+    const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
         e.preventDefault();
         setError("");
 
@@ -101,22 +168,39 @@ export default function ReserveSpace() {
 
     return (
         <div className={styles.createSpace}>
-            <img src="/android-chrome-512x512.png" className={styles.logo} />
+            <img
+                src="/android-chrome-512x512.png"
+                className={styles.logo}
+            />
             <h1 className={styles.h1}>Reservar un espacio</h1>
 
             <form onSubmit={handleSubmit}>
-                <input
-                    type="number"
-                    inputMode="numeric"
-                    pattern="[0-9]*"
-                    min={1}
-                    step={1}
-                    placeholder="ID del espacio a reservar"
-                    value={idEspacio}
-                    onChange={(e) => setIdEspacio(onlyDigits(e.target.value))}
-                    onWheel={(e) => (e.currentTarget as HTMLInputElement).blur()}
-                    required
-                />
+                {/* Selector de espacio (ya no se escribe el ID a mano) */}
+                <div className={styles.spaceChooser}>
+                    <div className={styles.spaceInfo}>
+                        {espacioSeleccionado ? (
+                            <>
+                                <div className={styles.spaceName}>
+                                    {espacioSeleccionado.nombre}
+                                </div>
+                                <div className={styles.spaceCapacity}>
+                                    Capacidad: {espacioSeleccionado.capacidad} personas
+                                </div>
+                            </>
+                        ) : (
+                            <div className={styles.spacePlaceholder}>
+                                Ningún espacio seleccionado
+                            </div>
+                        )}
+                    </div>
+                    <button
+                        type="button"
+                        className={styles.buttonSecondary}
+                        onClick={abrirSelector}
+                    >
+                        Elegir espacio
+                    </button>
+                </div>
 
                 <input
                     type="date"
@@ -177,11 +261,83 @@ export default function ReserveSpace() {
                     <button type="submit" className={styles.buttonPrimary}>
                         Reservar espacio
                     </button>
-                    <button type="button" onClick={handleReturn} className={styles.buttonSecondary}>
+                    <button
+                        type="button"
+                        onClick={handleReturn}
+                        className={styles.buttonSecondary}
+                    >
                         Volver
                     </button>
                 </div>
             </form>
+
+            {/* Overlay del selector de espacios */}
+            {selectorAbierto && (
+                <div className={styles.overlay} role="dialog" aria-modal="true">
+                    <div className={styles.modal}>
+                        <h3 className={styles.modalTitle}>Elegir espacio</h3>
+
+                        {cargandoEspacios && (
+                            <p className={styles.modalText}>Cargando espacios…</p>
+                        )}
+
+                        {errorEspacios && (
+                            <p className={styles.modalText}>{errorEspacios}</p>
+                        )}
+
+                        {!cargandoEspacios && !errorEspacios && espacios.length === 0 && (
+                            <p className={styles.modalText}>
+                                No hay espacios activos disponibles.
+                            </p>
+                        )}
+
+                        {!cargandoEspacios && espacios.length > 0 && (
+                            <table className={styles.table}>
+                                <thead>
+                                <tr>
+                                    <th>Nombre</th>
+                                    <th>Capacidad</th>
+                                    <th>Precio socio</th>
+                                    <th>Precio no socio</th>
+                                    <th>Vigencia</th>
+                                    <th></th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                {espacios.map((e) => (
+                                    <tr key={e.id}>
+                                        <td>{e.nombre}</td>
+                                        <td>{e.capacidad}</td>
+                                        <td>{e.precio_socio ?? "-"}</td>
+                                        <td>{e.precio_no_socio ?? "-"}</td>
+                                        <td>{e.vigprecio ? e.vigprecio.substring(0, 10) : "-"}</td>
+                                        <td>
+                                            <button
+                                                type="button"
+                                                className={styles.btnPrimary}
+                                                onClick={() => handleSeleccionEspacio(e)}
+                                            >
+                                                Seleccionar
+                                            </button>
+                                        </td>
+                                    </tr>
+                                ))}
+                                </tbody>
+                            </table>
+                        )}
+
+                        <div className={styles.modalActions}>
+                            <button
+                                type="button"
+                                className={styles.btnGhost}
+                                onClick={cerrarSelector}
+                            >
+                                Cerrar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            )}
         </div>
     );
 }
