@@ -9,7 +9,7 @@ type UsuarioMe = {
     priApellido: string;
     segApellido?: string;
     correo: string;
-    fechaNacimiento: string; // yyyy-mm-dd
+    fechaNacimiento: string;
     id_pais: number | string;
     id_departamento: number | string;
     id_ciudad: number | string;
@@ -27,21 +27,22 @@ export default function DatosPropiosPage() {
     const [error, setError] = useState("");
     const [guardando, setGuardando] = useState(false);
 
-    // Éxito general (afuera de modal)
     const [pwSuccess, setPwSuccess] = useState("");
-
-    // Modal / password
     const [pwActual, setPwActual] = useState("");
     const [pwNueva, setPwNueva] = useState("");
     const [pwConfirm, setPwConfirm] = useState("");
     const [modalOpen, setModalOpen] = useState(false);
     const [pwError, setPwError] = useState("");
-    const [modalSuccess, setModalSuccess] = useState(""); // éxito dentro del modal
-    const [bloquearModal, setBloquearModal] = useState(false); // bloquea acciones mientras muestra éxito
+    const [modalSuccess, setModalSuccess] = useState("");
+    const [bloquearModal, setBloquearModal] = useState(false);
 
-    // Mientras se edita (hay texto en inputs) o se guarda, no permitimos cerrar clickeando fuera
     const isEditandoPassword =
         hasText(pwActual) || hasText(pwNueva) || hasText(pwConfirm) || guardando;
+
+    /* === NUEVO: Estados para País / Departamento / Ciudad === */
+    const [paises, setPaises] = useState<any[]>([]);
+    const [departamentos, setDepartamentos] = useState<any[]>([]);
+    const [ciudades, setCiudades] = useState<any[]>([]);
 
     const fetchUsuario = async () => {
         try {
@@ -75,7 +76,24 @@ export default function DatosPropiosPage() {
         fetchUsuario();
     }, []);
 
-    // Bloquear tecla ESC cuando no se puede cerrar
+    /* === NUEVO: cargar País / Depto / Ciudad === */
+    useEffect(() => {
+        fetch("http://localhost:8080/pais/listar")
+            .then(r => r.json())
+            .then(setPaises)
+            .catch(console.error);
+
+        fetch("http://localhost:8080/departamento/listar")
+            .then(r => r.json())
+            .then(setDepartamentos)
+            .catch(console.error);
+
+        fetch("http://localhost:8080/ciudad/listar")
+            .then(r => r.json())
+            .then(setCiudades)
+            .catch(console.error);
+    }, []);
+
     useEffect(() => {
         const onKeyDown = (e: KeyboardEvent) => {
             if (!modalOpen) return;
@@ -110,9 +128,9 @@ export default function DatosPropiosPage() {
 
             const body: any = {
                 priNombre: usuario.priNombre.trim(),
-                segNombre: usuario.segNombre?.trim() || "",
+                segNombre: usuario.segNombre?.trim() || null,
                 priApellido: usuario.priApellido.trim(),
-                segApellido: usuario.segApellido?.trim() || "",
+                segApellido: usuario.segApellido?.trim(),
                 fechaNacimiento: usuario.fechaNacimiento,
                 id_pais: Number(usuario.id_pais),
                 id_departamento: Number(usuario.id_departamento),
@@ -126,14 +144,12 @@ export default function DatosPropiosPage() {
                 hasText(pwActual) || hasText(pwNueva) || hasText(pwConfirm);
 
             if (quiereCambiarPw) {
-                if (!hasText(pwActual) || !hasText(pwNueva) || !hasText(pwConfirm)) {
-                    throw new Error(
-                        "Para cambiar la contraseña completá todos los campos de contraseña."
-                    );
-                }
-                if (pwNueva.trim() !== pwConfirm.trim()) {
+                if (!hasText(pwActual) || !hasText(pwNueva) || !hasText(pwConfirm))
+                    throw new Error("Para cambiar la contraseña completá todos los campos.");
+
+                if (pwNueva.trim() !== pwConfirm.trim())
                     throw new Error("La nueva contraseña y su confirmación no coinciden.");
-                }
+
                 body.passwordActual = pwActual.trim();
                 body.password = pwNueva.trim();
             }
@@ -145,20 +161,17 @@ export default function DatosPropiosPage() {
                 body: JSON.stringify(body),
             });
 
-            if (!res.ok) {
-                const msg = await res.text();
-                throw new Error(msg || "La contraseña no es correcta");
-            }
+            if (!res.ok) throw new Error(await res.text());
 
             await fetchUsuario();
 
             if (quiereCambiarPw) {
-                // Éxito de contraseña: bloquear modal, mostrar mensaje y cerrar con delay
                 setModalSuccess("Contraseña actualizada correctamente");
                 setBloquearModal(true);
                 setPwActual("");
                 setPwNueva("");
                 setPwConfirm("");
+
                 setTimeout(() => {
                     setModalOpen(false);
                     setBloquearModal(false);
@@ -169,10 +182,7 @@ export default function DatosPropiosPage() {
                 setPwSuccess("Cambios guardados correctamente");
             }
         } catch (err: any) {
-            const msg =
-                typeof err?.message === "string"
-                    ? err.message
-                    : "Error al guardar los cambios";
+            const msg = err?.message || "Error al guardar los cambios";
             if (modalOpen) setPwError(msg);
             else setError(msg);
         } finally {
@@ -192,38 +202,25 @@ export default function DatosPropiosPage() {
 
                 <form className={styles.form} onSubmit={onGuardarDatosPropios}>
                     <div className={styles.grid2}>
+
                         <label>
                             Primer Nombre
-                            <input
-                                value={usuario.priNombre}
-                                onChange={(e) => onChange("priNombre", e.target.value)}
-                                required
-                            />
+                            <input value={usuario.priNombre} onChange={(e) => onChange("priNombre", e.target.value)} required />
                         </label>
 
                         <label>
                             Segundo Nombre
-                            <input
-                                value={usuario.segNombre || ""}
-                                onChange={(e) => onChange("segNombre", e.target.value)}
-                            />
+                            <input value={usuario.segNombre || ""} onChange={(e) => onChange("segNombre", e.target.value)} />
                         </label>
 
                         <label>
                             Primer Apellido
-                            <input
-                                value={usuario.priApellido}
-                                onChange={(e) => onChange("priApellido", e.target.value)}
-                                required
-                            />
+                            <input value={usuario.priApellido} onChange={(e) => onChange("priApellido", e.target.value)} required />
                         </label>
 
                         <label>
                             Segundo Apellido
-                            <input
-                                value={usuario.segApellido || ""}
-                                onChange={(e) => onChange("segApellido", e.target.value)}
-                            />
+                            <input value={usuario.segApellido || ""} onChange={(e) => onChange("segApellido", e.target.value)} />
                         </label>
 
                         <label>
@@ -241,52 +238,63 @@ export default function DatosPropiosPage() {
                             />
                         </label>
 
+                        {/* === SELECTS NUEVOS === */}
+
                         <label>
                             País
-                            <input
+                            <select
+                                className={styles.input}
                                 value={usuario.id_pais}
-                                onChange={(e) => onChange("id_pais", e.target.value)}
-                            />
+                                onChange={(e) => onChange("id_pais", Number(e.target.value))}
+                            >
+                                <option value="">Seleccione un país</option>
+                                {paises.map((p) => (
+                                    <option key={p.id} value={p.id}>{p.nombre}</option>
+                                ))}
+                            </select>
                         </label>
 
                         <label>
                             Departamento
-                            <input
+                            <select
+                                className={styles.input}
                                 value={usuario.id_departamento}
-                                onChange={(e) => onChange("id_departamento", e.target.value)}
-                            />
+                                onChange={(e) => onChange("id_departamento", Number(e.target.value))}
+                            >
+                                <option value="">Seleccione un departamento</option>
+                                {departamentos.map((d) => (
+                                    <option key={d.id} value={d.id}>{d.nombre}</option>
+                                ))}
+                            </select>
                         </label>
 
                         <label>
                             Ciudad
-                            <input
+                            <select
+                                className={styles.input}
                                 value={usuario.id_ciudad}
-                                onChange={(e) => onChange("id_ciudad", e.target.value)}
-                            />
+                                onChange={(e) => onChange("id_ciudad", Number(e.target.value))}
+                            >
+                                <option value="">Seleccione una ciudad</option>
+                                {ciudades.map((c) => (
+                                    <option key={c.id} value={c.id}>{c.nombre}</option>
+                                ))}
+                            </select>
                         </label>
 
                         <label>
                             Calle
-                            <input
-                                value={usuario.calle}
-                                onChange={(e) => onChange("calle", e.target.value)}
-                            />
+                            <input value={usuario.calle} onChange={(e) => onChange("calle", e.target.value)} />
                         </label>
 
                         <label>
                             Nro Puerta
-                            <input
-                                value={usuario.nroPuerta}
-                                onChange={(e) => onChange("nroPuerta", e.target.value)}
-                            />
+                            <input value={usuario.nroPuerta} onChange={(e) => onChange("nroPuerta", e.target.value)} />
                         </label>
 
                         <label>
                             Código Postal
-                            <input
-                                value={usuario.codPostal}
-                                onChange={(e) => onChange("codPostal", e.target.value)}
-                            />
+                            <input value={usuario.codPostal} onChange={(e) => onChange("codPostal", e.target.value)} />
                         </label>
                     </div>
 
@@ -297,37 +305,29 @@ export default function DatosPropiosPage() {
                     </div>
                 </form>
 
-                <button
-                    className={styles.btnCambiarPw}
-                    onClick={() => {
-                        setPwError("");
-                        setModalSuccess("");
-                        setModalOpen(true);
-                    }}
-                >
+                <button className={styles.btnCambiarPw} onClick={() => {
+                    setPwError("");
+                    setModalSuccess("");
+                    setModalOpen(true);
+                }}>
                     Cambiar Contraseña
                 </button>
             </div>
 
+            {/* === MODAL === */}
+
             {modalOpen && (
-                <div
-                    className={styles.modalOverlay}
-                    onClick={() => {
-                        // si estoy editando o bloqueado, NO cierro al click afuera
-                        if (bloquearModal || isEditandoPassword) return;
-                        setModalOpen(false);
-                    }}
+                <div className={styles.modalOverlay}
+                     onClick={() => {
+                         if (bloquearModal || isEditandoPassword) return;
+                         setModalOpen(false);
+                     }}
                 >
-                    <div
-                        className={styles.modal}
-                        onClick={(e) => e.stopPropagation()}
-                    >
+                    <div className={styles.modal} onClick={(e) => e.stopPropagation()}>
                         <h2>Cambiar Contraseña</h2>
 
                         {pwError && <div className={styles.modalError}>{pwError}</div>}
-                        {modalSuccess && (
-                            <div className={styles.modalSuccess}>{modalSuccess}</div>
-                        )}
+                        {modalSuccess && <div className={styles.modalSuccess}>{modalSuccess}</div>}
 
                         <input
                             type="password"
@@ -337,6 +337,7 @@ export default function DatosPropiosPage() {
                             autoComplete="current-password"
                             disabled={bloquearModal}
                         />
+
                         <input
                             type="password"
                             placeholder="Nueva contraseña"
@@ -345,6 +346,7 @@ export default function DatosPropiosPage() {
                             autoComplete="new-password"
                             disabled={bloquearModal}
                         />
+
                         <input
                             type="password"
                             placeholder="Confirmar nueva contraseña"
@@ -358,18 +360,18 @@ export default function DatosPropiosPage() {
                             <button onClick={onGuardarDatosPropios} disabled={guardando || bloquearModal}>
                                 {guardando ? "Guardando..." : "Guardar"}
                             </button>
-                            <button
-                                className={styles.btnCancelar}
-                                onClick={() => {
-                                    if (bloquearModal) return;
-                                    setPwError("");
-                                    setModalSuccess("");
-                                    setPwActual("");
-                                    setPwNueva("");
-                                    setPwConfirm("");
-                                    setModalOpen(false);
-                                }}
-                                disabled={guardando || bloquearModal}
+
+                            <button className={styles.btnCancelar}
+                                    onClick={() => {
+                                        if (bloquearModal) return;
+                                        setPwError("");
+                                        setModalSuccess("");
+                                        setPwActual("");
+                                        setPwNueva("");
+                                        setPwConfirm("");
+                                        setModalOpen(false);
+                                    }}
+                                    disabled={guardando || bloquearModal}
                             >
                                 Cancelar
                             </button>
@@ -380,3 +382,4 @@ export default function DatosPropiosPage() {
         </div>
     );
 }
+

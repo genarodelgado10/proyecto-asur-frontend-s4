@@ -1,12 +1,3 @@
-.body {
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background: #050505;
-    padding: 40px 16px;
-}
-
 .card {
     width: 900px;
     max-width: 100%;
@@ -224,6 +215,34 @@
     border-radius: 10px;
     font-weight: 600;
     transition: 0.2s;
+}
+
+.card select {
+    margin-top: 6px;
+    padding: 12px 14px;
+    border: 1px solid #333;
+    border-radius: 12px;
+    background: #fff;
+    font-size: 15px;
+    transition: 0.25s ease;
+    color: #111;
+    appearance: none;
+    box-sizing: border-box;
+    background-image: url("data:image/svg+xml;utf8,<svg fill='black' height='24' viewBox='0 0 24 24' width='24' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 18px;
+    padding-right: 40px;
+}
+
+.card select:hover {
+    border-color: #666;
+}
+
+.card select:focus {
+    border-color: #00c2ff;
+    box-shadow: 0 0 7px rgba(0,194,255,0.4);
+    outline: none;
 }
 
 .btnCancelar:hover {
