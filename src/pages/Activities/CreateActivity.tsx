@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
-import styles from "./CrearActividad.module.css";
+import styles from "./CreateActivity.module.css";
 
-const CrearActividad = () => {
+const CreateActivity = () => {
   const [formData, setFormData] = useState({
     nombre: "",
     descripcion: "",
@@ -30,7 +30,7 @@ const CrearActividad = () => {
       const res = await fetch("http://localhost:8080/api/tipoactividad/listar");
       if (res.ok) {
         const data = await res.json();
-        console.log("Datos obtenidos:", data); // 👈 esto te mostrará si llega algo
+        console.log("Datos obtenidos:", data); 
         setTiposActividad(data);
       } else {
         console.warn("No se pudieron obtener las actividades");
@@ -219,4 +219,4 @@ const CrearActividad = () => {
   );
 };
 
-export default CrearActividad;
+export default CreateActivity;
