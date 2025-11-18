@@ -220,7 +220,7 @@ export default function DatosPropiosPage() {
 
                         <label>
                             Segundo Apellido
-                            <input value={usuario.segApellido || ""} onChange={(e) => onChange("segApellido", e.target.value)} />
+                            <input value={usuario.segApellido || ""} onChange={(e) => onChange("segApellido", e.target.value)} required />
                         </label>
 
                         <label>
@@ -284,17 +284,17 @@ export default function DatosPropiosPage() {
 
                         <label>
                             Calle
-                            <input value={usuario.calle} onChange={(e) => onChange("calle", e.target.value)} />
+                            <input value={usuario.calle} onChange={(e) => onChange("calle", e.target.value)} required/>
                         </label>
 
                         <label>
                             Nro Puerta
-                            <input value={usuario.nroPuerta} onChange={(e) => onChange("nroPuerta", e.target.value)} />
+                            <input value={usuario.nroPuerta} onChange={(e) => onChange("nroPuerta", e.target.value)} required/>
                         </label>
 
                         <label>
                             Código Postal
-                            <input value={usuario.codPostal} onChange={(e) => onChange("codPostal", e.target.value)} />
+                            <input value={usuario.codPostal} onChange={(e) => onChange("codPostal", e.target.value)} required/>
                         </label>
                     </div>
 
