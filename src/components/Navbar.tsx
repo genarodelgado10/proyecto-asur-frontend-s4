@@ -27,6 +27,9 @@ export default function Navbar(){
                 await logout();
                 navigate("/login");
           }
+          const handleUser = () => {
+            navigate("/user/info")
+          }
     return (
         <>
         <header className={styles.headerNav}>
@@ -86,7 +89,7 @@ export default function Navbar(){
                     <div className={styles.userNav}>
                         {user ? (
                             <>
-                        <span className={styles.username}>{user?.priNombre} {user?.priApellido}</span>
+                        <span onClick={handleUser} className={styles.username}>{user?.priNombre} {user?.priApellido}</span>
                         <a onClick={handleCerrar} className={styles.cerrar}>Cerrar sesion</a>
                             </>
                         ):(

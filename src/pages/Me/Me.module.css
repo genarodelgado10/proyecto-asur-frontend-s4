@@ -1,0 +1,33 @@
+.div{
+    display: block;
+    padding: 25px;
+    background-color: #181818;
+    margin: 0 auto;
+    border-radius: 15px;
+    width: 200px;
+    filter: drop-shadow(0 0px 5px rgba(0,0,0,0.3));
+    width: 1000px;
+    margin-top: 50px;
+}
+.data{
+    display: flex;
+    justify-content: space-between;
+    align-items: center; 
+}
+.fila{
+    display: flex;
+    margin: 0 auto;
+    background-color: #2f2f2f;
+    width: 400px;
+    filter: drop-shadow(0 0px 5px rgba(0,0,0,0.3));
+    border-radius: 15px;
+    height: 40px;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 15px;
+    transition: 0.2s ease;
+}
+.fila:hover{
+    background-color: #3c3c3c;
+    transform: scale(1.01);
+}

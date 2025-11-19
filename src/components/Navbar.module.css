@@ -49,9 +49,15 @@
 
 .username {
   font-size: 16px;
+  transition: 0.2s ease;
+  cursor: pointer;
   font-weight: 600;
 }
+.username:hover{
+  color: rgb(150,150,150);
+}
 .a{
+  cursor: pointer;
   color: white;
   transition: 0.2s ease;
 }

@@ -15,6 +15,7 @@ import TokenValidate from "./pages/passwordRestart/TokenValidate";
 import NewPassword from "./pages/passwordRestart/NewPassword";
 import Inicial from "./pages/inicial/Inicial";
 import Unauthorized from "./pages/error/Unauthorized/Unauthorized";
+import Me from "./pages/Me/Me";
 import Sessionended from "./pages/error/ended-session/Ended-session";
 
 // --- Profiles ---
@@ -50,9 +51,9 @@ export default function App() {
         <Route path="/register" element={<CreateUser />} />
         <Route path="/home" element={<ProtectedRoute element={<MenuPrincipal/>}/>} />
         <Route path="/spaces/menu" element={<ProtectedRoute element={<MenuEspacios/>}/> } />
+        <Route path="/user/info" element={<ProtectedRoute element={<Me/>}/>}/>
 
         {/* espacios (develop) */}
-        <Route path="/spaces/menu" element={<MenuEspacios />} />
         <Route path="/spaces/create" element={<ProtectedRoute element={<CreateSpace />} roles={["ADMIN", "AUXILIAR_ADMINISTRATIVO"]}/>} />
         <Route path="/spaces/finish" element={<ProtectedRoute element={<CreatedSpace />} roles={["ADMIN", "AUXILIAR_ADMINISTRATIVO"]}/>} />
         <Route  path="/spaces/list"  element={<ProtectedRoute element={<EspaciosListadoPage />}  roles={["ADMIN", "AUXILIAR_ADMINISTRATIVO"]}/>}/>

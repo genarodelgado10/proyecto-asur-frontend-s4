@@ -8,6 +8,9 @@ export interface Usuario{
     documento: string;
     fechaNacimiento: string;
     tipoUsuario: string;
+    idPais: number;
+    idDepartamento: number;
+    idCiudad: number;
     correo: string;
     estado: boolean;
 }
