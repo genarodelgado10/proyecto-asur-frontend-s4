@@ -43,18 +43,13 @@ export default function ReserveSpace() {
 
     const handleReturn = () => navigate("/spaces/menu");
 
-    // ====== carga de espacios activos para el selector ======
+    // carga de espacios activos
     const fetchEspaciosActivos = async () => {
         try {
             setCargandoEspacios(true);
             setErrorEspacios("");
 
-            const qs = new URLSearchParams();
-            qs.set("estado", "true");
-            qs.set("pagenumber", "0");
-            qs.set("pagesize", "1000");
-
-            const res = await fetch(`${ESPACIOS_API}/listar/filtro?${qs.toString()}`, {
+            const res = await fetch(`${ESPACIOS_API}/listar/activos-reserva`, {
                 credentials: "include",
             });
 
@@ -87,7 +82,7 @@ export default function ReserveSpace() {
         setSelectorAbierto(false);
     };
 
-    // Espacio actualmente elegido (para mostrar nombre en el formulario)
+    // Espacio elegido
     const espacioSeleccionado = useMemo(
         () => espacios.find(e => String(e.id) === idEspacio) || null,
         [espacios, idEspacio]
@@ -112,6 +107,15 @@ export default function ReserveSpace() {
 
         if (!/^\d+$/.test(cantidadPersonas) || reserva.cantidad_personas <= 0) {
             return "La cantidad de personas debe ser un entero mayor a 0.";
+        }
+
+        const cant = Number(cantidadPersonas);
+        if (cant <= 0) {
+            return "La cantidad de personas debe ser un entero mayor a 0.";
+        }
+
+        if (espacioSeleccionado && cant > espacioSeleccionado.capacidad) {
+            return `La cantidad de personas no puede superar la capacidad del espacio (${espacioSeleccionado.capacidad}).`;
         }
 
         if (!/^\d+$/.test(importeSenia) || reserva.imp_pagado <= 0) {
@@ -157,6 +161,7 @@ export default function ReserveSpace() {
 
             setError("");
             // Después de reservar, lo mando al listado de reservas
+            alert("Reserva registrada con éxito");
             navigate("/spaces/reservations");
         } catch (err: unknown) {
             let msg = "Error inesperado";
@@ -175,7 +180,7 @@ export default function ReserveSpace() {
             <h1 className={styles.h1}>Reservar un espacio</h1>
 
             <form onSubmit={handleSubmit}>
-                {/* Selector de espacio (ya no se escribe el ID a mano) */}
+                {/* Selector de espacio */}
                 <div className={styles.spaceChooser}>
                     <div className={styles.spaceInfo}>
                         {espacioSeleccionado ? (
