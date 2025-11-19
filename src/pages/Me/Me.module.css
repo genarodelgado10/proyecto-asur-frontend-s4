@@ -8,6 +8,11 @@
     filter: drop-shadow(0 0px 5px rgba(0,0,0,0.3));
     width: 1000px;
     margin-top: 50px;
+    border: 1px solid transparent;
+    transition: 0.2s ease;
+}
+.div:hover{
+    border-color: white;
 }
 .data{
     display: flex;
@@ -26,8 +31,43 @@
     justify-content: center;
     margin-bottom: 15px;
     transition: 0.2s ease;
+    border: 1px solid transparent;
 }
 .fila:hover{
     background-color: #3c3c3c;
     transform: scale(1.01);
+    border-color: white;
+}
+.p{
+    font-weight: 600;
+    font-size: 18px;
+}
+.info{
+    font-weight: 350;
+}
+.botones{
+    margin-top: 25px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 5px;
+}
+.volver{
+    width: 150px;
+    filter: drop-shadow(0 0px 5px rgba(0,0,0,0.3));
+    transition: 0.2s ease;
+    background-color: #2f2f2f;
+}
+.volver:hover{
+    background-color: #3c3c3c;
+    border-color: white;
+}
+.modificar{
+    width: 150px;
+    background-color: #2563eb;
+    filter: drop-shadow(0 0px 5px rgba(0,0,0,0.3));
+    transition: 0.2s ease;
+}
+.modificar:hover{
+    border-color: white;
+    background-color: #497ef1;
 }

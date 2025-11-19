@@ -6,12 +6,20 @@ import Navbar from "@/components/Navbar";
 import type { PaisResponse } from "@/types/PaisResponse";
 import type { DepartamentoResponse } from "@/types/DepartamentoResponse";
 import type { CiudadResponse } from "@/types/CiudadResponse";
+import { useNavigate } from "react-router-dom";
 export default function Me(){
     const [user, setUser] = useState<Usuario | null>(null);
     const [pais, setPais] = useState<PaisResponse | null>(null);
     const [departamento, setDepartamento] = useState<DepartamentoResponse | null>(null);
     const [ciudad, setCiudad] = useState<CiudadResponse | null>(null);
+    const navigate = useNavigate();
 
+    const handleModificar = () => {
+        navigate("/user/data")
+    }
+    const handleVolver = () => {
+        navigate(-1);
+    }
     useEffect(() => {
                 const fetchUser = async () => {
                   try {
@@ -21,7 +29,6 @@ export default function Me(){
                     setUser(null);
                   }
                 };
-            
                 fetchUser();
                 }, []);
                 useEffect(() => {
@@ -29,7 +36,6 @@ export default function Me(){
                         return;
                     }
                     const fetchPais = async (id: number) => {
-                        console.log(user);
                     const res = await fetch(`http://localhost:8080/pais/obtener/${id}`,{
                         method: "GET",
                     });
@@ -50,8 +56,19 @@ export default function Me(){
                     const data: DepartamentoResponse = await res.json();
                     setDepartamento(data); 
                 }
-                    fetchPais(user.idPais);    
-                    fetchDepartamento(user.idDepartamento);
+                const fetchCiudad = async (id: number) => {
+                    const res= await fetch(`http://localhost:8080/ciudad/obtener/${id}`, {
+                        method: "GET",
+                    });
+                    if(!res.ok){
+                        return null;
+                    }
+                    const data: CiudadResponse = await res.json();
+                    setCiudad(data);
+                }
+                    fetchCiudad(user.id_ciudad);
+                    fetchPais(user.id_pais);    
+                    fetchDepartamento(user.id_departamento);
                     
                 },[user]);
 
@@ -82,56 +99,64 @@ export default function Me(){
 
             <div className={styles.data}>
             <div className={styles.izq}>
-                <p>Nombre completo</p>
+                <p className={styles.p}>Nombre completo</p>
                 <div className={styles.fila}>
-                    <p>{nombreCompleto}</p>
+                    <p className={styles.info}>{nombreCompleto}</p>
                 </div>
 
-            <p>Documento</p>
+            <p className={styles.p}>Documento</p>
             <div className={styles.fila}>
-                <p>{user?.tipoDocumento} : {user?.documento}</p>
+                <p className={styles.info}>{user?.tipoDocumento} : {user?.documento}</p>
             </div>
 
-            <p>Fecha de Nacimiento</p>
+            <p className={styles.p}>Fecha de Nacimiento</p>
             <div className={styles.fila}>
-                <p>{user?.fechaNacimiento}</p>
+                <p className={styles.info}>{user?.fechaNacimiento}</p>
             </div>
 
-            <p>Correo</p>
+            <p className={styles.p}>Correo</p>
             <div className={styles.fila}>
-                <p>{user?.correo}</p>
+                <p className={styles.info}>{user?.correo}</p>
             </div>
 
-            <p>Tipo de usuario</p>
+            <p className={styles.p}>Tipo de usuario</p>
             <div className={styles.fila}>
-                <p>{tipoDeUsuario()}</p>
+                <p className={styles.info}>{tipoDeUsuario()}</p>
             </div>
             </div>
             <div className={styles.der}>
-                <p>País</p>
+                <p className={styles.p}>País</p>
             <div className={styles.fila}>
-                <p>{pais?.nombre}</p>
+                <p className={styles.info}>{pais?.nombre}</p>
             </div>
             
-            <p>Departamento</p>
-            <div className={styles.fila}></div>
+            <p className={styles.p}>Departamento</p>
+            <div className={styles.fila}>
+                <p className={styles.info}>{departamento?.nombre}</p>
+            </div>
 
-            <p>Ciudad</p>
-            <div className={styles.fila}></div>
+            <p className={styles.p}>Ciudad</p>
+            <div className={styles.fila}>
+                <p className={styles.info}>{ciudad?.nombre}</p>
+            </div>
 
-            <p>Direccion</p>
-            <div className={styles.fila}></div>
+            <p className={styles.p}>Direccion</p>
+            <div className={styles.fila}>
+                <p className={styles.info}>{user?.calle} | {user?.nroPuerta}</p>
+            </div>
 
-            <p>Codigo Postal</p>
-            <div className={styles.fila}></div>
+            <p className={styles.p}>Codigo Postal</p>
+            <div className={styles.fila}>
+                <p className={styles.info}>{user?.codPostal}</p>
+            </div>
+            
         </div>
+        
     </div>
-
-            
-            
-            
-
-            
+            <div className={styles.botones}>
+                <button onClick={handleModificar} className={styles.modificar}>Modificar</button>
+                <button onClick={handleVolver} className={styles.volver}>Volver</button>
+            </div>  
         </div>
         </>
     );
