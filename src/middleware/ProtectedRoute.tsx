@@ -20,6 +20,10 @@ export default function ProtectedRoute({ element, roles}: ProtectedRouteProps) {
                     return;
                 } else {
                     const user = await obtainUserAuth();
+                    if(!user){
+                        setAuthorized(false);
+                        return;
+                    }
                     setUserRole(user.tipoUsuario);
                     setAuthorized(true);
                 }
