@@ -13,6 +13,7 @@ const API_BASE = "http://localhost:8080";
 export default function ReserveSpace() {
     const navigate = useNavigate();
 
+
     const [error, setError] = useState<string>("");
 
     const [idEspacio, setIdEspacio] = useState<string>("");

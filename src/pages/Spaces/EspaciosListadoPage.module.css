@@ -242,3 +242,35 @@
     height: 15px;
     cursor: pointer;
 }
+
+
+/* Estados Reserva Espacios */
+.estadoReservado {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 500;
+    background-color: #14532d; /* verde oscuro */
+    color: #bbf7d0;            /* verde clarito */
+}
+
+.estadoPendiente {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 500;
+    background-color: #1d4ed8; /* azul */
+    color: #dbeafe;            /* azul clarito */
+}
+
+.estadoCancelado {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 500;
+    background-color: #7f1d1d; /* rojo oscuro */
+    color: #fee2e2;            /* rojo clarito */
+}

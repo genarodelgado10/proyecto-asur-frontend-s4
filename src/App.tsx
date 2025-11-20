@@ -25,6 +25,8 @@ import ProfilesList from "./pages/Profiles/ProfilesList";
 import ProfilesEdit from "./pages/Profiles/ProfilesEdit";
 
 import EspaciosListadoPage from "./pages/Spaces/EspaciosListadoPage";
+import ReservasListadoPage from "./pages/Spaces/ReserveListadoPage";
+
 
 // --- Profiles Access Functionalities ---
 import ProfilesAccessMenu from "./pages/Profiles/Access-Functionalities/ProfilesAccessMenu";
@@ -60,7 +62,8 @@ export default function App() {
 
         {/* Reserva Espacios */}
         <Route path="/spaces/reservations/create" element={<ReserveSpace />} />
-
+        <Route path="/spaces/reservations" element={<ProtectedRoute element={<ReservasListadoPage />} roles={["ADMIN", "AUXILIAR_ADMINISTRATIVO"]}/>}/>
+        <Route path="/spaces/reservations/report" element={<ProtectedRoute element={<ReservasListadoPage />} roles={["ADMIN", "AUXILIAR_ADMINISTRATIVO"]}/>}/>
 
         {/* registro y errores */}
         <Route path="/register/finish" element={<Created />} />
