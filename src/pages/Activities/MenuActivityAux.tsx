@@ -18,49 +18,49 @@ export default function MenuActivityA() {
           <div className={styles.actions}>
             <button
               className={styles.buttonSecondary}
-              onClick={() => navigate("/crearActividad")}
+              onClick={() => navigate("/activity/create")}
             >
               Crear actividad
             </button>
 
             <button
               className={styles.buttonSecondary}
-              onClick={() => navigate("/listarActividad")}
+              onClick={() => navigate("/activity/list")}
             >
               Listar actividad
             </button>
 
             <button
               className={styles.buttonSecondary}
-              onClick={() => navigate("/modificarActividad")}
+              onClick={() => navigate("/activity/modify")}
             >
               Modificar actividad
             </button>
 
             <button
               className={styles.buttonSecondary}
-              onClick={() => navigate("/inscripcionActividad")}
+              onClick={() => navigate("/activity/register")}
             >
               Inscribirse a una actividad
             </button>
 
             <button
               className={styles.buttonSecondary}
-              onClick={() => navigate("/misActividades")}
+              onClick={() => navigate("/activity/registrations/me")}
             >
               Mis actividades
             </button>
 
             <button
               className={styles.buttonSecondary}
-              onClick={() => navigate("/inscripciones")}
+              onClick={() => navigate("/activity/registrations")}
             >
               Ver inscripciones
             </button>
 
             <button
               className={styles.buttonSecondary}
-              onClick={() => navigate("/reportes")}
+              onClick={() => navigate("/activity/reports")}
             >
               Generar reportes
             </button>

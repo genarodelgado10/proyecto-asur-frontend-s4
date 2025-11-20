@@ -1,10 +1,6 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import ProtectedRoute from "./middleware/ProtectedRoute";
 
-import MenuActividadS from './pages/Actividad/MenuActividadSocio';
-import MenuActividadA from './pages/Actividad/MenuActividadAux';
-import CrearActividad from './pages/Actividad/CrearActividad';
-
 
 import LoginPage from "./pages/login/LoginPage";
 import PasswordReset from "./pages/passwordRestart/PasswordRestart";
@@ -38,6 +34,12 @@ import FunctionalitiesMenu from "./pages/Functionalities/FunctionalitiesMenu";
 import FunctionalitiesCreate from "./pages/Functionalities/FunctionalitiesCreate";
 import FunctionalitiesList from "./pages/Functionalities/FunctionalitiesList";
 import FunctionalitiesEdit from "./pages/Functionalities/FunctionalitiesEdit";
+
+// --- Activities ---
+import MenuActivityS from './pages/Activities/MenuActivitySocio';
+import MenuActivityA from './pages/Activities/MenuActivityAux';
+import CreateActivity from './pages/Activities/CreateActivity';
+
 
 import "./index.css";
 
@@ -88,9 +90,10 @@ export default function App() {
         <Route path="/functionalities/list" element={<ProtectedRoute element={<FunctionalitiesList />} roles={["ADMIN"]}/>} />
         <Route path="/functionalities/:id/edit" element={<ProtectedRoute element={<FunctionalitiesEdit />} roles={["ADMIN"]}/>} />
 
-        <Route path="/menuactividadS" element={<MenuActividadS />} />
-        <Route path="/menuactividadA" element={<MenuActividadA />} />
-        <Route path="/crearActividad" element={<CrearActividad />} />
+        {/* actividad */}
+        <Route path="/activityS" element={<MenuActivityS />} />
+        <Route path="/activityA" element={<ProtectedRoute element={<MenuActivityA />} roles={["ADMIN"]}/>} />
+        <Route path="/activity/create" element={<ProtectedRoute element={<CreateActivity />} roles={["ADMIN"]}/>} />
 
 
 

@@ -1,30 +1,50 @@
-
 .container {
+  --bg: #181818;
+  --input: #232323;
+  --txt: #ffffff;
+  --muted: rgba(248, 248, 248, 0.8);
+  --pri-1: rgba(0, 115, 255, 0.7);
+  --pri-2: #3b82f6;
+  --sec: #3a3a3a;
+  --err: #d20810;
+
+  --s1: 6px;
+  --s2: 10px;
+  --s3: 16px;
+  --s4: 24px;
+  --rad: 12px;
+  --field-w: 360px;
+
+  padding: var(--s4);
+  background: var(--bg);
+  border-radius: 16px;
+  width: 600px;
+  margin: 90px auto 0;
+  text-align: center;
+  color: var(--txt);
+
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: flex-start;
 
-  width: 800px; 
-  min-height: 50em;     
-  background-color: #4a4a4a; 
-  color: #ffffff;
-  border-radius: 20px;
-  padding-top: 5rem;
+  box-shadow: 0 16px 40px rgba(0,0,0,.38), 0 0 0 1px rgba(255,255,255,.04);
 }
 
+/* Título */
 .title {
-  font-size: 1.8rem;
-  margin-bottom: 3rem;
-  color: #ffffff;
-  margin-top: 1rem;
+  font-size: 2rem;
+  font-weight: 700;
+  margin: var(--s4);
+  text-shadow: 2px 2px 4px #000;
+  color: var(--txt);
 }
 
+/* Formulario */
 .form {
   display: flex;
   flex-direction: column;
-  width: 400px;
-  gap: 10px;
+  width: var(--field-w);
+  gap: var(--s2);
 }
 
 .form label {
@@ -32,56 +52,89 @@
   text-align: left;
 }
 
+/* Inputs y Textareas */
 .form input,
 .form textarea {
-  resize: vertical;
-  padding: 10px;
-  border-radius: 6px;
-  border: 1px solid #616161;
-}
-
-.button {
-  margin-top: 10px;
-  margin-bottom: 80px;
-  background-color: #6c63ff;
-  color: white;
+  width: 100%;
+  font-size: 15px;
+  line-height: 1;
+  padding: 12px 14px;
   border: none;
-  padding: 10px;
-  border-radius: 6px;
-  cursor: pointer;
+  border-radius: var(--rad);
+  background: var(--input);
+  color: var(--txt);
+  outline: none;
+  margin-bottom: var(--s3);
+  resize: vertical;
+  transition: box-shadow .15s, var(--bg) .15s, transform .03s;
 }
 
+.form ::placeholder {
+  color: var(--muted);
+}
+
+.form input:focus,
+.form textarea:focus {
+  box-shadow: 0 0 0 2px rgba(96,165,250,.35);
+}
+input[type="checkbox"]:focus {
+  box-shadow: none !important;
+}
+
+/* Checkbox */
 input[type="checkbox"] {
-  width: 20px;
-  height: 20px;
-  accent-color: #202ae2;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--pri-2);
   cursor: pointer;
+  margin: 10px;
   vertical-align: middle;
   position: relative;
   top: -1px;
-  margin-left: 10px !important;  
-  margin: 15px;       
+  background: transparent;
 }
 
+/* Select */
 .select {
-  width: 400px;
-  padding: 8px;
-  border-radius: 10px;
-  border: 1px solid #ccc;
-  background-color: #3b3b3b;
-  color: #ffffff;
-  font-size: 16px;
+  width: 390px;
+  padding: 12px 14px;
+  border-radius: var(--rad);
+  border: none;
+  background-color: var(--input);
+  color: var(--txt);
+  font-size: 15px;
   cursor: pointer;
-  margin-bottom: 10px;
+  transition: box-shadow .15s, var(--bg) .15s;
+  margin-bottom: var(--s3);
 }
 
 .select:hover {
-  border-color: #888;
+  background: #333;
 }
 
 .select:focus {
   outline: none;
-  border-color: #f7ffb3;
-  box-shadow: 0 0 4px #818181;
+  box-shadow: 0 0 0 2px rgba(96,165,250,.35);
 }
 
+/* Botón */
+.button {
+  background: var(--pri-1);
+  color: #fff;
+  width: 390px;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 700;
+  margin-top: var(--s2);
+  transition: var(--bg) .15s, transform .03s, box-shadow .15s;
+}
+
+.button:hover {
+  background: var(--pri-2);
+}
+
+.button:active {
+  transform: translateY(1px);
+}
