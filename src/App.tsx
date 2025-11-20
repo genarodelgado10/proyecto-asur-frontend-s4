@@ -92,8 +92,8 @@ export default function App() {
 
         {/* actividad */}
         <Route path="/activityS" element={<MenuActivityS />} />
-        <Route path="/activityA" element={<ProtectedRoute element={<MenuActivityA />} roles={["ADMIN"]}/>} />
-        <Route path="/activity/create" element={<ProtectedRoute element={<CreateActivity />} roles={["ADMIN"]}/>} />
+        <Route path="/activityA" element={<ProtectedRoute element={<MenuActivityA />} roles={["ADMIN", "AUXILIAR_ADMINISTRATIVO"]}/>} />
+        <Route path="/activity/create" element={<ProtectedRoute element={<CreateActivity />} roles={["ADMIN", "AUXILIAR_ADMINISTRATIVO"]}/>} />
 
 
 
