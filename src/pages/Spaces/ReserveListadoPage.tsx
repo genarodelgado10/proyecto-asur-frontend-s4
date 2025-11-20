@@ -102,6 +102,11 @@ export default function ReservasListadoPage() {
     const [error, setError] = useState("");
     const [errorDetail, setErrorDetail] = useState("");
 
+    // abonar monto reserva
+    const [abonoReserva, setAbonoReserva] = useState<Reserva | null>(null);
+    const [abonoMonto, setAbonoMonto] = useState<string>("");
+    const [abonoError, setAbonoError] = useState<string>("");
+
     // filtros
     const [fFechaDesde, setFFechaDesde] = useState("");
     const [fFechaHasta, setFFechaHasta] = useState("");
@@ -123,6 +128,14 @@ export default function ReservasListadoPage() {
         espacios.forEach((e) => m.set(e.id, e.nombre));
         return m;
     }, [espacios]);
+
+    const espacioNombreModal =
+        abonoReserva
+            ? abonoReserva.espacioNombre ||
+            (abonoReserva.espacioId != null
+                ? espaciosIndex.get(abonoReserva.espacioId as number) ?? "-"
+                : "-")
+            : "-";
 
     /* Carga de espacios para el filtro */
 
@@ -260,6 +273,90 @@ export default function ReservasListadoPage() {
         setFEspaciosIds([]);
     };
 
+    const abrirModalAbono = (reserva: Reserva) => {
+        if (
+            reserva.resCancelada ||
+            reserva.saldoPendiente === null ||
+            reserva.saldoPendiente <= 0
+        ) {
+            return;
+        }
+        setAbonoError("");
+        setAbonoMonto(
+            reserva.saldoPendiente !== null ? String(reserva.saldoPendiente) : ""
+        );
+        setAbonoReserva(reserva);
+    };
+
+    const cerrarModalAbono = () => {
+        if (loading) return; // opcional, para no cerrar mientras manda
+        setAbonoReserva(null);
+        setAbonoMonto("");
+        setAbonoError("");
+    };
+
+    const confirmarAbono = async (e: React.FormEvent) => {
+        e.preventDefault();
+        if (!abonoReserva) return;
+
+        const normalizado = abonoMonto.replace(",", ".").trim();
+        const monto = Number(normalizado);
+
+        if (!Number.isFinite(monto) || monto <= 0) {
+            setAbonoError("El importe a abonar debe ser un número mayor a 0.");
+            return;
+        }
+
+        if (
+            abonoReserva.saldoPendiente !== null &&
+            monto > abonoReserva.saldoPendiente
+        ) {
+            setAbonoError(
+                `El importe no puede superar el saldo pendiente (${abonoReserva.saldoPendiente}).`
+            );
+            return;
+        }
+
+        try {
+            setLoading(true);
+            setError("");
+            setErrorDetail("");
+            setAbonoError("");
+
+            const res = await fetch(`${RESERVAS_API}/abonar/${abonoReserva.id}`, {
+                method: "PATCH",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                credentials: "include",
+                body: JSON.stringify({ imp_pagado: monto }),
+            });
+
+            if (!res.ok) {
+                const msg = await res.text();
+                console.error(msg);
+                setError("No se pudo abonar la reserva.");
+                setErrorDetail(msg);
+                setAbonoError(
+                    "No se pudo abonar la reserva. Revisá el detalle de error arriba."
+                );
+                return;
+            }
+
+            await fetchReservas(); // refresca tabla
+            cerrarModalAbono();
+        } catch (err) {
+            console.error(err);
+            setError("No se pudo abonar la reserva.");
+            setErrorDetail(err instanceof Error ? err.message : String(err));
+            setAbonoError(
+                "No se pudo abonar la reserva. Revisá el detalle de error arriba."
+            );
+        } finally {
+            setLoading(false);
+        }
+    };
+
     return (
         <div className={styles.card}>
             {/* Título y Boton Volver */}
@@ -333,7 +430,7 @@ export default function ReservasListadoPage() {
                     className={styles.select}
                     value={fEspaciosIds}
                     onChange={handleChangeEspacios}
-                    style={{ minWidth: 160, minHeight: 70 }}
+                    style={{minWidth: 160, minHeight: 70}}
                 >
                     {espacios.map((e) => (
                         <option key={e.id} value={String(e.id)}>
@@ -341,10 +438,13 @@ export default function ReservasListadoPage() {
                         </option>
                     ))}
                 </select>
+            </div>
+            {/* <- acá cierra filterBar, SIN botones adentro */}
 
+            {/* Fila de acciones de filtros */}
+            <div className={styles.filterActions}>
                 <button
                     className={styles.btnPrimary}
-                    style={{ marginLeft: "auto" }}
                     onClick={() => void fetchReservas()}
                     disabled={loading}
                 >
@@ -378,15 +478,15 @@ export default function ReservasListadoPage() {
             <table className={styles.table}>
                 <thead>
                 <tr>
-                    <th>Fecha actividad</th>
+                    <th>Fecha act</th>
                     <th>Hora</th>
                     <th>Espacio</th>
-                    <th>Usuario</th>
+                    <th>ID Usu</th>
                     <th>Duración (h)</th>
-                    <th>Cant. personas</th>
+                    <th>Cant. pers</th>
                     <th>Imp. pagado</th>
                     <th>Imp. total</th>
-                    <th>Saldo</th>
+                    <th>Saldo Pend</th>
                     <th>Estado</th>
                 </tr>
                 </thead>
@@ -401,7 +501,7 @@ export default function ReservasListadoPage() {
                     const usuarioDisplay =
                         r.usuarioId != null ? `#${r.usuarioId}` : "-";
 
-                    // --- NUEVO: derivar estado y clase ---
+
                     let estadoTexto: string;
                     let estadoClass: string;
 
@@ -427,8 +527,23 @@ export default function ReservasListadoPage() {
                             <td>{r.impPagado ?? "-"}</td>
                             <td>{r.impAPagar ?? "-"}</td>
                             <td>{r.saldoPendiente ?? "-"}</td>
-                            <td>
-                                <span className={estadoClass}>{estadoTexto}</span>
+                            <td className={styles.estadoCell}>
+                                <div className={styles.estadoWrap}>
+                                    <span className={estadoClass}>{estadoTexto}</span>
+
+                                    {!r.resCancelada &&
+                                        r.saldoPendiente !== null &&
+                                        r.saldoPendiente > 0 && (
+                                            <button
+                                                type="button"
+                                                className={styles.btnAbonar}
+                                                onClick={() => abrirModalAbono(r)}
+                                                disabled={loading}
+                                            >
+                                                Abonar
+                                            </button>
+                                        )}
+                                </div>
                             </td>
                         </tr>
                     );
@@ -464,6 +579,83 @@ export default function ReservasListadoPage() {
                     Siguiente
                 </button>
             </div>
+
+            {/* Abono Reserva */}
+            {abonoReserva && (
+                <div className={styles.overlay}>
+                    <div className={styles.modal}>
+                        <h2 className={styles.modalTitle}>
+                            Abonar reserva #{abonoReserva.id}
+                        </h2>
+
+                        <p className={styles.modalText}>
+                            <strong>Espacio:</strong> {espacioNombreModal}{" "}
+                            — <strong>Fecha:</strong> {abonoReserva.fecha || "-"} —{" "}
+                            <strong>Hora:</strong> {abonoReserva.hora || "-"}
+                        </p>
+
+                        <form onSubmit={confirmarAbono}>
+                            <div className={styles.formGrid}>
+                                <div className={styles.field}>
+                                    <span className={styles.label}>Importe total</span>
+                                    <span>{abonoReserva.impAPagar ?? "-"}</span>
+                                </div>
+                                <div className={styles.field}>
+                        <span className={styles.label}>
+                            Pagado hasta ahora
+                        </span>
+                                    <span>{abonoReserva.impPagado ?? 0}</span>
+                                </div>
+                                <div className={`${styles.field} ${styles.colSpan2}`}>
+                                    <span className={styles.label}>Saldo pendiente</span>
+                                    <span>{abonoReserva.saldoPendiente ?? 0}</span>
+                                </div>
+
+                                <div className={`${styles.field} ${styles.colSpan2}`}>
+                                    <label
+                                        className={styles.label}
+                                        htmlFor="abonoMonto"
+                                    >
+                                        Monto a abonar
+                                    </label>
+                                    <input
+                                        id="abonoMonto"
+                                        type="number"
+                                        min={0}
+                                        step="0.01"
+                                        className={styles.input}
+                                        value={abonoMonto}
+                                        onChange={(e) => setAbonoMonto(e.target.value)}
+                                    />
+                                    {abonoError && (
+                                        <span className={styles.errorDetail}>
+                                {abonoError}
+                            </span>
+                                    )}
+                                </div>
+                            </div>
+
+                            <div className={`${styles.modalActions} ${styles.modalActionsCenter}`}>
+                                <button
+                                    type="button"
+                                    className={styles.btnGhost}
+                                    onClick={cerrarModalAbono}
+                                    disabled={loading}
+                                >
+                                    Cancelar
+                                </button>
+                                <button
+                                    type="submit"
+                                    className={styles.btnPrimary}
+                                    disabled={loading}
+                                >
+                                    {loading ? "Abonando..." : "Confirmar abono"}
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            )}
         </div>
     );
 }
