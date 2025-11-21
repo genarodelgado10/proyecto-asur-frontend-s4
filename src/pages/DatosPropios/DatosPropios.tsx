@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import styles from "./datospropios.module.css";
+import Navbar from "@/components/Navbar";
 
 const API = "http://localhost:8080/usuarios";
 
@@ -193,6 +194,8 @@ export default function DatosPropiosPage() {
     if (!usuario) return <div className={styles.loading}>Cargando...</div>;
 
     return (
+        <>
+        <Navbar/>
         <div className={styles.body}>
             <div className={styles.card}>
                 <h1 className={styles.title}>Mis Datos</h1>
@@ -380,6 +383,8 @@ export default function DatosPropiosPage() {
                 </div>
             )}
         </div>
+        </>
+        
     );
 }
 
