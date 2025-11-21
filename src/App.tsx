@@ -38,6 +38,11 @@ import FunctionalitiesCreate from "./pages/Functionalities/FunctionalitiesCreate
 import FunctionalitiesList from "./pages/Functionalities/FunctionalitiesList";
 import FunctionalitiesEdit from "./pages/Functionalities/FunctionalitiesEdit";
 
+// --- Auditoria ---
+import AuditMenu from "./pages/Audit/AuditMenu";
+import AuditList from "./pages/Audit/AuditList";
+
+
 import "./index.css";
 
 export default function App() {
@@ -87,6 +92,11 @@ export default function App() {
           <Route path="/functionalities/new" element={<ProtectedRoute element={<FunctionalitiesCreate />} roles={["ADMIN"]}/>} />
           <Route path="/functionalities/list" element={<ProtectedRoute element={<FunctionalitiesList />} roles={["ADMIN"]}/>} />
           <Route path="/functionalities/:id/edit" element={<ProtectedRoute element={<FunctionalitiesEdit />} roles={["ADMIN"]}/>} />
+
+          {/* auditoría */}
+          <Route path="/audit" element={<ProtectedRoute element={<AuditMenu />} roles={["ADMIN"]} />} />
+          <Route path="/audit/menu" element={<ProtectedRoute element={<AuditMenu />} roles={["ADMIN"]} />} />
+          <Route path="/audit/list" element={<ProtectedRoute element={<AuditList />} roles={["ADMIN"]} />} />
 
 
 
