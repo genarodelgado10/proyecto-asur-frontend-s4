@@ -53,19 +53,19 @@ export default function ProfilesCreate() {
         <h1 className={styles.title}>Alta de Perfil</h1>
 
         <form onSubmit={handleSubmit} className={styles.form}>
-          <label htmlFor="nombre">Nombre* (máx. 10)</label>
+          <label htmlFor="nombre">Nombre* (máx. 30)</label>
           <input
             id="nombre"
             type="text"
             value={nombre}
             onChange={(e) => setNombre(e.target.value)}
             placeholder="Ingrese nombre del perfil"
-            maxLength={10} // 🔹 límite de 10 caracteres
+            maxLength={30} //  límite de 30 caracteres
             required
             disabled={submitting}
           />
           <small className={styles.charCount}>
-            {nombre.length}/10 caracteres
+            {nombre.length}/30 caracteres
           </small>
 
           <label htmlFor="descripcion">Descripción* (máx. 50)</label>
@@ -74,7 +74,7 @@ export default function ProfilesCreate() {
             value={descripcion}
             onChange={(e) => setDescripcion(e.target.value)}
             placeholder="Describa brevemente el perfil"
-            maxLength={50} // 🔹 límite de 50 caracteres
+            maxLength={50} // límite de 50 caracteres
             required
             disabled={submitting}
           />
