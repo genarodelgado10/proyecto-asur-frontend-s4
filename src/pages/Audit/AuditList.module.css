@@ -9,7 +9,7 @@
   background-color: #101010;
   padding: 3.7rem 4.8rem;
   border-radius: 18px;
-  box-shadow: 0 0 30px rgba(0,0,0,.5);
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
   width: 1100px;
   max-width: 98vw;
   text-align: center;
@@ -27,12 +27,11 @@
   margin-bottom: 2rem;
 }
 
-
 .filters {
   width: 100%;
   display: grid;
   grid-template-columns: 1.2fr 1fr 1fr 1fr 0.9fr;
-  gap: 30px;               
+  gap: 30px;
   align-items: end;
   margin-top: 4px;
   margin-bottom: 30px;
@@ -94,7 +93,6 @@
   color: #fff;
 }
 
-
 .table {
   width: 100%;
   color: #fff;
@@ -121,8 +119,6 @@
   text-align: center;
 }
 
-
-
 .terminal {
   font-family: "Consolas", "Fira Code", monospace;
   font-size: 1.05rem;
@@ -130,27 +126,27 @@
 
 
 .opCrear {
-  color: #7cffb1;   
+  color: #7cffb1;
   font-weight: 700;
 }
 
 .opActualizar {
-  color: #ffe08a;   
+  color: #ffe08a;
   font-weight: 700;
 }
 
 .opEliminar {
-  color: #ff9a9a;   
+  color: #ff9a9a;
   font-weight: 700;
 }
 
 .opListar {
-  color: #8cd2ff;   
+  color: #8cd2ff;
   font-weight: 700;
 }
 
 .opOtra {
-  color: #c79bff;   
+  color: #c79bff;
   font-weight: 700;
 }
 
@@ -164,8 +160,8 @@
 .btnReporte {
   padding: 10px 18px;
   border-radius: 10px;
-  border: 1px solid #2b2b2b;
-  background: #1e293b;
+  border: 1px solid #15803d;
+  background: #16a34a; 
   color: #f9fafb;
   font-size: 1.1rem;
   font-weight: 600;
@@ -173,7 +169,12 @@
 }
 
 .btnReporte:hover:not(:disabled) {
-  background: #334155;
+  background: #15803d;
+}
+
+.btnReporte:disabled {
+  opacity: 0.6;
+  cursor: default;
 }
 
 

@@ -13,24 +13,19 @@ import type { RegistroAuditoria } from "../../api/auditService";
 export default function AuditList() {
   const navigate = useNavigate();
 
-  
   const [filtroUsuario, setFiltroUsuario] = useState<string>("");
   const [filtroFechaDesde, setFiltroFechaDesde] = useState<string>("");
   const [filtroFechaHasta, setFiltroFechaHasta] = useState<string>("");
   const [filtroOperacion, setFiltroOperacion] = useState<string>("");
 
-  
   const [registros, setRegistros] = useState<RegistroAuditoria[]>([]);
   const [loading, setLoading] = useState<boolean>(false);
 
-  
   const [page, setPage] = useState(0);
   const pageSize = 15;
 
-  
   const [mapaUsuarios, setMapaUsuarios] = useState<Record<number, string>>({});
 
-  
   const [descargando, setDescargando] = useState(false);
 
   const logo = "/android-chrome-512x512.png";
@@ -102,14 +97,13 @@ export default function AuditList() {
 
   useEffect(() => {
     cargarAuditoria();
-
   }, []);
 
   useEffect(() => {
     (async () => {
       try {
         const mapa = await obtenerMapaUsuarios();
-    
+
         const normalizado: Record<number, string> = {};
         Object.entries(mapa).forEach(([k, v]) => {
           const id = Number(k);
@@ -117,7 +111,7 @@ export default function AuditList() {
         });
         setMapaUsuarios(normalizado);
       } catch {
-
+        
       }
     })();
   }, []);
@@ -190,7 +184,7 @@ export default function AuditList() {
       if (filtroUsuario.trim()) {
         const texto = filtroUsuario.trim().toLowerCase();
         const entry = Object.entries(mapaUsuarios).find(
-            ([_, nombre]) => nombre.toLowerCase().includes(texto)
+          ([_, nombre]) => nombre.toLowerCase().includes(texto)
         );
 
         if (entry) {
@@ -273,18 +267,18 @@ export default function AuditList() {
 
             <div className={styles.filterButtons}>
               <button
-                className={styles.btnBuscar}
-                onClick={cargarAuditoria}
-                disabled={loading}
-              >
-                Buscar
-              </button>
-              <button
                 className={styles.btnClear}
                 onClick={limpiarFiltros}
                 disabled={loading}
               >
                 Limpiar
+              </button>
+              <button
+                className={styles.btnBuscar}
+                onClick={cargarAuditoria}
+                disabled={loading}
+              >
+                Buscar
               </button>
             </div>
           </div>
@@ -299,6 +293,7 @@ export default function AuditList() {
                     <th>Fecha/Hora</th>
                     <th>Usuario</th>
                     <th>Operación</th>
+                    <th>Tabla afectada</th>
                     <th>Terminal</th>
                   </tr>
                 </thead>
@@ -306,7 +301,7 @@ export default function AuditList() {
                 <tbody>
                   {paginaActual.length === 0 ? (
                     <tr>
-                      <td colSpan={4} className={styles.muted}>
+                      <td colSpan={5} className={styles.muted}>
                         Sin resultados
                       </td>
                     </tr>
@@ -318,6 +313,7 @@ export default function AuditList() {
                         <td className={getOperacionClass(reg.operacion)}>
                           {formatearOperacion(reg.operacion)}
                         </td>
+                        <td>{reg.modulo || "-"}</td>
                         <td className={styles.terminal}>
                           {reg.terminal || "-"}
                         </td>
