@@ -369,15 +369,17 @@ const CreateActivity = () => {
             ))}
           </select>
 
-          <label>
+          <label className={styles.checkboxRow}>
             Requiere inscripción:
             <input
               type="checkbox"
               name="requiereInsc"
+              className={styles.checkbox}
               checked={formData.requiereInsc}
               onChange={handleChange}
             />
           </label>
+
 
           {formData.requiereInsc && (
             <>

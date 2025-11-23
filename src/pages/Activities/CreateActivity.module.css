@@ -30,7 +30,6 @@
   box-shadow: 0 16px 40px rgba(0,0,0,.38), 0 0 0 1px rgba(255,255,255,.04);
 }
 
-/* Título */
 .title {
   font-size: 2rem;
   font-weight: 700;
@@ -39,7 +38,6 @@
   color: var(--txt);
 }
 
-/* Formulario */
 .form {
   display: flex;
   flex-direction: column;
@@ -52,7 +50,6 @@
   text-align: left;
 }
 
-/* Inputs y Textareas */
 .form input,
 .form textarea {
   width: 100%;
@@ -81,20 +78,24 @@ input[type="checkbox"]:focus {
   box-shadow: none !important;
 }
 
-/* Checkbox */
-input[type="checkbox"] {
+.checkbox {
   width: 18px;
   height: 18px;
   accent-color: var(--pri-2);
   cursor: pointer;
-  margin: 10px;
-  vertical-align: middle;
-  position: relative;
-  top: -1px;
+  margin-right: 150px;
   background: transparent;
+  margin-top: 18px;
 }
 
-/* Select */
+.checkboxRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+
 .select {
   width: 390px;
   padding: 12px 14px;
@@ -117,7 +118,6 @@ input[type="checkbox"] {
   box-shadow: 0 0 0 2px rgba(96,165,250,.35);
 }
 
-/* Botón */
 .button {
   background: var(--pri-1);
   color: #fff;
