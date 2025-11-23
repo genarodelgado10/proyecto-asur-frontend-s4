@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import styles from "./datospropios.module.css";
 
-const API = "http://localhost:8080/usuarios";
+const BASE_URL = import.meta.env.VITE_API_BASE;
+const API = `${BASE_URL}/usuarios`;
 
 type UsuarioMe = {
     priNombre: string;
@@ -78,17 +79,17 @@ export default function DatosPropiosPage() {
 
     /* === NUEVO: cargar País / Depto / Ciudad === */
     useEffect(() => {
-        fetch("http://localhost:8080/pais/listar")
+        fetch(`${BASE_URL}/pais/listar`)
             .then(r => r.json())
             .then(setPaises)
             .catch(console.error);
 
-        fetch("http://localhost:8080/departamento/listar")
+        fetch(`${BASE_URL}/departamento/listar`)
             .then(r => r.json())
             .then(setDepartamentos)
             .catch(console.error);
 
-        fetch("http://localhost:8080/ciudad/listar")
+        fetch(`${BASE_URL}/ciudad/listar`)
             .then(r => r.json())
             .then(setCiudades)
             .catch(console.error);
