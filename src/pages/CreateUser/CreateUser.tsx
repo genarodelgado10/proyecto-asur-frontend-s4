@@ -29,7 +29,7 @@ export default function CreateUser(){
     const [ciudades, setCiudades] = useState<CiudadResponse[]>([]);
     const [departamentos, setDepartamentos] = useState<DepartamentoResponse[]>([]);
     
-
+    const BASE_URL = import.meta.env.VITE_API_BASE;
 
     useEffect(()=> {
         const params = new URLSearchParams(location.search);
@@ -39,7 +39,7 @@ export default function CreateUser(){
         }
     },[location.search],);
     useEffect(() => {
-        fetch("http://localhost:8080/pais/listar", {
+        fetch(`${BASE_URL}/pais/listar`, {
         method: "GET",
         headers:{
             "Content-type": "application/json",
@@ -48,7 +48,7 @@ export default function CreateUser(){
         .then((data) => setPaises(data))
         .catch(console.error);
 
-        fetch("http://localhost:8080/departamento/listar", {
+        fetch(`${BASE_URL}/departamento/listar`, {
             method: "GET",
             headers:{
                 "Content-type": "application/json",
@@ -57,7 +57,7 @@ export default function CreateUser(){
         .then((data) => setDepartamentos(data))
         .catch(console.error);
 
-        fetch("http://localhost:8080/ciudad/listar", {
+        fetch(`${BASE_URL}/ciudad/listar`, {
             method: "GET",
             headers:{
                 "Content-type": "application/json",
@@ -107,7 +107,7 @@ export default function CreateUser(){
             setError("Ciudad erronea")
         } else {
         try{
-            const response = await fetch("http://localhost:8080/usuarios/crear", {
+            const response = await fetch(`${BASE_URL}/usuarios/crear`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"

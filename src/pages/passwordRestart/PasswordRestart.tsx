@@ -5,6 +5,8 @@ import styles from "./PasswordRestart.module.css"
 export default function PasswordRestart(){
     const navigate = useNavigate();
     const [email, setEmail] = useState("");
+    
+    const BASE_URL = import.meta.env.VITE_API_BASE;
 
     const reset = {
         correo : email
@@ -12,7 +14,7 @@ export default function PasswordRestart(){
     const handleSubmit = async (e: React.FormEvent)=>{
         e.preventDefault();
         try{
-            const response = await fetch("http://localhost:8080/password-reset/crear-token", {
+            const response = await fetch(`${BASE_URL}/password-reset/crear-token`, {
                 method: "POST",
                 headers: {"Content-Type": "application/json"},
                 body: JSON.stringify(reset)

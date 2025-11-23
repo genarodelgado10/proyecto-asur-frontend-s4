@@ -1,15 +1,18 @@
 import type {Usuario} from "@/types/UsuarioResponse.ts"
 
+const BASE_URL = import.meta.env.VITE_API_BASE;
+
+
 
 export async function isUserAuth(): Promise<boolean> {
-    const res = await fetch("http://localhost:8080/auth/validate", {
+    const res = await fetch(`${BASE_URL}/auth/validate`, {
         method: "GET",
         credentials: "include",
     });
     return res.ok;
 }
 export async function obtainUserAuth(): Promise <Usuario | null> {
-    const res = await fetch("http://localhost:8080/auth/getUser", {
+    const res = await fetch(`${BASE_URL}/auth/getUser`, {
         method: "GET",
         credentials: "include",
     });
@@ -22,7 +25,7 @@ export async function obtainUserAuth(): Promise <Usuario | null> {
 }
 export async function logout(): Promise<void>{
     try{
-        await fetch("http://localhost:8080/auth/logout", {
+        await fetch(`${BASE_URL}/auth/logout`, {
             method: "POST",
             credentials: "include",
         });
