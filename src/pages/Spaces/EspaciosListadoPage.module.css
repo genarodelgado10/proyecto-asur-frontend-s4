@@ -1,0 +1,244 @@
+/* Card y título */
+.card {
+    width: min(1080px, 100%);
+    background: #181818;
+    border-radius: 16px;
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.5);
+    padding: 22px;
+}
+
+.titleWrap{
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+}
+
+.title {
+    text-align: center;
+    font-size: 22px;
+    font-weight: 700;
+    color: #fff;
+    margin: 0;
+}
+
+/* Boton Volver Atras */
+.backBtn{
+    position: absolute;
+    left: 0;
+
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    color: #dcdcdc;
+    font-size: 22px;
+    line-height: 1;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+}
+.backBtn:hover{ border-color:#2563eb; background:#202020; }
+
+
+/* Filtros */
+.filterBar {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+}
+.filterLabel { font-size: 14px; color: #ccc; }
+.input, .select {
+    border: 1px solid #333;
+    border-radius: 8px;
+    padding: 7px 10px;
+    background: #222;
+    color: #f5f5f5;
+}
+
+/* Tabla */
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    border-radius: 10px;
+    overflow: hidden;
+}
+.table thead th {
+    font-size: 13px;
+    text-align: left;
+    background: #202020;
+    color: #bfbfbf;
+    padding: 10px 12px;
+    border-bottom: 1px solid #2e2e2e;
+}
+.table tbody td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #2e2e2e;
+    color: #f5f5f5;
+}
+.table tbody tr:hover { background: #141414; }
+
+.noData { text-align: center; padding: 16px; color: #999; }
+
+/* Acciones */
+.actions { display: flex; gap: 8px; }
+.btnPrimary {
+    background: #2563eb;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 7px 12px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background .2s ease;
+}
+.btnPrimary:hover { background: #1d4ed8; }
+.btnGhost {
+    background: transparent;
+    border: 1px solid #333;
+    color: #f5f5f5;
+    border-radius: 8px;
+    padding: 7px 12px;
+    cursor: pointer;
+}
+.btnGhost:hover { border-color: #2563eb; }
+
+/* Paginación */
+.pagination {
+    display: flex; justify-content: center; align-items: center;
+    gap: 10px; padding: 12px 0 6px;
+}
+.pageBtn {
+    border: none; background: #222; color: #fff;
+    border-radius: 8px; padding: 8px 14px; cursor: pointer;
+    transition: background .2s ease;
+}
+.pageBtn:hover:not(:disabled) { background: #2563eb; }
+.pageBtn:disabled { opacity: .5; cursor: not-allowed; }
+.pageInfo { font-size: 13px; color: #aaa; }
+
+/* Barra de error */
+.errorBar {
+    background: #3b0d0d; color: #fca5a5; border: 1px solid #b91c1c;
+    border-radius: 10px; padding: 10px; margin-bottom: 10px;
+}
+.errorDetail { font-size: 13px; opacity: .8; }
+
+/* Columna Estado / alineación */
+.colEstado { width: 110px; text-align: center; }
+.estadoCell { text-align: center; padding-left: 0; padding-right: 0; }
+.estadoCell .switch { margin: 0 auto; }
+
+.switch {
+    --w: 44px; --h: 24px; --p: 3px;
+    position: relative; display: inline-block;
+    width: var(--w); height: var(--h);
+    cursor: pointer;
+}
+.switch input { opacity: 0; width: 0; height: 0; }
+.slider{
+    position: absolute; inset: 0;
+    background: rgba(255,0,0,.68);
+    border-radius: 999px;
+    transition: background .3s ease;
+}
+.slider::before{
+    content: ""; position: absolute;
+    height: calc(var(--h) - var(--p)*2);
+    width:  calc(var(--h) - var(--p)*2);
+    left: var(--p); top: var(--p);
+    background: #fff; border-radius: 50%;
+    box-shadow: 0 2px 6px rgba(0,0,0,.25);
+    transition: transform .3s ease;
+}
+.switch input:checked + .slider { background: #16a34a; }
+.switch input:checked + .slider::before { transform: translateX(calc(var(--w) - var(--h))); }
+.switch input:disabled + .slider { filter: grayscale(.6); opacity: .7; cursor: not-allowed; }
+
+/* Estilo para confirmacion de baja espacio*/
+.overlay{
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.55);
+    backdrop-filter: blur(3px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+}
+
+/* Modal */
+.modal{
+    background: #181818;
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.6);
+    padding: 18px;
+    width: 520px;
+    max-width: 92%;
+}
+.modalTitle{
+    margin: 0 0 6px 0;
+    color: #fff;
+    font-size: 18px;
+    font-weight: 700;
+}
+.modalText{
+    margin: 0 0 14px 0;
+    color: #ddd;
+    font-size: 14px;
+    line-height: 1.4;
+}
+.modalActions{
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+/* confirmar baja */
+.btnDanger{
+    background: #7f1d1d;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 7px 12px;
+    cursor: pointer;
+    font-weight: 500;
+}
+.btnDanger:hover{ background: #991b1b; }
+.btnDanger:disabled{ opacity:.6; cursor: not-allowed; }
+
+.successTitle { color: #34d399; }
+
+/*  Formulario del modal de edición Admin  */
+
+.formGrid{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 8px;
+}
+.field{ display: flex; flex-direction: column; gap: 6px; }
+.label{ font-size: 13px; color: #bbb; }
+.textarea{
+    border: 1px solid #333;
+    border-radius: 8px;
+    padding: 10px;
+    background: #222;
+    color: #f5f5f5;
+    resize: vertical;
+    min-height: 70px;
+}
+.colSpan2{ grid-column: span 2; }
+
+
+
+/* Icono del calendario vig-precio */
+.input.date::-webkit-calendar-picker-indicator {
+    width: 22px;
+    height: 15px;
+    cursor: pointer;
+}
