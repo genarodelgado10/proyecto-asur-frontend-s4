@@ -1,6 +1,7 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import ProtectedRoute from "./middleware/ProtectedRoute";
 
+
 import LoginPage from "./pages/login/LoginPage";
 import PasswordReset from "./pages/passwordRestart/PasswordRestart";
 import CreateUser from "./pages/CreateUser/CreateUser";
@@ -37,6 +38,10 @@ import FunctionalitiesMenu from "./pages/Functionalities/FunctionalitiesMenu";
 import FunctionalitiesCreate from "./pages/Functionalities/FunctionalitiesCreate";
 import FunctionalitiesList from "./pages/Functionalities/FunctionalitiesList";
 import FunctionalitiesEdit from "./pages/Functionalities/FunctionalitiesEdit";
+
+// --- Activities ---
+import MenuActivity from './pages/Activities/MenuActivity.tsx';
+import CreateActivity from './pages/Activities/CreateActivity';
 
 // --- Auditoria ---
 import AuditMenu from "./pages/Audit/AuditMenu";
@@ -93,10 +98,15 @@ export default function App() {
           <Route path="/functionalities/list" element={<ProtectedRoute element={<FunctionalitiesList />} roles={["ADMIN"]}/>} />
           <Route path="/functionalities/:id/edit" element={<ProtectedRoute element={<FunctionalitiesEdit />} roles={["ADMIN"]}/>} />
 
+          {/* actividad */}
+          <Route path="/activity" element={<ProtectedRoute element={<MenuActivity />}/>} />
+          <Route path="/activity/create" element={<ProtectedRoute element={<CreateActivity />} roles={["ADMIN", "AUXILIAR_ADMINISTRATIVO"]}/>} />
+
           {/* auditoría */}
           <Route path="/audit" element={<ProtectedRoute element={<AuditMenu />} roles={["ADMIN"]} />} />
           <Route path="/audit/menu" element={<ProtectedRoute element={<AuditMenu />} roles={["ADMIN"]} />} />
           <Route path="/audit/list" element={<ProtectedRoute element={<AuditList />} roles={["ADMIN"]} />} />
+
 
 
 
