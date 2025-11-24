@@ -14,6 +14,8 @@ export default function Me(){
     const [ciudad, setCiudad] = useState<CiudadResponse | null>(null);
     const navigate = useNavigate();
 
+    const BASE_URL = import.meta.env.VITE_API_BASE;
+
     const handleModificar = () => {
         navigate("/user/data")
     }
@@ -36,7 +38,7 @@ export default function Me(){
                         return;
                     }
                     const fetchPais = async (id: number) => {
-                    const res = await fetch(`http://localhost:8080/pais/obtener/${id}`,{
+                    const res = await fetch(`${BASE_URL}/pais/obtener/${id}`,{
                         method: "GET",
                     });
                     if(!res.ok){
@@ -47,7 +49,7 @@ export default function Me(){
                 }
 
                 const fetchDepartamento = async (id: number) => {
-                    const res = await fetch(`http://localhost:8080/departamento/obtener/${id}`,{
+                    const res = await fetch(`${BASE_URL}/departamento/obtener/${id}`,{
                         method: "GET",
                     });
                     if(!res.ok){
@@ -57,7 +59,7 @@ export default function Me(){
                     setDepartamento(data); 
                 }
                 const fetchCiudad = async (id: number) => {
-                    const res= await fetch(`http://localhost:8080/ciudad/obtener/${id}`, {
+                    const res= await fetch(`${BASE_URL}/ciudad/obtener/${id}`, {
                         method: "GET",
                     });
                     if(!res.ok){
