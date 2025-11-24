@@ -2,7 +2,8 @@ import { useEffect, useState } from "react";
 import Navbar from '@/components/Navbar';
 import styles from "./UsuariosListadoPage.module.css";
 
-const API = "http://localhost:8080/usuarios";
+const BASE_URL = import.meta.env.VITE_API_BASE;
+const API = `${BASE_URL}/usuarios`;
 
 type Usuario = {
     id: number;

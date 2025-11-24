@@ -8,7 +8,7 @@ export interface Perfil {
   estado: EstadoPerfil;
 }
 
-const BASE_URL = import.meta.env.VITE_API_BASE ?? "http://localhost:8080";
+const BASE_URL = import.meta.env.VITE_API_BASE;
 const commonOpts: RequestInit = {
   credentials: "include", 
   headers: { "Content-Type": "application/json" },
