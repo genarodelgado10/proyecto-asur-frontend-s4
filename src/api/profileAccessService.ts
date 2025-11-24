@@ -8,7 +8,7 @@ export interface Acceso {
 
 export type PerfilSlim = { id: number; nombre: string };
 
-const BASE_URL = import.meta.env.VITE_API_BASE ?? "http://localhost:8080";
+const BASE_URL = import.meta.env.VITE_API_BASE;
 
 
 function authHeaders(): HeadersInit {

@@ -8,6 +8,9 @@ export default function LoginForm() {
     const [passwordd, setPassword] = useState("");
     const [error, setError] = useState("");
 
+    const BASE_URL = import.meta.env.VITE_API_BASE;
+    const GOOGLE_URL = `${BASE_URL}/oauth2/authorization/google`;
+
     const userLogin = {
         username: email,
         password: passwordd
@@ -16,7 +19,7 @@ export default function LoginForm() {
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         try {
-            const response = await fetch("http://localhost:8080/auth/login", {
+            const response = await fetch(`${BASE_URL}/auth/login`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"
@@ -88,7 +91,7 @@ export default function LoginForm() {
                     >
                         Regresar
                     </a>
-                    <a href="http://localhost:8080/oauth2/authorization/google"><img className={styles.googlelogin} src="Google__G__logo.svg.png"></img></a>
+                    <a href={GOOGLE_URL}><img className={styles.googlelogin} src="Google__G__logo.svg.png"></img></a>
                 </div>
             </form>
         </div>

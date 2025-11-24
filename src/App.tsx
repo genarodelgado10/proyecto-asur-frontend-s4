@@ -43,6 +43,10 @@ import MenuActivityS from './pages/Activities/MenuActivitySocio';
 import MenuActivityA from './pages/Activities/MenuActivityAux';
 import CreateActivity from './pages/Activities/CreateActivity';
 
+// --- Auditoria ---
+import AuditMenu from "./pages/Audit/AuditMenu";
+import AuditList from "./pages/Audit/AuditList";
+
 
 import "./index.css";
 
@@ -59,7 +63,7 @@ export default function App() {
           <Route path="/home" element={<ProtectedRoute element={<MenuPrincipal/>}/>} />
           <Route path="/spaces/menu" element={<ProtectedRoute element={<MenuEspacios/>}/> } />
 
-          {/* espacios (develop) */}
+          {/* espacios */}
           <Route path="/spaces/menu" element={<MenuEspacios />} />
           <Route path="/spaces/create" element={<ProtectedRoute element={<CreateSpace />} roles={["ADMIN", "AUXILIAR_ADMINISTRATIVO"]}/>} />
           <Route path="/spaces/finish" element={<ProtectedRoute element={<CreatedSpace />} roles={["ADMIN", "AUXILIAR_ADMINISTRATIVO"]}/>} />
@@ -72,7 +76,7 @@ export default function App() {
           <Route path="/error/unauthorized" element={<Unauthorized />} />
           <Route path="/error/expired" element={<Sessionended />} />
 
-          {/* usuarios (usa siempre la misma ruta) */}
+          {/* usuarios */}
           <Route path="/user/userlist" element={<ProtectedRoute element={<UsuariosListadoPage />} roles={["ADMIN", "AUXILIAR_ADMINISTRATIVO"]}/>} />
           <Route path="/user/data" element={<ProtectedRoute element={<DatosPropios/>} />} />
 
@@ -94,10 +98,17 @@ export default function App() {
           <Route path="/functionalities/list" element={<ProtectedRoute element={<FunctionalitiesList />} roles={["ADMIN"]}/>} />
           <Route path="/functionalities/:id/edit" element={<ProtectedRoute element={<FunctionalitiesEdit />} roles={["ADMIN"]}/>} />
 
+
         {/* actividad */}
         <Route path="/activityS" element={<MenuActivityS />} />
         <Route path="/activityA" element={<ProtectedRoute element={<MenuActivityA />} roles={["ADMIN", "AUXILIAR_ADMINISTRATIVO"]}/>} />
         <Route path="/activity/create" element={<ProtectedRoute element={<CreateActivity />} roles={["ADMIN", "AUXILIAR_ADMINISTRATIVO"]}/>} />
+
+          {/* auditoría */}
+          <Route path="/audit" element={<ProtectedRoute element={<AuditMenu />} roles={["ADMIN"]} />} />
+          <Route path="/audit/menu" element={<ProtectedRoute element={<AuditMenu />} roles={["ADMIN"]} />} />
+          <Route path="/audit/list" element={<ProtectedRoute element={<AuditList />} roles={["ADMIN"]} />} />
+
 
 
 

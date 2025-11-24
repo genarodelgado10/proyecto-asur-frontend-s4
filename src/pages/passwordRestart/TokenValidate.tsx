@@ -9,6 +9,8 @@ export default function TokenValidate(){
     const [contra2, setContra2] = useState("");
     const [error, setError] = useState("");
 
+    const BASE_URL = import.meta.env.VITE_API_BASE;
+
     const userPswReset = {
         token : codigo,
         password: contra
@@ -19,7 +21,7 @@ export default function TokenValidate(){
         setError("");
         if(contra == contra2){
             try{
-            const response = await fetch("http://localhost:8080/password-reset/modificar", {
+            const response = await fetch(`${BASE_URL}/password-reset/modificar`, {
                 method: "PATCH",
                 headers: {
                     "Content-Type": "application/json"
