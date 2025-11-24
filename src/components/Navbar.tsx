@@ -40,7 +40,7 @@ export default function Navbar(){
                             <>
                         <a onClick={(e) => { e.preventDefault(); goTo("/home");}} className={styles.a}>Inicio</a>
                         <a onClick={(e) => { e.preventDefault(); goTo("/usuarioslistado"); }} className={styles.a}>Usuario</a>
-                        <a onClick={(e) => { e.preventDefault(); goTo("/actividad"); }} className={styles.a}>Actividad</a>
+                        <a onClick={(e) => { e.preventDefault(); goTo("/activity"); }} className={styles.a}>Actividad</a>
                         <a onClick={(e) => { e.preventDefault(); goTo("/spaces/menu"); }} className={styles.a}>Espacios</a>
                         <a onClick={(e) => { e.preventDefault(); goTo("/profiles"); }} className={styles.a}>Perfiles</a>
                         <a onClick={(e) => { e.preventDefault(); goTo("/functionalities"); }} className={styles.a}>Funcionalidades</a>
@@ -54,7 +54,7 @@ export default function Navbar(){
                             <>
                         <a onClick={(e) => { e.preventDefault(); goTo("/home");}} className={styles.a}>Inicio</a>
                         <a onClick={(e) => { e.preventDefault(); goTo("/usuarioslistado"); }} className={styles.a}>Usuario</a>
-                        <a onClick={(e) => { e.preventDefault(); goTo("/actividad"); }} className={styles.a}>Actividad</a>
+                        <a onClick={(e) => { e.preventDefault(); goTo("/activity"); }} className={styles.a}>Actividad</a>
                         <a onClick={(e) => { e.preventDefault(); goTo("/spaces/menu"); }} className={styles.a}>Espacios</a>
                             </>
                         ) : (
@@ -63,7 +63,7 @@ export default function Navbar(){
                         {user?.tipoUsuario == "SOCIO" ? (
                             <>
                         <a onClick={(e) => { e.preventDefault(); goTo("/home");}} className={styles.a}>Inicio</a>
-                        <a onClick={(e) => { e.preventDefault(); goTo("/actividad"); }} className={styles.a}>Actividad</a>
+                        <a onClick={(e) => { e.preventDefault(); goTo("/activity"); }} className={styles.a}>Actividad</a>
                         <a onClick={(e) => { e.preventDefault(); goTo("/spaces/menu"); }} className={styles.a}>Espacios</a>
                             </>
                         ) : (
@@ -72,7 +72,7 @@ export default function Navbar(){
                         {user?.tipoUsuario == "NO_SOCIO" ? (
                             <>
                         <a onClick={(e) => { e.preventDefault(); goTo("/home");}} className={styles.a}>Inicio</a>
-                        <a onClick={(e) => { e.preventDefault(); goTo("/actividad"); }} className={styles.a}>Actividad</a>
+                        <a onClick={(e) => { e.preventDefault(); goTo("/activity"); }} className={styles.a}>Actividad</a>
                         <a onClick={(e) => { e.preventDefault(); goTo("/spaces/menu"); }} className={styles.a}>Espacios</a>
                             </>
                         ) : (

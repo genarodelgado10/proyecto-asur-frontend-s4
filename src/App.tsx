@@ -39,8 +39,7 @@ import FunctionalitiesList from "./pages/Functionalities/FunctionalitiesList";
 import FunctionalitiesEdit from "./pages/Functionalities/FunctionalitiesEdit";
 
 // --- Activities ---
-import MenuActivityS from './pages/Activities/MenuActivitySocio';
-import MenuActivityA from './pages/Activities/MenuActivityAux';
+import MenuActivity from './pages/Activities/MenuActivity.tsx';
 import CreateActivity from './pages/Activities/CreateActivity';
 
 
@@ -94,10 +93,9 @@ export default function App() {
           <Route path="/functionalities/list" element={<ProtectedRoute element={<FunctionalitiesList />} roles={["ADMIN"]}/>} />
           <Route path="/functionalities/:id/edit" element={<ProtectedRoute element={<FunctionalitiesEdit />} roles={["ADMIN"]}/>} />
 
-        {/* actividad */}
-        <Route path="/activityS" element={<MenuActivityS />} />
-        <Route path="/activityA" element={<ProtectedRoute element={<MenuActivityA />} roles={["ADMIN", "AUXILIAR_ADMINISTRATIVO"]}/>} />
-        <Route path="/activity/create" element={<ProtectedRoute element={<CreateActivity />} roles={["ADMIN", "AUXILIAR_ADMINISTRATIVO"]}/>} />
+          {/* actividad */}
+          <Route path="/activity" element={<ProtectedRoute element={<MenuActivity />}/>} />
+          <Route path="/activity/create" element={<ProtectedRoute element={<CreateActivity />} roles={["ADMIN", "AUXILIAR_ADMINISTRATIVO"]}/>} />
 
 
 
