@@ -45,18 +45,18 @@ export default function FunctionalitiesCreate() {
         <h1 className={styles.title}>Alta de Funcionalidad</h1>
 
         <form onSubmit={handleSubmit} className={styles.form}>
-          <label htmlFor="nombre">Nombre* (máx. 10)</label>
+          <label htmlFor="nombre">Nombre* (máx. 30)</label>
           <input
             id="nombre"
             type="text"
             value={nombre}
             onChange={(e) => setNombre(e.target.value)}
             placeholder="Ingrese nombre de la funcionalidad"
-            maxLength={10}
+            maxLength={30}
             required
             disabled={submitting}
           />
-          <small className={styles.charCount}>{nombre.length}/10 caracteres</small>
+          <small className={styles.charCount}>{nombre.length}/30 caracteres</small>
 
           <label htmlFor="descripcion">Descripción* (máx. 50)</label>
           <textarea
