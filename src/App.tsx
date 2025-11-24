@@ -17,6 +17,7 @@ import TokenValidate from "./pages/passwordRestart/TokenValidate";
 import NewPassword from "./pages/passwordRestart/NewPassword";
 import Inicial from "./pages/inicial/Inicial";
 import Unauthorized from "./pages/error/Unauthorized/Unauthorized";
+import Me from "./pages/Me/Me";
 import Sessionended from "./pages/error/ended-session/Ended-session";
 
 // --- Profiles ---
@@ -54,19 +55,19 @@ export default function App() {
       <BrowserRouter>
         <Routes>
 
-          {/* comunes */}
-          <Route path="/" element={<Inicial />} />
-          <Route path="/login" element={<LoginPage />} />
-          <Route path="/reset/ingresar" element={<PasswordReset />} />
-          <Route path="/register" element={<CreateUser />} />
-          <Route path="/home" element={<ProtectedRoute element={<MenuPrincipal/>}/>} />
-          <Route path="/spaces/menu" element={<ProtectedRoute element={<MenuEspacios/>}/> } />
+        {/* comunes */}
+        <Route path="/" element={<Inicial />} />
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/reset/ingresar" element={<PasswordReset />} />
+        <Route path="/register" element={<CreateUser />} />
+        <Route path="/home" element={<ProtectedRoute element={<MenuPrincipal/>}/>} />
+        <Route path="/user/info" element={<ProtectedRoute element={<Me/>}/>}/>
 
-          {/* espacios */}
-          <Route path="/spaces/menu" element={<MenuEspacios />} />
-          <Route path="/spaces/create" element={<ProtectedRoute element={<CreateSpace />} roles={["ADMIN", "AUXILIAR_ADMINISTRATIVO"]}/>} />
-          <Route path="/spaces/finish" element={<ProtectedRoute element={<CreatedSpace />} roles={["ADMIN", "AUXILIAR_ADMINISTRATIVO"]}/>} />
-          <Route  path="/spaces/list"  element={<ProtectedRoute element={<EspaciosListadoPage />}  roles={["ADMIN", "AUXILIAR_ADMINISTRATIVO"]}/>}/>
+        {/* espacios (develop) */}
+        <Route path="/spaces/menu" element={<ProtectedRoute element={<MenuEspacios/>}/> } />
+        <Route path="/spaces/create" element={<ProtectedRoute element={<CreateSpace />} roles={["ADMIN", "AUXILIAR_ADMINISTRATIVO"]}/>} />
+        <Route path="/spaces/finish" element={<ProtectedRoute element={<CreatedSpace />} roles={["ADMIN", "AUXILIAR_ADMINISTRATIVO"]}/>} />
+        <Route  path="/spaces/list"  element={<ProtectedRoute element={<EspaciosListadoPage />}  roles={["ADMIN", "AUXILIAR_ADMINISTRATIVO"]}/>}/>
 
           {/* registro y errores */}
           <Route path="/register/finish" element={<Created />} />
@@ -75,8 +76,8 @@ export default function App() {
           <Route path="/error/unauthorized" element={<Unauthorized />} />
           <Route path="/error/expired" element={<Sessionended />} />
 
-          {/* usuarios */}
-          <Route path="/user/userlist" element={<ProtectedRoute element={<UsuariosListadoPage />} roles={["ADMIN", "AUXILIAR_ADMINISTRATIVO"]}/>} />
+          {/* usuarios (usa siempre la misma ruta) */}
+          <Route path="/user/list" element={<ProtectedRoute element={<UsuariosListadoPage />} roles={["ADMIN", "AUXILIAR_ADMINISTRATIVO"]}/>} />
           <Route path="/user/data" element={<ProtectedRoute element={<DatosPropios/>} />} />
 
 
