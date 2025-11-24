@@ -135,12 +135,6 @@ export default function MenuEspacios() {
                         Listado de reserva de espacios
                     </button>
 
-                    {/* Solo Administrador */}
-                    {canAdminActions && (
-                        <button onClick={() => navigate("/spaces/reservations/report")} className={`${styles.button} ${styles.secondary}`}>
-                            Reporte de reservas / cancelaciones
-                        </button>
-                    )}
                 </div>
             </div>
         </div>

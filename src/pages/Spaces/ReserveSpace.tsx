@@ -28,9 +28,13 @@ export default function ReserveSpace() {
     const [cargandoEspacios, setCargandoEspacios] = useState<boolean>(false);
     const [errorEspacios, setErrorEspacios] = useState<string>("");
     const [selectorAbierto, setSelectorAbierto] = useState<boolean>(false);
+    const [reservaOk, setReservaOk] = useState<boolean>(false);
+
 
     // Solo dígitos (0-9)
     const onlyDigits = (v: string) => v.replace(/\D/g, "");
+
+
 
     // DTO
     const reserva = {
@@ -161,9 +165,9 @@ export default function ReserveSpace() {
             }
 
             setError("");
-            // Después de reservar, lo mando al listado de reservas
-            alert("Reserva registrada con éxito");
-            navigate("/spaces/reservations");
+            //Reserva Realizada con exito
+            setReservaOk(true);
+
         } catch (err: unknown) {
             let msg = "Error inesperado";
             if (err instanceof Error) msg = err.message;
@@ -297,6 +301,8 @@ export default function ReserveSpace() {
                             </p>
                         )}
 
+
+
                         {!cargandoEspacios && espacios.length > 0 && (
                             <table className={styles.table}>
                                 <thead>
@@ -339,6 +345,39 @@ export default function ReserveSpace() {
                                 onClick={cerrarSelector}
                             >
                                 Cerrar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            )}
+
+            {/* Cartel de reserva exitosa */}
+            {reservaOk && (
+                <div className={styles.overlay} role="dialog" aria-modal="true">
+                    <div className={styles.modal}>
+                        <h3
+                            className={`${styles.modalTitle} ${styles.successTitle}`}
+                        >
+                            Reserva registrada
+                        </h3>
+                        <p className={styles.modalText}>
+                            La reserva se realizó con éxito.
+                        </p>
+
+                        <div className={styles.modalActions}>
+                            <button
+                                type="button"
+                                className={styles.buttonSecondary}
+                                onClick={() => setReservaOk(false)}
+                            >
+                                Seguir reservando
+                            </button>
+                            <button
+                                type="button"
+                                className={styles.buttonPrimary}
+                                onClick={() => navigate("/spaces/reservations")}
+                            >
+                                Ver reservas
                             </button>
                         </div>
                     </div>

@@ -55,15 +55,13 @@ export default function App() {
         <Route path="/spaces/menu" element={<ProtectedRoute element={<MenuEspacios/>}/> } />
 
         {/* espacios (develop) */}
-        <Route path="/spaces/menu" element={<MenuEspacios />} />
         <Route path="/spaces/create" element={<ProtectedRoute element={<CreateSpace />} roles={["ADMIN", "AUXILIAR_ADMINISTRATIVO"]}/>} />
         <Route path="/spaces/finish" element={<ProtectedRoute element={<CreatedSpace />} roles={["ADMIN", "AUXILIAR_ADMINISTRATIVO"]}/>} />
         <Route  path="/spaces/list"  element={<ProtectedRoute element={<EspaciosListadoPage />}  roles={["ADMIN", "AUXILIAR_ADMINISTRATIVO"]}/>}/>
 
         {/* Reserva Espacios */}
         <Route path="/spaces/reservations/create" element={<ReserveSpace />} />
-        <Route path="/spaces/reservations" element={<ProtectedRoute element={<ReservasListadoPage />} roles={["ADMIN", "AUXILIAR_ADMINISTRATIVO"]}/>}/>
-        <Route path="/spaces/reservations/report" element={<ProtectedRoute element={<ReservasListadoPage />} roles={["ADMIN", "AUXILIAR_ADMINISTRATIVO"]}/>}/>
+        <Route path="/spaces/reservations" element={<ProtectedRoute element={<ReservasListadoPage />} roles={["ADMIN", "AUXILIAR_ADMINISTRATIVO", "SOCIO", "NO_SOCIO"]}/>}/>
 
         {/* registro y errores */}
         <Route path="/register/finish" element={<Created />} />
