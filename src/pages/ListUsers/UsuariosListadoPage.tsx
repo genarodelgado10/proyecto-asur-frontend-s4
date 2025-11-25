@@ -44,7 +44,6 @@ export default function UsuariosListadoPage() {
     const [mostrarModalEditar, setMostrarModalEditar] = useState(false);
     const [cargandoToggleId, setCargandoToggleId] = useState<number | null>(null);
 
-    // Campos del modal
     const [priNombre, setPriNombre] = useState("");
     const [segNombre, setSegNombre] = useState("");
     const [priApellido, setPriApellido] = useState("");
@@ -62,10 +61,11 @@ export default function UsuariosListadoPage() {
     const [editarError, setEditarError] = useState("");
     const [editarErrorDetail, setEditarErrorDetail] = useState("");
 
-    // Listas para selects (como en DatosPropiosPage)
     const [paises, setPaises] = useState<any[]>([]);
     const [departamentos, setDepartamentos] = useState<any[]>([]);
     const [ciudades, setCiudades] = useState<any[]>([]);
+
+    const [correoActual, setCorreoActual] = useState<string | null>(null);
 
     const fetchUsuarios = async () => {
         try {
@@ -85,7 +85,20 @@ export default function UsuariosListadoPage() {
         fetchUsuarios();
     }, []);
 
-    // Cargar País / Depto / Ciudad
+    useEffect(() => {
+        const fetchMe = async () => {
+            try {
+                const res = await fetch(`${API}/me`, { credentials: "include" });
+                if (!res.ok) return;
+                const data = await res.json();
+                setCorreoActual(data.correo ?? null);
+            } catch (e) {
+                console.error("No se pudo obtener el usuario actual", e);
+            }
+        };
+        fetchMe();
+    }, []);
+
     useEffect(() => {
         const cargarAuxiliares = async () => {
             try {
@@ -163,18 +176,15 @@ export default function UsuariosListadoPage() {
     const handleEditar = (u: Usuario) => {
         setUsuarioSeleccionado(u);
 
-        // Nombres / tipo
         setPriNombre(u.priNombre ?? "");
         setSegNombre(u.segNombre ?? "");
         setPriApellido(u.priApellido ?? "");
         setSegApellido(u.segApellido ?? "");
         setTipoUsuario(u.tipoUsuario);
 
-        // Fecha
         const fecha = u.fechaNacimiento ? u.fechaNacimiento.substring(0, 10) : "";
         setFechaNacimiento(fecha);
 
-        // Domicilio (los sacamos de lo que vino del back y los mostramos)
         setIdPais(
             u.id_pais !== null && u.id_pais !== undefined ? String(u.id_pais) : ""
         );
@@ -225,21 +235,52 @@ export default function UsuariosListadoPage() {
         e.preventDefault();
         if (!usuarioSeleccionado) return;
 
+        const priNombreT = priNombre.trim();
+        const segNombreT = segNombre.trim();
+        const priApellidoT = priApellido.trim();
+        const segApellidoT = segApellido.trim();
+        const fechaT = fechaNacimiento.trim();
+        const idPaisT = idPais.toString().trim();
+        const idDepartamentoT = idDepartamento.toString().trim();
+        const idCiudadT = idCiudad.toString().trim();
+        const calleT = calle.trim();
+        const nroPuertaT = nroPuerta.trim();
+        const codPostalT = codPostal.trim();
+
+        const hayVacios =
+            !priNombreT ||
+            !segNombreT ||
+            !priApellidoT ||
+            !segApellidoT ||
+            !fechaT ||
+            !idPaisT ||
+            !idDepartamentoT ||
+            !idCiudadT ||
+            !calleT ||
+            !nroPuertaT ||
+            !codPostalT;
+
+        if (hayVacios) {
+            setEditarError("Todos los campos son obligatorios y no pueden quedar vacíos.");
+            setEditarErrorDetail("");
+            return;
+        }
+
         const u = usuarioSeleccionado;
 
         const payload = {
-            priNombre: priNombre.trim(),
-            segNombre: segNombre.trim() || null,
-            priApellido: priApellido.trim(),
-            segApellido: segApellido.trim() || null,
+            priNombre: priNombreT,
+            segNombre: segNombreT,
+            priApellido: priApellidoT,
+            segApellido: segApellidoT,
             tipoUsuario,
-            fechaNacimiento: fechaNacimiento || undefined,
-            id_pais: Number(idPais),
-            id_departamento: Number(idDepartamento),
-            id_ciudad: Number(idCiudad),
-            calle: calle.trim(),
-            nroPuerta: nroPuerta.trim(),
-            codPostal: codPostal.trim(),
+            fechaNacimiento: fechaT || undefined,
+            id_pais: Number(idPaisT),
+            id_departamento: Number(idDepartamentoT),
+            id_ciudad: Number(idCiudadT),
+            calle: calleT,
+            nroPuerta: nroPuertaT,
+            codPostal: codPostalT,
             nroDocumento: u.nroDocumento ?? null,
             documento: u.documento ?? null,
         };
@@ -390,42 +431,59 @@ export default function UsuariosListadoPage() {
                                 </tr>
                                 </thead>
                                 <tbody>
-                                {usuariosPagina.map((u) => (
-                                    <tr key={u.id}>
-                                        <td>{u.priNombre}</td>
-                                        <td>{u.segNombre ?? ""}</td>
-                                        <td>{u.priApellido}</td>
-                                        <td>{u.segApellido ?? ""}</td>
-                                        <td>{doc(u)}</td>
-                                        <td>{u.correo}</td>
-                                        <td>{u.tipoUsuario}</td>
-                                        <td
-                                            className={styles.actions}
-                                            style={{ paddingLeft: "18px" }}
-                                        >
-                                            <button
-                                                className={styles.btnPrimary}
-                                                onClick={() => handleEditar(u)}
+                                {usuariosPagina.map((u) => {
+                                    const esUsuarioActual =
+                                        correoActual !== null && u.correo === correoActual;
+
+                                    return (
+                                        <tr key={u.id}>
+                                            <td>{u.priNombre}</td>
+                                            <td>{u.segNombre ?? ""}</td>
+                                            <td>{u.priApellido}</td>
+                                            <td>{u.segApellido ?? ""}</td>
+                                            <td>{doc(u)}</td>
+                                            <td>{u.correo}</td>
+                                            <td>{u.tipoUsuario}</td>
+                                            <td
+                                                className={styles.actions}
+                                                style={{ paddingLeft: "18px" }}
                                             >
-                                                Editar
-                                            </button>
-                                        </td>
-                                        <td style={{ paddingLeft: "23.5px" }}>
-                                            <label
-                                                className={styles.switch}
-                                                aria-label="Activar/Desactivar usuario"
-                                            >
-                                                <input
-                                                    type="checkbox"
-                                                    checked={u.estado}
-                                                    disabled={cargandoToggleId === u.id}
-                                                    onChange={() => handleToggleEstado(u)}
-                                                />
-                                                <span className={styles.slider} />
-                                            </label>
-                                        </td>
-                                    </tr>
-                                ))}
+                                                <button
+                                                    className={styles.btnPrimary}
+                                                    onClick={() => handleEditar(u)}
+                                                >
+                                                    Editar
+                                                </button>
+                                            </td>
+                                            <td style={{ paddingLeft: "23.5px" }}>
+                                                <label
+                                                    className={styles.switch}
+                                                    aria-label="Activar/Desactivar usuario"
+                                                    title={
+                                                        esUsuarioActual
+                                                            ? "No podés deshabilitar tu propio usuario"
+                                                            : ""
+                                                    }
+                                                >
+                                                    <input
+                                                        type="checkbox"
+                                                        checked={u.estado}
+                                                        disabled={
+                                                            cargandoToggleId === u.id ||
+                                                            esUsuarioActual
+                                                        }
+                                                        onChange={() => {
+                                                            if (!esUsuarioActual) {
+                                                                handleToggleEstado(u);
+                                                            }
+                                                        }}
+                                                    />
+                                                    <span className={styles.slider} />
+                                                </label>
+                                            </td>
+                                        </tr>
+                                    );
+                                })}
 
                                 {usuariosPagina.length === 0 && (
                                     <tr>
@@ -491,6 +549,7 @@ export default function UsuariosListadoPage() {
                                     Segundo nombre
                                     <input
                                         type="text"
+                                        required
                                         value={segNombre}
                                         onChange={(e) => setSegNombre(e.target.value)}
                                     />
@@ -541,9 +600,9 @@ export default function UsuariosListadoPage() {
                                     Fecha de nacimiento
                                     <input
                                         type="date"
+                                        required
                                         value={fechaNacimiento}
                                         onChange={(e) => setFechaNacimiento(e.target.value)}
-                                        required
                                     />
                                 </label>
 
@@ -551,9 +610,9 @@ export default function UsuariosListadoPage() {
                                     País
                                     <select
                                         className={styles.select}
+                                        required
                                         value={idPais}
                                         onChange={(e) => setIdPais(e.target.value)}
-                                        required
                                     >
                                         <option value="">Seleccione un país</option>
                                         {paises.map((p) => (
@@ -568,9 +627,9 @@ export default function UsuariosListadoPage() {
                                     Departamento
                                     <select
                                         className={styles.select}
+                                        required
                                         value={idDepartamento}
                                         onChange={(e) => setIdDepartamento(e.target.value)}
-                                        required
                                     >
                                         <option value="">Seleccione un departamento</option>
                                         {departamentos.map((d) => (
@@ -585,9 +644,9 @@ export default function UsuariosListadoPage() {
                                     Ciudad
                                     <select
                                         className={styles.select}
+                                        required
                                         value={idCiudad}
                                         onChange={(e) => setIdCiudad(e.target.value)}
-                                        required
                                     >
                                         <option value="">Seleccione una ciudad</option>
                                         {ciudades.map((c) => (
