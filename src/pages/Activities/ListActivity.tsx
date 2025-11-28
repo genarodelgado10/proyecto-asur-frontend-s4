@@ -39,7 +39,7 @@ export default function ActividadesListadoPage() {
     
     // Paginación
     const [pagina, setPagina] = useState(1);
-    const [porPagina] = useState(5);
+    const [pageSize] = useState(5);
 
     // Modal Edición
     const [actividadSeleccionada, setActividadSeleccionada] = useState<Actividad | null>(null);
@@ -63,8 +63,8 @@ export default function ActividadesListadoPage() {
     const [formCosto, setFormCosto] = useState(0);
     const [formTipoPago, setFormTipoPago] = useState("");
     const [formObservaciones, setFormObservaciones] = useState("");
-    const [formIdTipo, setFormIdTipo] = useState(1);
-    const [formIdEspacio, setFormIdEspacio] = useState(1);
+    const [formIdTipo, setFormIdTipo] = useState(tipos[0]?.id ?? "");
+    const [formIdEspacio, setFormIdEspacio] = useState(tipos[0]?.id ?? "");
 
 
     const fetchCatalogos = async () => {
@@ -90,27 +90,38 @@ export default function ActividadesListadoPage() {
     const fetchActividades = async () => {
         try {
             const res = await fetch(`${API_ACT}/listar/filtro`, { credentials: "include" });
-            if (!res.ok) throw new Error(await res.text());
-            const data = await res.json();
-            setActividades(data as Actividad[]);
-            setError("");
+
+        if (!res.ok) throw new Error(await res.text());
+
+        const data = await res.json();
+
+        if (Array.isArray(data)) {
+            setActividades(data);
+
+        } else {
+            setActividades([]);
+        }
+
+        setError("");
         } catch (e: any) {
             setError("No se pudo cargar el listado de actividades.");
             setErrorDetail(typeof e?.message === "string" ? e.message : "");
         }
     };
 
-    useEffect(() => {
-        fetchCatalogos().then(() => fetchActividades());
-    }, []);
+    useEffect(() => {  fetchCatalogos();}, []);
+    useEffect(() => { fetchActividades();}, [pagina]);
 
     const getNombreTipo = (id: number) => tipos.find(t => t.id === id)?.nombre || `ID: ${id}`;
     const getNombreEspacio = (id: number) => espacios.find(e => e.id === id)?.nombre || `ID: ${id}`;
 
     
-    const totalPaginas = Math.ceil(actividades.length / porPagina);
-    const inicio = (pagina - 1) * porPagina;
-    const actividadesPagina = actividades.slice(inicio, inicio + porPagina);
+    const totalPaginas = Math.max(1, Math.ceil(actividades.length / pageSize));
+    const actividadesPagina = (() => {
+    const start = (pagina - 1) * pageSize;
+    return actividades.slice(start, start + pageSize);
+    })();
+
 
     const handleToggleEstado = async (act: Actividad) => {
         const targetState = !act.estado;
@@ -151,7 +162,6 @@ export default function ActividadesListadoPage() {
         setFormObservaciones(act.observaciones);
         setFormIdTipo(act.tipoActividad);
         setFormIdEspacio(act.idEspacio);
-        console.log("Cargando Modal para ID:", act.id); // <-- ¡Añade este log!
         setEditarError("");
         setMostrarModalEditar(true);
     };
@@ -160,7 +170,6 @@ export default function ActividadesListadoPage() {
     e.preventDefault();
     if (!actividadSeleccionada) return;
 
-    console.log("Enviando PUT para ID:", actividadSeleccionada.id);
     const payload = {
         nombre: actividadSeleccionada.nombre,
         descripcion: formDescripcion,
@@ -294,15 +303,20 @@ export default function ActividadesListadoPage() {
                                 >
                                     Anterior
                                 </button>
-                                <span className={styles.pageInfo}>Página {pagina} de {Math.max(totalPaginas, 1)}</span>
+
+                                <span className={styles.pageInfo}>
+                                    Página {pagina} de {totalPaginas}
+                                </span>
+
                                 <button
                                     className={styles.pageBtn}
                                     onClick={() => setPagina(p => Math.min(p + 1, totalPaginas))}
-                                    disabled={pagina === totalPaginas || totalPaginas === 0}
+                                    disabled={pagina === totalPaginas}
                                 >
                                     Siguiente
                                 </button>
                             </div>
+
                         </>
                     )}
                 </div>
