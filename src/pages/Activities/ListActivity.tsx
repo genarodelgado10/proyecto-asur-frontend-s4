@@ -115,13 +115,11 @@ export default function ActividadesListadoPage() {
     const getNombreTipo = (id: number) => tipos.find(t => t.id === id)?.nombre || `ID: ${id}`;
     const getNombreEspacio = (id: number) => espacios.find(e => e.id === id)?.nombre || `ID: ${id}`;
 
-    
     const totalPaginas = Math.max(1, Math.ceil(actividades.length / pageSize));
     const actividadesPagina = (() => {
     const start = (pagina - 1) * pageSize;
     return actividades.slice(start, start + pageSize);
     })();
-
 
     const handleToggleEstado = async (act: Actividad) => {
         const targetState = !act.estado;
