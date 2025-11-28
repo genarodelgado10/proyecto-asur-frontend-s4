@@ -1,0 +1,36 @@
+.div{
+    min-height: 50vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center; 
+}
+.h1{
+    font-size: 35px;
+    font-family: sans-serif;
+}
+.btns{
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+}
+.cancel, .confirm{
+    width: 150px;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+}
+.cancel{
+    background-color: #DC2626;
+}
+.cancel:hover{
+    background-color: #B91C1C;
+    transform: translateY(-2px);
+    border-color: white;
+}
+.confirm{
+    background-color: #0D9488;
+}
+.confirm:hover{
+    background-color: #14B8A6;
+    border-color: white;
+    transform: translateY(-2px);
+}

@@ -21,7 +21,6 @@
 }
 .fila{
     display: flex;
-    margin: 0 auto;
     background-color: #2f2f2f;
     width: 400px;
     filter: drop-shadow(0 0px 5px rgba(0,0,0,0.3));

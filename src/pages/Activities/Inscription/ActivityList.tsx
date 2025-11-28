@@ -5,19 +5,18 @@ import { useEffect, useState } from "react";
     activityName: string;
     }
 
-export default function ActivityList({ activityName }: ActivityListProps){
+export default function ActivityList({ activityName, onSelect }: ActivityListProps){
 
 
 
     const BASE_URL = import.meta.env.VITE_API_BASE;
     const [activities, setActivities] = useState<ActividadResponse[]>()
-    const paginasTotales = Math.ceil(activities?.length / 5);
-    const [page, setPage] = useState(0);
+    const [page, setPage] = useState(1);
 
     const fetchActivityList = async() => {
         try{
-            setPage(0);
-            const res = await fetch(`${BASE_URL}/actividades/listar/filtro?estado=true&nomActividad=${activityName}`, {credentials:"include"});
+            setPage(1);
+            const res = await fetch(`${BASE_URL}/actividades/listar/filtro?estado=true&nomActividad=${activityName}&inscripcion=true`, {credentials:"include"});
             const data = await res.json();
             setActivities(data);
         } catch(e: any){
@@ -27,10 +26,14 @@ export default function ActivityList({ activityName }: ActivityListProps){
     useEffect(()=>{
         fetchActivityList();
     }, [activityName]);
+    
+    const paginasTotales = Math.ceil(activities?.length / 5);
+    const inicio = (page - 1) * 5;
+    const actividadesPaginadas = activities?.slice(inicio, inicio + 5);
 
     return (
         <>
-        {activities ? (
+        {actividadesPaginadas ? (
                 <>
                 <table className={styles.list}>
                     <thead className={styles.thead}>
@@ -46,7 +49,7 @@ export default function ActivityList({ activityName }: ActivityListProps){
                         </tr>
                     </thead>
                     <tbody>
-                        {activities.map(activity =>(
+                        {actividadesPaginadas.map(activity =>(
                             <>
                             <tr className={styles.tr}>
                                 <td className={styles.td}>{activity.nombre}</td>
@@ -57,7 +60,7 @@ export default function ActivityList({ activityName }: ActivityListProps){
                                 <td className={styles.td}>{activity.idTipoActividad}</td>
                                 <td className={styles.td}>{activity.costo}</td>
                                 <td className={styles.td}>
-                                    <button className={styles.selectBtn}>Seleccionar</button>
+                                    <button onClick={() => {onSelect(activity)}} className={styles.selectBtn}>Seleccionar</button>
                                 </td>
                             </tr>
                             </>
@@ -73,8 +76,8 @@ export default function ActivityList({ activityName }: ActivityListProps){
             <div className={styles.page}>
                     <p>Pagina {page} de {paginasTotales}</p>
                     <div className={styles.buttonContainer}>
-                        <button  className={styles.pageBtn}>Pagina anterior</button>
-                        <button className={styles.pageBtn}>Siguiente pagina</button>
+                        <button onClick={() => setPage(p => Math.max(p - 1, 1))} disabled={page === 1}  className={styles.pageBtn}>Pagina anterior</button>
+                        <button onClick={() => setPage(p => Math.min(p + 1, paginasTotales))} disabled={page === paginasTotales || paginasTotales === 0} className={styles.pageBtn}>Siguiente pagina</button>
                     </div>
                     
                     </div>

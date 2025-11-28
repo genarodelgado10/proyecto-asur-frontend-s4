@@ -2,22 +2,36 @@ import styles from "@/pages/Activities/Inscription/CreateInscription.module.css"
 import Navbar from "@/components/Navbar";
 import { useState } from "react";
 import ActivityList from "./ActivityList";
+import ActivityDetails from "./ActivityDetails";
+import Confirm from "./Confirm";
+import { useNavigate } from "react-router-dom";
 
 export default function CreateInscription() {
     const [activeTab, setActiveTab] = useState(1);
-    const [canProceedToInscripcion, setCanProceedToInscripcion] = useState(false);
+    const [canGoToStep2, setCanGoToStep2] = useState(false);
+    const [canGoToStep3, setCanGoToStep3] = useState(false);
+    const [actividad, setActividad] = useState<ActividadResponse>();
     const [nombre, setNombre] = useState("");
-    const [page, setPage] = useState(0);
-    const handleTabClick = (tabId: number) =>{
-        if ((tabId === 2 || tabId === 3) && !canProceedToInscripcion) {
-            alert("¡Debes seleccionar una actividad primero!");
-            return;
-        }
+    const navigate = useNavigate();
+    const handleTabClick = (tabId: number) => {
+        if (tabId === 2 && !canGoToStep2) {
+        alert("Debes seleccionar una actividad primero");
+        return;
+    }
+    if (tabId === 3 && !canGoToStep3) {
+        alert("Debes completar la inscripción primero");
+        return;
+    }
         setActiveTab(tabId);
     }
-    const handleNextPage = (pagina: number) => {
-        setPage(pagina+1);
+    const handleFinishInscripcion = () => {
+    setCanGoToStep3(true); 
+    setActiveTab(3);
+};
+    const handleConfirm = () => {
+        navigate("/activity");
     }
+
     const renderContent = () =>{
         switch(activeTab){
             case 1:
@@ -27,7 +41,7 @@ export default function CreateInscription() {
                     <h2>Busca una actividad</h2>
                     <input value={nombre} placeholder="Nombre de la actividad" className={styles.input} type="text" onChange={(e) => setNombre(e.target.value)}></input>
                     <div className={styles.list}>
-                    <ActivityList activityName={nombre}/>
+                    <ActivityList onSelect={(actividad) => {setActividad(actividad); setCanGoToStep2(true); setActiveTab(2);}} activityName={nombre}/>
                     </div>
                     
                     </div>
@@ -37,15 +51,19 @@ export default function CreateInscription() {
                 return (
                     <>
                     <div className={styles.tab}>
-                    <h1>2</h1>
+                    <h2>Inscripcion</h2>
+                    </div>
+                    <div>
+                        <ActivityDetails onFinish={handleFinishInscripcion} activity={actividad} />
                     </div>
                     </>
                 );
             case 3:
                 return (
                     <>
-                    <div className={styles.tab}>
-                    <h1>3</h1>
+                    <div className={styles.tab3}>
+                    <h2>Confirmacion</h2>
+                    <Confirm onFinish={handleConfirm} activity={actividad}/>
                     </div>
                     </>
                 )
@@ -60,10 +78,10 @@ export default function CreateInscription() {
                 <div onClick={(e) => { e.preventDefault(); handleTabClick(1); }} className={`${styles.p1} ${activeTab === 1 ? styles.activeTab : ''}`}>
             <p>Busca una actividad</p>
                 </div>
-        <div onClick={(e) => { e.preventDefault(); handleTabClick(2); }} className={`${styles.p2} ${activeTab === 2 ? styles.activeTab : ''}`}>
+        <div onClick={(e) => { e.preventDefault(); handleTabClick(2); }} className={`${styles.p2} ${activeTab === 2 ? styles.activeTab : ''}${!canGoToStep2 ? styles.blocked : ''}`}>
             <p>Inscripcion</p>
         </div>
-        <div onClick={(e) => { e.preventDefault(); handleTabClick(3); }} className={`${styles.p3} ${activeTab === 3 ? styles.activeTab : ''}`}>
+        <div onClick={(e) => { e.preventDefault(); handleTabClick(3); }} className={`${styles.p3} ${activeTab === 3 ? styles.activeTab : ''}${!canGoToStep3 ? styles.blocked : ''}`}>
             <p>Confirmacion</p>
         </div>
             </div>
