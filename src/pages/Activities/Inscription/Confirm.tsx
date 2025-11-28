@@ -1,7 +1,6 @@
 import styles from "@/pages/Activities/Inscription/Confirm.module.css"
 import type { ActividadResponse } from "@/types/ActividadResponse";
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
 
 const API_BASE = import.meta.env.VITE_API_BASE;
 
@@ -25,6 +24,8 @@ export default function Confirm({ activity, onFinish }: ConfirmProps) {
       console.error(err);
     }
   };
+
+  
 
   const handleConfirm = async () => {
     try{

@@ -1,5 +1,10 @@
 import styles from "@/pages/activities/Inscription/ActivityDetails.module.css"
 import type { ActividadResponse } from "@/types/ActividadResponse";
+import { useEffect, useState } from "react";
+import type { TipoActividad } from "@/types/TipoActividadRsp";
+import type { EspacioResponse } from "@/types/EspacioResponse";
+const API_BASE = import.meta.env.VITE_API_BASE;
+
 
 interface ActivityDetailsProps{
     activity : ActividadResponse;
@@ -7,6 +12,29 @@ interface ActivityDetailsProps{
 }
 
 export default function ActivityDetails({activity, onFinish}): ActivityDetailsProps {
+    
+    const [tipoActividad, setTipoActividad] = useState<TipoActividad>();
+    const [espacio, setEspacio] = useState<EspacioResponse>();
+    
+    const fetchGetActivityType = async (id : number) => {
+    const res = await fetch(`${API_BASE}/tipoactividad/obtener/${id}`, {credentials: "include"});
+    const data = await res.json();
+    if(res.ok){
+        setTipoActividad(data);
+    }
+    }
+    const fetchGetSpace = async (id : number) => {
+        const res = await fetch(`${API_BASE}/espacios/obtener/${id}`, {credentials: "include"});
+        const data = await res.json();
+        setEspacio(data);
+        
+    }
+    useEffect(() => {
+        if (activity?.idTipoActividad !== undefined) {
+            fetchGetActivityType(activity?.idTipoActividad);
+        }
+        fetchGetSpace(activity?.idEspacio);
+    }, [activity]);
     return(
         <>
             <div className={styles.data}>
@@ -28,9 +56,9 @@ export default function ActivityDetails({activity, onFinish}): ActivityDetailsPr
             <p className={styles.desc}>Tipo de pago</p>
             <div className={styles.info}><p className={styles.p}>{activity.tipoPago}</p></div>
             <p className={styles.desc}>Tipo de actividad</p>
-            <div className={styles.info}><p className={styles.p}>{activity.idTipoActividad}</p></div>
+            <div className={styles.info}><p className={styles.p}>{tipoActividad?.tipo_act_nombre}</p></div>
             <p className={styles.desc}>Espacio</p>
-            <div className={styles.info}><p className={styles.p}>{activity.idEspacio}</p></div>
+            <div className={styles.info}><p className={styles.p}>{espacio?.nombre}</p></div>
             <p className={styles.desc}>Fecha de inscripcion</p>
             <div className={styles.info}><p className={styles.p}>{activity.fechaInscripcion}</p></div>
             </div>

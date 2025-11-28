@@ -3,14 +3,19 @@ import Navbar from "@/components/Navbar";
 import { useState } from "react";
 import ActivityList from "./ActivityList";
 import ActivityDetails from "./ActivityDetails";
+import { useEffect } from "react";
 import Confirm from "./Confirm";
 import { useNavigate } from "react-router-dom";
+import type { ActividadResponse } from "@/types/ActividadResponse";
+const API_BASE = import.meta.env.VITE_API_BASE;
+
 
 export default function CreateInscription() {
     const [activeTab, setActiveTab] = useState(1);
     const [canGoToStep2, setCanGoToStep2] = useState(false);
     const [canGoToStep3, setCanGoToStep3] = useState(false);
     const [actividad, setActividad] = useState<ActividadResponse>();
+    const [tipoActividad, setTipoActividad] = useState();
     const [nombre, setNombre] = useState("");
     const navigate = useNavigate();
     const handleTabClick = (tabId: number) => {
@@ -27,7 +32,9 @@ export default function CreateInscription() {
     const handleFinishInscripcion = () => {
     setCanGoToStep3(true); 
     setActiveTab(3);
-};
+    };
+
+
     const handleConfirm = () => {
         navigate("/activity");
     }
