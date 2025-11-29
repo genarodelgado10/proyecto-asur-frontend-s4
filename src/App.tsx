@@ -50,6 +50,7 @@ import AuditList from "./pages/Audit/AuditList";
 
 
 import "./index.css";
+import InscriptionList from "./pages/Activities/Inscription/InscriptionList.tsx";
 
 export default function App() {
   return (
@@ -103,6 +104,7 @@ export default function App() {
           <Route path="/activity" element={<ProtectedRoute element={<MenuActivity />}/>} />
           <Route path="/activity/create" element={<ProtectedRoute element={<CreateActivity />} roles={["ADMIN", "AUXILIAR_ADMINISTRATIVO"]}/>} />
           <Route path="/activity/list" element={<ProtectedRoute element={<ListActivity />}/>} />
+          <Route path="/activity/inscription/me" element={<ProtectedRoute element={<InscriptionList/>}/>}/>
 
 
           {/* auditoría */}
