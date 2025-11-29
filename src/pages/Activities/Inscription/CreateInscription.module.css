@@ -1,5 +1,5 @@
 .div{
-  width: 900px;
+  width: 1200px;
   min-height: calc(100vh - 100px); /* si querés dejar un margen superior */
   margin-top: 50px;                /* o el valor que quieras */
   background-color: #181818;
@@ -21,7 +21,7 @@
 }
 .p1, .p2, .p3{
     display: flex;
-    width: 300px;
+    width: 400px;
     gap: 10px;
     align-items: center;
     justify-content: center;

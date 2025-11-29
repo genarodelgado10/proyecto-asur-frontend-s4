@@ -10,6 +10,20 @@
     border-collapse: collapse;
     border-radius: 10px;
     overflow: hidden;
+      width: 100%;
+  table-layout: fixed;
+}
+.list {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.th, .td {
+  padding: 8px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 .td{
     word-wrap: break-word;

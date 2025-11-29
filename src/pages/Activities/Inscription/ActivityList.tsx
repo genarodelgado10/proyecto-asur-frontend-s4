@@ -1,6 +1,8 @@
 import type { ActividadResponse } from "@/types/ActividadResponse";
 import styles from "@/pages/Activities/Inscription/Activitylist.module.css"
 import { useEffect, useState } from "react";
+import type { EspacioResponse } from "@/types/EspacioResponse";
+import type { TipoActividadRsp } from "@/types/TipoActividadRsp";
     interface ActivityListProps {
     activityName: string;
     }
@@ -11,6 +13,8 @@ export default function ActivityList({ activityName, onSelect }: ActivityListPro
 
     const BASE_URL = import.meta.env.VITE_API_BASE;
     const [activities, setActivities] = useState<ActividadResponse[]>()
+    const [espaciosMap, setEspaciosMap] = useState<Record<number, EspacioResponse>>({});
+    const [tiposMap, setTiposMap] = useState<Record<number, TipoActividadRsp>>({});
     const [page, setPage] = useState(1);
 
     const fetchActivityList = async() => {
@@ -23,10 +27,36 @@ export default function ActivityList({ activityName, onSelect }: ActivityListPro
             console.log("error");
         }
     }
+const fetchGetActivityType = async (id: number) => {
+  const res = await fetch(`${BASE_URL}/tipoactividad/obtener/${id}`, {credentials:"include"});
+  if (!res.ok) return;
+  const data = await res.json();
+
+  setTiposMap(prev => ({...prev, [id]: data}));
+};
+const fetchGetSpace = async (id: number) => {
+  const res = await fetch(`${BASE_URL}/espacios/obtener/${id}`, {credentials: "include"});
+  if (!res.ok) return;
+  const data = await res.json();
+
+  setEspaciosMap(prev => ({...prev, [id]: data}));
+};
+    
     useEffect(()=>{
         fetchActivityList();
     }, [activityName]);
-    
+        useEffect(() => {
+  if (!activities) return;
+
+  activities.forEach(a => {
+    if (a.idEspacio && !espaciosMap[a.idEspacio]) {
+      fetchGetSpace(a.idEspacio);
+    }
+    if (a.idTipoActividad && !tiposMap[a.idTipoActividad]) {
+      fetchGetActivityType(a.idTipoActividad);
+    }
+  });
+}, [activities]);
     const paginasTotales = Math.ceil(activities?.length / 5);
     const inicio = (page - 1) * 5;
     const actividadesPaginadas = activities?.slice(inicio, inicio + 5);
@@ -56,8 +86,8 @@ export default function ActivityList({ activityName, onSelect }: ActivityListPro
                                 <td className={styles.td}>{activity.fecha}</td>
                                 <td className={styles.td}>{activity.hora}</td>
                                 <td className={styles.td}>{activity.duracion}</td>
-                                <td className={styles.td}>{activity.idEspacio}</td>
-                                <td className={styles.td}>{activity.idTipoActividad}</td>
+                                <td className={styles.td}>{espaciosMap[activity.idEspacio]?.nombre ?? "Cargando..."}</td>
+                                <td className={styles.td}>{tiposMap[activity.idTipoActividad]?.tipo_act_nombre ?? "Cargando..."}</td>
                                 <td className={styles.td}>{activity.costo}</td>
                                 <td className={styles.td}>
                                     <button onClick={() => {onSelect(activity)}} className={styles.selectBtn}>Seleccionar</button>
