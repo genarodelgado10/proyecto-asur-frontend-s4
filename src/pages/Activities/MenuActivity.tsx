@@ -90,7 +90,7 @@ export default function MenuActivity() {
 
             <button
               className={styles.buttonSecondary}
-              onClick={() => navigate("/activity/register")}
+              onClick={() => navigate("/activity/inscription/create")}
             >
               Inscribirse a una actividad
             </button>
