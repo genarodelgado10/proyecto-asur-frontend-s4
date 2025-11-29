@@ -97,7 +97,7 @@ export default function MenuActivity() {
 
             <button
               className={styles.buttonSecondary}
-              onClick={() => navigate("/activity/registrations/me")}
+              onClick={() => navigate("/activity/inscription/me")}
             >
               Mis actividades
             </button>

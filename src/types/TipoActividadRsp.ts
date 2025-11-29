@@ -3,4 +3,3 @@ export interface TipoActividadRsp {
     tipo_act_descripcion: string;
     estado: boolean;
 }
-  

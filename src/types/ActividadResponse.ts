@@ -1,3 +1,4 @@
+
 export interface ActividadResponse{
     nombre: string,
     descripcion: string,

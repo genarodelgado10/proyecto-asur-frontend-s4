@@ -50,6 +50,8 @@ import AuditList from "./pages/Audit/AuditList";
 
 
 import "./index.css";
+import InscriptionList from "./pages/Activities/Inscription/InscriptionList.tsx";
+import Details from "./pages/Activities/Inscription/Details.tsx";
 import CreateInscription from "./pages/Activities/Inscription/CreateInscription.tsx";
 
 export default function App() {
@@ -105,6 +107,8 @@ export default function App() {
           <Route path="/activity/create" element={<ProtectedRoute element={<CreateActivity />} roles={["ADMIN", "AUXILIAR_ADMINISTRATIVO"]}/>} />
           <Route path="/activity/inscription/create" element={<ProtectedRoute element={<CreateInscription />}/>}/>
           <Route path="/activity/list" element={<ProtectedRoute element={<ListActivity />}/>} />
+          <Route path="/activity/inscription/me" element={<ProtectedRoute element={<InscriptionList/>}/>}/>
+          <Route path="/activity/inscription/info" element={<ProtectedRoute element={<Details/>}/>}/>
 
 
           {/* auditoría */}
