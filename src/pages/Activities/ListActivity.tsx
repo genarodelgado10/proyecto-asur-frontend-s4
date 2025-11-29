@@ -12,8 +12,8 @@ type Actividad = {
     nombre: string;
     descripcion: string;
     objetivo: string;
-    fechaActividad: string; // YYYY-MM-DD
-    horaActividad: string;  // HH:MM:SS
+    fecha: string; // YYYY-MM-DD
+    hora: string;  // HH:MM:SS
     duracion: number;
     inscripcion: boolean;
     costo: number;
@@ -21,7 +21,7 @@ type Actividad = {
     formaPago: string;
     observaciones: string;
     estado: boolean;
-    tipoActividad: number; 
+    idTipoActividad: number; 
     idEspacio: number;
     idUsuario: number;
 };
@@ -150,15 +150,15 @@ export default function ActividadesListadoPage() {
         setActividadSeleccionada(act);
         setFormDescripcion(act.descripcion);
         setFormObjetivo(act.objetivo);
-        setFormFechaAct(act.fechaActividad ? act.fechaActividad.substring(0, 10) : "");
-        setFormHoraAct(act.horaActividad);
+        setFormFechaAct(act.fecha ? act.fecha.substring(0, 10) : "");
+        setFormHoraAct(act.hora);
         setFormDuracion(act.duracion);
         setFormInscripcion(act.inscripcion);
         setFormFechaApertura(act.fechaInscripcion ? act.fechaInscripcion.substring(0, 10) : "");
         setFormCosto(act.costo);
         setFormTipoPago(act.formaPago);
         setFormObservaciones(act.observaciones);
-        setFormIdTipo(act.tipoActividad);
+        setFormIdTipo(act.idTipoActividad);
         setFormIdEspacio(act.idEspacio);
         setEditarError("");
         setMostrarModalEditar(true);
@@ -254,10 +254,10 @@ export default function ActividadesListadoPage() {
                                                 <div className={styles.activityMainText}>{act.nombre}</div>
                                                 <div className={styles.activityDetailText}>{act.descripcion}</div>
                                             </td>
-                                            <td>{getNombreTipo(act.tipoActividad)}</td>
+                                            <td>{getNombreTipo(act.idTipoActividad)}</td>
                                             <td>{getNombreEspacio(act.idEspacio)}</td>
-                                            <td>{act.fechaActividad}</td>
-                                            <td>{act.horaActividad}</td>
+                                            <td>{act.fecha}</td>
+                                            <td>{act.hora}</td>
                                             <td>${act.costo}</td>
                                             
                                             <td className={styles.actions}>
