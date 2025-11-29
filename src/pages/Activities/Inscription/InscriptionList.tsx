@@ -2,11 +2,15 @@ import { useEffect, useState } from "react";
 import styles from "./InscriptionList.module.css"
 import type {ActividadResponse} from "@/types/ActividadResponse.ts";
 import Navbar from "@/components/Navbar";
+import { useNavigate } from "react-router-dom";
 
 export default function InscriptionList(){
     const [page, setPage] = useState(1);
+    const navigate = useNavigate();
     
     const [activities, setActivities] = useState<ActividadResponse[]>()
+    const [espaciosMap, setEspaciosMap] = useState<Record<number, EspacioResponse>>({});
+    const [tiposMap, setTiposMap] = useState<Record<number, TipoActividadRsp>>({});
 
     
     const paginasTotales = Math.ceil(activities?.length / 5);
@@ -14,6 +18,25 @@ export default function InscriptionList(){
     const actividadesPaginadas = activities?.slice(inicio, inicio + 5);
 
     const BASE_URL = import.meta.env.VITE_API_BASE;
+
+    
+const fetchGetActivityType = async (id: number) => {
+  const res = await fetch(`${BASE_URL}/tipoactividad/obtener/${id}`, {credentials:"include"});
+  if (!res.ok) return;
+  const data = await res.json();
+
+  setTiposMap(prev => ({...prev, [id]: data}));
+};
+const fetchGetSpace = async (id: number) => {
+  const res = await fetch(`${BASE_URL}/espacios/obtener/${id}`, {credentials: "include"});
+  if (!res.ok) return;
+  const data = await res.json();
+
+  setEspaciosMap(prev => ({...prev, [id]: data}));
+};
+    const handleDetails = (actividad: ActividadResponse) => {
+        navigate("/activity/inscription/info", { state: { actividad } });
+    };
 
     const fetchGETActivities = async () => {
         const res = await fetch(`${BASE_URL}/actividades/me`, {credentials: "include"});
@@ -23,7 +46,18 @@ export default function InscriptionList(){
     useEffect(()=>{
         fetchGETActivities();
     }, []);
-     
+        useEffect(() => {
+  if (!activities) return;
+
+  activities.forEach(a => {
+    if (a.idEspacio && !espaciosMap[a.idEspacio]) {
+      fetchGetSpace(a.idEspacio);
+    }
+    if (a.idTipoActividad && !tiposMap[a.idTipoActividad]) {
+      fetchGetActivityType(a.idTipoActividad);
+    }
+  });
+}, [activities]);
 
     return(
         <>
@@ -48,16 +82,16 @@ export default function InscriptionList(){
                     <tbody>
                         {actividadesPaginadas.map(activity =>(
                             <>
-                            <tr className={styles.tr}>
+                            <tr className={`${styles.tr} ${activity.estado == false ? styles.blocked : ''}`}>
                                 <td className={styles.td}>{activity.nombre}</td>
                                 <td className={styles.td}>{activity.fecha}</td>
                                 <td className={styles.td}>{activity.hora}</td>
                                 <td className={styles.td}>{activity.duracion}</td>
-                                <td className={styles.td}>{activity.idEspacio}</td>
-                                <td className={styles.td}>{activity.idTipoActividad}</td>
+                                <td className={styles.td}>{espaciosMap[activity.idEspacio]?.nombre ?? "Cargando..."}</td>
+                                <td className={styles.td}>{tiposMap[activity.idTipoActividad]?.tipo_act_nombre ?? "Cargando..."}</td>
                                 <td className={styles.td}>{activity.costo}</td>
                                 <td className={styles.td}>
-                                    <button className={styles.selectBtn}>Detalles</button>
+                                    <button onClick={() => {handleDetails(activity)}} className={styles.selectBtn}>Detalles</button>
                                 </td>
                             </tr>
                             </>

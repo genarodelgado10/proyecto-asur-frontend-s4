@@ -1,5 +1,5 @@
 .div{
-  width: 900px;
+  width: 1200px;
   min-height: calc(100vh - 100px);
   margin-top: 50px;                
   background-color: #181818;
@@ -23,6 +23,18 @@
     border-collapse: collapse;
     border-radius: 10px;
     overflow: hidden;
+}
+.list {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.th, .td {
+  padding: 8px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 .td{
     word-wrap: break-word;
@@ -79,4 +91,9 @@
 .buttonContainer{
     display: flex;
     gap: 25px;
+}
+.blocked {
+  opacity: 0.4;
+  pointer-events: none; 
+  cursor: not-allowed;
 }
