@@ -5,6 +5,7 @@ import styles from "./Navbar.module.css"
 import type { Usuario } from "@/types/UsuarioResponse";
 export default function Navbar(){
     const [user, setUser] = useState<Usuario | null>(null);
+    const [showLogoutModal, setShowLogoutModal] = useState(false);
       const navigate = useNavigate();
       const goTo = (path: string) => {
         navigate(path);
@@ -27,6 +28,9 @@ export default function Navbar(){
                 await logout();
                 navigate("/login");
           }
+          const handleUser = () => {
+            navigate("/user/info")
+          }
     return (
         <>
         <header className={styles.headerNav}>
@@ -39,12 +43,12 @@ export default function Navbar(){
                         {user?.tipoUsuario == "ADMIN" ? (
                             <>
                         <a onClick={(e) => { e.preventDefault(); goTo("/home");}} className={styles.a}>Inicio</a>
-                        <a onClick={(e) => { e.preventDefault(); goTo("/usuarioslistado"); }} className={styles.a}>Usuario</a>
-                        <a onClick={(e) => { e.preventDefault(); goTo("/actividad"); }} className={styles.a}>Actividad</a>
+                        <a onClick={(e) => { e.preventDefault(); goTo("/user/list"); }} className={styles.a}>Usuario</a>
+                        <a onClick={(e) => { e.preventDefault(); goTo("/activity"); }} className={styles.a}>Actividad</a>
                         <a onClick={(e) => { e.preventDefault(); goTo("/spaces/menu"); }} className={styles.a}>Espacios</a>
                         <a onClick={(e) => { e.preventDefault(); goTo("/profiles"); }} className={styles.a}>Perfiles</a>
                         <a onClick={(e) => { e.preventDefault(); goTo("/functionalities"); }} className={styles.a}>Funcionalidades</a>
-                        <a className={styles.a}>Auditorias</a>
+                        <a onClick={(e) => { e.preventDefault(); goTo("/audit"); }} className={styles.a}>Auditoría</a>
 
                             </>
                         ) : (
@@ -53,8 +57,8 @@ export default function Navbar(){
                         {user?.tipoUsuario == "AUXILIAR_ADMINISTRATIVO" ? (
                             <>
                         <a onClick={(e) => { e.preventDefault(); goTo("/home");}} className={styles.a}>Inicio</a>
-                        <a onClick={(e) => { e.preventDefault(); goTo("/usuarioslistado"); }} className={styles.a}>Usuario</a>
-                        <a onClick={(e) => { e.preventDefault(); goTo("/actividad"); }} className={styles.a}>Actividad</a>
+                        <a onClick={(e) => { e.preventDefault(); goTo("/user/list"); }} className={styles.a}>Usuario</a>
+                        <a onClick={(e) => { e.preventDefault(); goTo("/activity"); }} className={styles.a}>Actividad</a>
                         <a onClick={(e) => { e.preventDefault(); goTo("/spaces/menu"); }} className={styles.a}>Espacios</a>
                             </>
                         ) : (
@@ -63,7 +67,7 @@ export default function Navbar(){
                         {user?.tipoUsuario == "SOCIO" ? (
                             <>
                         <a onClick={(e) => { e.preventDefault(); goTo("/home");}} className={styles.a}>Inicio</a>
-                        <a onClick={(e) => { e.preventDefault(); goTo("/actividad"); }} className={styles.a}>Actividad</a>
+                        <a onClick={(e) => { e.preventDefault(); goTo("/activity"); }} className={styles.a}>Actividad</a>
                         <a onClick={(e) => { e.preventDefault(); goTo("/spaces/menu"); }} className={styles.a}>Espacios</a>
                             </>
                         ) : (
@@ -72,7 +76,7 @@ export default function Navbar(){
                         {user?.tipoUsuario == "NO_SOCIO" ? (
                             <>
                         <a onClick={(e) => { e.preventDefault(); goTo("/home");}} className={styles.a}>Inicio</a>
-                        <a onClick={(e) => { e.preventDefault(); goTo("/actividad"); }} className={styles.a}>Actividad</a>
+                        <a onClick={(e) => { e.preventDefault(); goTo("/activity"); }} className={styles.a}>Actividad</a>
                         <a onClick={(e) => { e.preventDefault(); goTo("/spaces/menu"); }} className={styles.a}>Espacios</a>
                             </>
                         ) : (
@@ -86,8 +90,8 @@ export default function Navbar(){
                     <div className={styles.userNav}>
                         {user ? (
                             <>
-                        <span className={styles.username}>{user?.priNombre} {user?.priApellido}</span>
-                        <a onClick={handleCerrar} className={styles.cerrar}>Cerrar sesion</a>
+                        <span onClick={handleUser} className={styles.username}>{user?.priNombre} {user?.priApellido}</span>
+                        <a onClick={() => setShowLogoutModal(true)} className={styles.cerrar}>Cerrar sesion</a>
                             </>
                         ):(
                             <a href="/login">Iniciar sesion</a>
@@ -96,7 +100,18 @@ export default function Navbar(){
 
                 </div>
         </header>
+        {showLogoutModal && (
+            <div className={styles.modaloverlay}>
+                <div className={styles.modal}>
+                    <h3>Estas seguro de cerrar sesion?</h3>
 
+                    <div className={styles.modalbuttons}>
+                        <button className={styles.cancelar} onClick={() => setShowLogoutModal(false)}>Cancelar</button>
+                        <button className={styles.confirmar} onClick={handleCerrar}>Confirmar</button>
+                    </div>
+                </div>
+            </div>
+        )}
 
         {/* <header className={styles.header}>
             <div className={styles.navBar}>

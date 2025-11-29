@@ -66,7 +66,9 @@ type EditForm = {
     observacion: string;
 };
 
-const API = "http://localhost:8080/espacios";
+const BASE_URL= import.meta.env.VITE_API_BASE;
+
+const API = `${BASE_URL}/espacios`;
 
 export default function EspaciosListadoPage() {
     const navigate = useNavigate();
