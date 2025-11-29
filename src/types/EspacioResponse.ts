@@ -8,3 +8,5 @@ export interface EspacioResponse{
     observacion: string,
     estado: boolean
 }
+
+
