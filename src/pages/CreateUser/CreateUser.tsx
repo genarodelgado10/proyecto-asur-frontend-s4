@@ -8,7 +8,8 @@ import type { CiudadResponse } from "@/types/CiudadResponse";
 import type { DepartamentoResponse } from "@/types/DepartamentoResponse";
 
 const REGEX_LETRAS = /^[A-Za-zÁÉÍÓÚáéíóúÑñ ]+$/;
-const REGEX_DOC_8 = /^\d{8}$/;
+const REGEX_DOC_CI = /^\d{8}$/;
+const REGEX_DOC_DNI = /^\d{7,10}$/;
 const REGEX_CALLE = /^[A-Za-zÁÉÍÓÚáéíóúÑñ0-9 .'-]+$/;
 const REGEX_NRO_PUERTA = /^\d{1,10}$/;
 const REGEX_COD_POSTAL = /^\d{5}$/;
@@ -51,15 +52,19 @@ export default function CreateUser() {
 
   const [paises, setPaises] = useState<PaisResponse[]>([]);
   const [ciudades, setCiudades] = useState<CiudadResponse[]>([]);
-  const [departamentos, setDepartamentos] = useState<DepartamentoResponse[]>([]);
+  const [departamentos, setDepartamentos] =
+    useState<DepartamentoResponse[]>([]);
 
   const BASE_URL = import.meta.env.VITE_API_BASE;
 
   const esSocio = tipoUsuario === "SOCIO";
 
   const documentoPlaceholder = (() => {
-    if (tipDoc === "CI" || tipDoc === "DNI") {
+    if (tipDoc === "CI") {
       return "8 dígitos sin guiones";
+    }
+    if (tipDoc === "DNI") {
+      return "Hasta 10 dígitos sin guiones";
     }
     if (tipDoc === "PASAPORTE") {
       return "Número de pasaporte";
@@ -70,6 +75,7 @@ export default function CreateUser() {
     return "Seleccioná el tipo de documento";
   })();
 
+  // Traer email que viene en la URL desde el login con Google
   useEffect(() => {
     const params = new URLSearchParams(location.search);
     const emailFromUrl = params.get("email");
@@ -78,6 +84,7 @@ export default function CreateUser() {
     }
   }, [location.search]);
 
+  // Cargar combos
   useEffect(() => {
     fetch(`${BASE_URL}/pais/listar`, {
       method: "GET",
@@ -116,8 +123,10 @@ export default function CreateUser() {
 
   const handleDocumentoChange = (e: ChangeEvent<HTMLInputElement>) => {
     let value = e.target.value.replace(/\D/g, "");
-    if (tipDoc === "CI" || tipDoc === "DNI") {
+    if (tipDoc === "CI") {
       value = value.slice(0, 8);
+    } else if (tipDoc === "DNI") {
+      value = value.slice(0, 10);
     }
     setDoc(value);
   };
@@ -228,9 +237,14 @@ export default function CreateUser() {
       return;
     }
 
-    if (tipDoc === "CI" || tipDoc === "DNI") {
-      if (!REGEX_DOC_8.test(doc.trim())) {
-        setError("El documento debe tener exactamente 8 dígitos sin guiones.");
+    if (tipDoc === "CI") {
+      if (!REGEX_DOC_CI.test(doc.trim())) {
+        setError("La cédula debe tener exactamente 8 dígitos sin guiones.");
+        return;
+      }
+    } else if (tipDoc === "DNI") {
+      if (!REGEX_DOC_DNI.test(doc.trim())) {
+        setError("El DNI debe tener entre 7 y 10 dígitos sin guiones.");
         return;
       }
     } else {
@@ -284,6 +298,7 @@ export default function CreateUser() {
     setConfirmVisible(true);
   };
 
+  // Crear usuario + (si corresponde) socio al instante
   const handleConfirm = async () => {
     setSubmitting(true);
     setError("");
@@ -308,6 +323,7 @@ export default function CreateUser() {
     };
 
     try {
+      // 1) Crear usuario
       const response = await fetch(`${BASE_URL}/usuarios/crear`, {
         method: "POST",
         headers: {
@@ -316,7 +332,7 @@ export default function CreateUser() {
         body: JSON.stringify(usuarioPayload),
       });
 
-      const data = await response.json();
+      const data: any = await response.json();
 
       if (!response.ok || data.statusCode) {
         const mensaje = data.message || "Error al registrar el usuario.";
@@ -327,9 +343,66 @@ export default function CreateUser() {
         return;
       }
 
-      alert(
-        `✅ Usuario "${priNom} ${priApe}" registrado correctamente.`
-      );
+      // Intentar leer idUsuario (o id por si acaso)
+      const idUsuario: number | undefined = data.idUsuario ?? data.id;
+
+      if (!idUsuario) {
+        const msgId =
+          "El usuario se creó, pero no se pudo obtener el idUsuario desde la respuesta.";
+        setError(msgId);
+        alert(`⚠ ${msgId}`);
+        setSubmitting(false);
+        setConfirmVisible(false);
+        return;
+      }
+
+      // 2) Si es SOCIO, crear socio al instante usando /socios/crearRegistro
+      if (tipoUsuario === "SOCIO") {
+        const socioPayload = {
+          categoria: categoriaSocio.trim(),
+          dificultadAuditiva: dificultadAuditiva === "SI",
+          lenguaSenas: lenguaSenas === "SI",
+          // Hasta conectar con subcomisiones reales, lo dejamos en null
+          idSubcomision:
+            participaSubcomision === "SI" ? null : null,
+        };
+
+        const socioRes = await fetch(
+          `${BASE_URL}/socios/crearRegistro?idUsuario=${idUsuario}`,
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify(socioPayload),
+          }
+        );
+
+        const socioData: any = await socioRes.json().catch(() => ({} as any));
+
+        if (!socioRes.ok || socioData.statusCode) {
+          const msgSocio =
+            socioData?.message ||
+            "El usuario se creó pero hubo un error al registrar los datos de socio.";
+          setError(msgSocio);
+          alert(`⚠ ${msgSocio}`);
+          setSubmitting(false);
+          setConfirmVisible(false);
+          return;
+        }
+      }
+
+      // 3) Todo OK
+      let mensajeFinal = `✅ Usuario "${priNom} ${priApe}" registrado correctamente.`;
+      if (tipoUsuario === "SOCIO") {
+        mensajeFinal +=
+          "\n✅ Los datos de socio también se registraron correctamente.";
+      }
+      mensajeFinal +=
+        "\nTu cuenta deberá ser activada por un administrador antes de poder iniciar sesión.";
+
+      alert(mensajeFinal);
+
       setSubmitting(false);
       setConfirmVisible(false);
       navigate("/register/finish");
@@ -447,7 +520,8 @@ export default function CreateUser() {
             </div>
             <div className={styles.field}>
               <label htmlFor="documento">
-                Número de documento <span className={styles.required}>*</span>
+                Número de documento{" "}
+                <span className={styles.required}>*</span>
               </label>
               <input
                 id="documento"
@@ -456,7 +530,7 @@ export default function CreateUser() {
                 value={doc}
                 onChange={handleDocumentoChange}
                 placeholder={documentoPlaceholder}
-                maxLength={tipDoc === "CI" || tipDoc === "DNI" ? 8 : 20}
+                maxLength={tipDoc === "CI" ? 8 : tipDoc === "DNI" ? 10 : 20}
                 disabled={submitting}
                 required
               />
@@ -466,7 +540,8 @@ export default function CreateUser() {
           <div className={styles.row}>
             <div className={styles.field}>
               <label htmlFor="fechaNacimiento">
-                Fecha de nacimiento <span className={styles.required}>*</span>
+                Fecha de nacimiento{" "}
+                <span className={styles.required}>*</span>
               </label>
               <input
                 id="fechaNacimiento"
@@ -565,7 +640,8 @@ export default function CreateUser() {
             </div>
             <div className={styles.field}>
               <label htmlFor="nroPuerta">
-                Número de puerta <span className={styles.required}>*</span>
+                Número de puerta{" "}
+                <span className={styles.required}>*</span>
               </label>
               <input
                 id="nroPuerta"
@@ -583,7 +659,8 @@ export default function CreateUser() {
           <div className={styles.row}>
             <div className={styles.field}>
               <label htmlFor="codPostal">
-                Código postal <span className={styles.required}>*</span>
+                Código postal{" "}
+                <span className={styles.required}>*</span>
               </label>
               <input
                 id="codPostal"
@@ -601,7 +678,8 @@ export default function CreateUser() {
           <div className={styles.row}>
             <div className={styles.field}>
               <label htmlFor="tipoUsuario">
-                Tipo de usuario <span className={styles.required}>*</span>
+                Tipo de usuario{" "}
+                <span className={styles.required}>*</span>
               </label>
               <select
                 id="tipoUsuario"
@@ -614,10 +692,6 @@ export default function CreateUser() {
                 <option value="ERROR">Selecciona un tipo</option>
                 <option value="NO_SOCIO">No socio</option>
                 <option value="SOCIO">Socio</option>
-                <option value="AUXILIAR_ADMINISTRATIVO">
-                  Auxiliar administrativo
-                </option>
-                <option value="ADMIN">Administrador</option>
               </select>
             </div>
           </div>
@@ -696,9 +770,7 @@ export default function CreateUser() {
                     id="participaSubcomision"
                     className={styles.select}
                     value={participaSubcomision}
-                    onChange={(e) =>
-                      setParticipaSubcomision(e.target.value)
-                    }
+                    onChange={(e) => setParticipaSubcomision(e.target.value)}
                     disabled={submitting}
                     required
                   >
