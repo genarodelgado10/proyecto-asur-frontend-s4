@@ -10,7 +10,7 @@ export interface ActividadResponse{
     costo: number,
     tipoPago: string,
     idTipoActividad: number,
-    idEspacio: 1,
-    idUsuario: 1,
+    idEspacio: number,
+    idUsuario: number,
     estado: boolean
 }
