@@ -549,7 +549,6 @@ export default function UsuariosListadoPage() {
                                     Segundo nombre
                                     <input
                                         type="text"
-                                        required
                                         value={segNombre}
                                         onChange={(e) => setSegNombre(e.target.value)}
                                     />
@@ -569,7 +568,6 @@ export default function UsuariosListadoPage() {
                                     Segundo apellido
                                     <input
                                         type="text"
-                                        required
                                         value={segApellido}
                                         onChange={(e) => setSegApellido(e.target.value)}
                                     />
