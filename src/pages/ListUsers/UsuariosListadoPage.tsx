@@ -249,9 +249,7 @@ export default function UsuariosListadoPage() {
 
         const hayVacios =
             !priNombreT ||
-            !segNombreT ||
             !priApellidoT ||
-            !segApellidoT ||
             !fechaT ||
             !idPaisT ||
             !idDepartamentoT ||
@@ -261,7 +259,7 @@ export default function UsuariosListadoPage() {
             !codPostalT;
 
         if (hayVacios) {
-            setEditarError("Todos los campos son obligatorios y no pueden quedar vacíos.");
+            setEditarError("Completa los campos obligatorios.");
             setEditarErrorDetail("");
             return;
         }
