@@ -1,0 +1,278 @@
+.page {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 32px 16px 40px;
+}
+
+.card {
+  background-color: #101010;
+  padding: 3rem 3.5rem;
+  border-radius: 15px;
+  box-shadow: 0 0 25px rgba(0, 0, 0, 0.4);
+  width: 820px;
+  max-width: 96vw;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: left;
+  overflow: hidden;
+}
+
+.logo {
+  width: 140px;
+  height: auto;
+  margin-bottom: 1.5rem;
+}
+
+.title {
+  font-size: 2.4rem;
+  color: #ffffff;
+  margin-bottom: 2.5rem;
+  text-align: center;
+}
+
+.form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 1.5rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.field:last-child:only-child {
+  grid-column: span 2;
+}
+
+.field label {
+  color: #e5e7eb;
+  font-size: 1.15rem;
+}
+
+.required {
+  color: #f97373;
+}
+
+.input,
+.select {
+  width: 100%;
+  padding: 0.8rem 0.9rem;
+  border: none;
+  border-radius: 6px;
+  background-color: #2a2a2a;
+  color: #e5e7eb;
+  font-size: 1.05rem;
+  box-sizing: border-box;
+}
+
+.input::placeholder {
+  color: #9ca3af;
+}
+
+.input:focus,
+.select:focus {
+  outline: 2px solid #3b3e99;
+}
+
+.socioBox {
+  margin-top: 0.5rem;
+  border-radius: 10px;
+  border: 1px solid #3b3e99;
+  background: #15192e;
+  padding: 1.3rem 1.4rem 1.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  grid-column: span 2;
+}
+
+.socioLegend {
+  padding: 0 0.5rem;
+  color: #e5e7eb;
+  font-size: 1.15rem;
+  text-align: center;
+}
+
+.socioBox .row {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.error {
+  margin-top: 0.5rem;
+  color: #f97373;
+  font-size: 0.98rem;
+  text-align: center;
+}
+
+.buttons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  margin-top: 0.5rem;
+}
+
+.btnPrimary,
+.btnSecondary {
+  width: 45%;
+  padding: 1.05rem 1.5rem;
+  border: none;
+  border-radius: 10px;
+  font-size: 1.1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.25s ease, transform 0.15s ease;
+}
+
+.btnPrimary {
+  background-color: #3b3e99;
+  color: #ffffff;
+}
+
+.btnPrimary:hover:not(:disabled) {
+  background-color: #404392;
+  transform: translateY(-1px);
+}
+
+.btnSecondary {
+  background-color: #2a2a2a;
+  color: #ffffff;
+}
+
+.btnSecondary:hover:not(:disabled) {
+  background-color: #3b3e99;
+  transform: translateY(-1px);
+}
+
+.btnPrimary:disabled,
+.btnSecondary:disabled {
+  opacity: 0.6;
+  cursor: default;
+  transform: none;
+}
+
+.requiredNote {
+  margin-top: 0.6rem;
+  font-size: 0.9rem;
+  color: #9ca3af;
+  text-align: right;
+}
+
+.confirmBox {
+  margin-top: 1.8rem;
+  background: #121212;
+  padding: 1.2rem 1.4rem;
+  border-radius: 10px;
+  width: 100%;
+  color: #eaeaea;
+  text-align: center;
+  font-size: 1.05rem;
+  font-weight: 500;
+}
+
+.confirmText {
+  margin-bottom: 1rem;
+}
+
+.confirmActions {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.confirmBtn,
+.cancelBtn {
+  padding: 0.9rem 1.4rem;
+  border-radius: 8px;
+  border: none;
+  background-color: #3b3e99;
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.25s ease, transform 0.15s ease;
+}
+
+.cancelBtn {
+  background-color: #2a2a2a;
+}
+
+.confirmBtn:hover:not(:disabled),
+.cancelBtn:hover:not(:disabled) {
+  background-color: #404392;
+  transform: translateY(-1px);
+}
+
+.cancelBtn:hover:not(:disabled) {
+  background-color: #3b3e99;
+}
+
+.confirmBtn:disabled,
+.cancelBtn:disabled {
+  opacity: 0.6;
+  cursor: default;
+  transform: none;
+}
+
+.passwordField {
+  grid-column: span 2;
+}
+
+.passwordWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.passwordInput {
+  padding-right: 3rem;
+}
+
+.eyeButton {
+  position: absolute;
+  right: 0.7rem;
+  border: none;
+  background: transparent;
+  color: #e5e7eb;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.eyeButton:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+@media (max-width: 768px) {
+  .card {
+    padding: 2.4rem 1.8rem;
+  }
+
+  .row {
+    grid-template-columns: 1fr;
+  }
+
+  .field:last-child:only-child {
+    grid-column: span 1;
+  }
+
+  .socioBox {
+    grid-column: span 1;
+  }
+
+  .passwordField {
+    grid-column: span 1;
+  }
+}

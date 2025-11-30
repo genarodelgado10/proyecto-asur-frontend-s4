@@ -1,0 +1,138 @@
+import { useNavigate } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { obtainUserAuth, logout } from "@/api/authService";
+import styles from "./Navbar.module.css"
+import type { Usuario } from "@/types/UsuarioResponse";
+export default function Navbar(){
+    const [user, setUser] = useState<Usuario | null>(null);
+    const [showLogoutModal, setShowLogoutModal] = useState(false);
+      const navigate = useNavigate();
+      const goTo = (path: string) => {
+        navigate(path);
+        };
+
+          useEffect(() => {
+            const fetchUser = async () => {
+              try {
+                const usuario = await obtainUserAuth();
+                setUser(usuario);
+              } catch {
+                setUser(null);
+              }
+            };
+        
+            fetchUser();
+          }, []);
+
+          const handleCerrar = async () =>{
+                await logout();
+                navigate("/login");
+          }
+          const handleUser = () => {
+            navigate("/user/info")
+          }
+    return (
+        <>
+        <header className={styles.headerNav}>
+                <div className={styles.navContainer}>
+                    <div className={styles.logoNav}>
+                        <img src="/android-chrome-512x512.png"/>
+                    </div>
+
+                    <nav className={styles.navCenter}>
+                        {user?.tipoUsuario == "ADMIN" ? (
+                            <>
+                        <a onClick={(e) => { e.preventDefault(); goTo("/home");}} className={styles.a}>Inicio</a>
+                        <a onClick={(e) => { e.preventDefault(); goTo("/user/list"); }} className={styles.a}>Usuario</a>
+                        <a onClick={(e) => { e.preventDefault(); goTo("/activity"); }} className={styles.a}>Actividad</a>
+                        <a onClick={(e) => { e.preventDefault(); goTo("/spaces/menu"); }} className={styles.a}>Espacios</a>
+                        <a onClick={(e) => { e.preventDefault(); goTo("/profiles"); }} className={styles.a}>Perfiles</a>
+                        <a onClick={(e) => { e.preventDefault(); goTo("/functionalities"); }} className={styles.a}>Funcionalidades</a>
+                        <a onClick={(e) => { e.preventDefault(); goTo("/audit"); }} className={styles.a}>Auditoría</a>
+
+                            </>
+                        ) : (
+                            <></>
+                        )}
+                        {user?.tipoUsuario == "AUXILIAR_ADMINISTRATIVO" ? (
+                            <>
+                        <a onClick={(e) => { e.preventDefault(); goTo("/home");}} className={styles.a}>Inicio</a>
+                        <a onClick={(e) => { e.preventDefault(); goTo("/user/list"); }} className={styles.a}>Usuario</a>
+                        <a onClick={(e) => { e.preventDefault(); goTo("/activity"); }} className={styles.a}>Actividad</a>
+                        <a onClick={(e) => { e.preventDefault(); goTo("/spaces/menu"); }} className={styles.a}>Espacios</a>
+                            </>
+                        ) : (
+                            <></>
+                        )}
+                        {user?.tipoUsuario == "SOCIO" ? (
+                            <>
+                        <a onClick={(e) => { e.preventDefault(); goTo("/home");}} className={styles.a}>Inicio</a>
+                        <a onClick={(e) => { e.preventDefault(); goTo("/activity"); }} className={styles.a}>Actividad</a>
+                        <a onClick={(e) => { e.preventDefault(); goTo("/spaces/menu"); }} className={styles.a}>Espacios</a>
+                            </>
+                        ) : (
+                            <></>
+                        )}
+                        {user?.tipoUsuario == "NO_SOCIO" ? (
+                            <>
+                        <a onClick={(e) => { e.preventDefault(); goTo("/home");}} className={styles.a}>Inicio</a>
+                        <a onClick={(e) => { e.preventDefault(); goTo("/activity"); }} className={styles.a}>Actividad</a>
+                        <a onClick={(e) => { e.preventDefault(); goTo("/spaces/menu"); }} className={styles.a}>Espacios</a>
+                            </>
+                        ) : (
+                            <></>
+                        )}
+
+                        
+                        
+                    </nav>
+
+                    <div className={styles.userNav}>
+                        {user ? (
+                            <>
+                        <span onClick={handleUser} className={styles.username}>{user?.priNombre} {user?.priApellido}</span>
+                        <a onClick={() => setShowLogoutModal(true)} className={styles.cerrar}>Cerrar sesion</a>
+                            </>
+                        ):(
+                            <a href="/login">Iniciar sesion</a>
+                        )}
+                    </div>
+
+                </div>
+        </header>
+        {showLogoutModal && (
+            <div className={styles.modaloverlay}>
+                <div className={styles.modal}>
+                    <h3>Estas seguro de cerrar sesion?</h3>
+
+                    <div className={styles.modalbuttons}>
+                        <button className={styles.cancelar} onClick={() => setShowLogoutModal(false)}>Cancelar</button>
+                        <button className={styles.confirmar} onClick={handleCerrar}>Confirmar</button>
+                    </div>
+                </div>
+            </div>
+        )}
+
+        {/* <header className={styles.header}>
+            <div className={styles.navBar}>
+            <nav className={styles.nav} aria-label="Navegación principal">
+            <img
+              src="/android-chrome-512x512.png"
+              alt="Logo ASUR"
+              className={styles.logo}
+            />
+            <a href="#" onClick={(e) => { e.preventDefault(); goTo("/home"); }}>Inicio</a>
+            <a href="#" onClick={(e) => { e.preventDefault(); goTo("/usuarioslistado"); }}>Usuarios</a>
+            <a href="#" onClick={(e) => { e.preventDefault(); goTo("/profiles"); }}>Perfiles</a>
+            <a href="#" onClick={(e) => { e.preventDefault(); goTo("/funcionalidades"); }}>Funcionalidades</a>
+            <a href="#" onClick={(e) => { e.preventDefault(); goTo("/actividades"); }}>Actividades</a>
+            <a href="#" onClick={(e) => { e.preventDefault(); goTo("/auditoria"); }}>Auditoría</a>
+            <a href="#" onClick={(e) => { e.preventDefault(); goTo("/spaces"); }}>Espacios</a>
+          </nav>
+          
+          </div>
+        </header> */}
+            
+        </>
+    );
+}
