@@ -104,10 +104,7 @@ export default function MenuEspacios() {
                 <h1 className={styles.title}>Gestión de Espacios</h1>
                 <p className={styles.subtitle}>Elegí una opción</p>
 
-                <div className={styles.actions}>
-                    <button onClick={() => navigate("/spaces/list")} className={`${styles.button} ${styles.primary}`}>
-                        Listado de espacios
-                    </button>
+
 
                     {/* Solo Administrador */}
                     {canAdminActions && (
@@ -116,18 +113,31 @@ export default function MenuEspacios() {
                         </button>
                     )}
 
+                    {/* Todos los Usuarios */}
+                    <div className={styles.actions}>
+                        <button
+                            onClick={() => navigate("/spaces/reservations/create")}
+                            className={`${styles.button} ${styles.secondary}`}
+                        >
+                            Reservar espacio
+                        </button>
+
+                        {/* Solo Administrador */}
+
+                        <div className={styles.actions}>
+                            {canAdminActions && (
+                                <button onClick={() => navigate("/spaces/list")} className={`${styles.button} ${styles.secondary}`}>
+                                    Listado de espacios
+                                </button>
+                            )}
+
                     <button onClick={() => navigate("/spaces/reservations")} className={`${styles.button} ${styles.secondary}`}>
                         Listado de reserva de espacios
                     </button>
 
-                    {/* Solo Administrador */}
-                    {canAdminActions && (
-                        <button onClick={() => navigate("/spaces/reservations/report")} className={`${styles.button} ${styles.secondary}`}>
-                            Reporte de reservas / cancelaciones
-                        </button>
-                    )}
                 </div>
             </div>
+        </div>
         </div>
         </>
         

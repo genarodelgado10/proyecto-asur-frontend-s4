@@ -154,7 +154,6 @@ export default function EspaciosListadoPage() {
     const fetchEspacios = async (): Promise<void> => {
         try {
             setError(""); setErrorDetail("");
-
             let estadoParam: string | null = null;
             if (fEstado === "activos") estadoParam = "true";
             else if (fEstado === "inactivos") estadoParam = "false";

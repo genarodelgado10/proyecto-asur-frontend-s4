@@ -9,8 +9,8 @@ import MenuPrincipal from "./pages/MenuPrincipal/MenuPrincipal";
 import CreateSpace from "./pages/CreateSpace/CreateSpace";
 import CreatedSpace from "./pages/CreateSpace/Created";
 import MenuEspacios from "./pages/Spaces/MenuEspacios";
+import ReserveSpace from "./pages/Spaces/ReserveSpace";
 import DatosPropios from "./pages/DatosPropios/DatosPropios.tsx";
-
 import UsuariosListadoPage from "./pages/ListUsers/UsuariosListadoPage";
 import Created from "./pages/CreateUser/Created";
 import TokenValidate from "./pages/passwordRestart/TokenValidate";
@@ -27,6 +27,8 @@ import ProfilesList from "./pages/Profiles/ProfilesList";
 import ProfilesEdit from "./pages/Profiles/ProfilesEdit";
 
 import EspaciosListadoPage from "./pages/Spaces/EspaciosListadoPage";
+import ReservasListadoPage from "./pages/Spaces/ReserveListadoPage";
+
 
 // --- Profiles Access Functionalities ---
 import ProfilesAccessMenu from "./pages/Profiles/Access-Functionalities/ProfilesAccessMenu";
@@ -68,10 +70,22 @@ export default function App() {
         <Route path="/user/info" element={<ProtectedRoute element={<Me/>}/>}/>
 
         {/* espacios (develop) */}
+
         <Route path="/spaces/menu" element={<ProtectedRoute element={<MenuEspacios/>}/> } />
         <Route path="/spaces/create" element={<ProtectedRoute element={<CreateSpace />} roles={["ADMIN", "AUXILIAR_ADMINISTRATIVO"]}/>} />
         <Route path="/spaces/finish" element={<ProtectedRoute element={<CreatedSpace />} roles={["ADMIN", "AUXILIAR_ADMINISTRATIVO"]}/>} />
         <Route  path="/spaces/list"  element={<ProtectedRoute element={<EspaciosListadoPage />}  roles={["ADMIN", "AUXILIAR_ADMINISTRATIVO"]}/>}/>
+
+        {/* Reserva Espacios */}
+        <Route path="/spaces/reservations/create" element={<ReserveSpace />} />
+        <Route path="/spaces/reservations" element={<ProtectedRoute element={<ReservasListadoPage />} roles={["ADMIN", "AUXILIAR_ADMINISTRATIVO", "SOCIO", "NO_SOCIO"]}/>}/>
+
+        {/* registro y errores */}
+        <Route path="/register/finish" element={<Created />} />
+        <Route path="/reset/token" element={<TokenValidate />} />
+        <Route path="/reset/end" element={<NewPassword />} />
+        <Route path="/error/unauthorized" element={<Unauthorized />} />
+        <Route path="/error/expired" element={<Sessionended />} />
 
           {/* registro y errores */}
           <Route path="/register/finish" element={<Created />} />
