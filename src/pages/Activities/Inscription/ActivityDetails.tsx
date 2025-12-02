@@ -1,7 +1,7 @@
 import styles from "@/pages/activities/Inscription/ActivityDetails.module.css"
 import type { ActividadResponse } from "@/types/ActividadResponse";
 import { useEffect, useState } from "react";
-import type { TipoActividad } from "@/types/TipoActividadRsp";
+import type { TipoActividadRsp } from "@/types/TipoActividadRsp";
 import type { EspacioResponse } from "@/types/EspacioResponse";
 const API_BASE = import.meta.env.VITE_API_BASE;
 
@@ -13,7 +13,7 @@ interface ActivityDetailsProps{
 
 export default function ActivityDetails({activity, onFinish}): ActivityDetailsProps {
     
-    const [tipoActividad, setTipoActividad] = useState<TipoActividad>();
+    const [tipoActividad, setTipoActividad] = useState<TipoActividadRsp>();
     const [espacio, setEspacio] = useState<EspacioResponse>();
     
     const fetchGetActivityType = async (id : number) => {

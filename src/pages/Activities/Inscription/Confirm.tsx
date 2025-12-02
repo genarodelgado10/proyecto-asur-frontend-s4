@@ -10,14 +10,13 @@ interface ConfirmProps {
 }
 
 export default function Confirm({ activity, onFinish }: ConfirmProps) {
-  const [idActividad, setIdActividad] = useState<number | null>(null);
+  const [idActividad, setIdActividad] = useState<number | null>();
 
   const fetchGETActivity = async (name: string) => {
     try {
       const res = await fetch(`${API_BASE}/actividades/obtenerID?nombre=${name}`, {
         credentials: "include",
       });
-
       const data = await res.json();
       setIdActividad(data.idActividad);
     } catch (err: unknown) {
