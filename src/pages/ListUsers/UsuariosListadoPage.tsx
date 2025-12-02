@@ -129,6 +129,21 @@ export default function UsuariosListadoPage() {
     };
 
     const doc = (u: Usuario) => u.nroDocumento ?? u.documento ?? "";
+    const tipoDeUsuario = (user : Usuario) => {
+                if(user){
+                    if(user.tipoUsuario == "SOCIO"){
+                        return "Socio";
+                    } else if(user.tipoUsuario == "ADMIN"){
+                        return "Administrador";
+                    } else if(user.tipoUsuario == "NO_SOCIO"){
+                        return "No Socio";
+                    } else if(user.tipoUsuario == "AUXILIAR_ADMINISTRATIVO"){
+                        return "Auxiliar Administrativo";
+                    }
+                }else{
+                    return "NONE";
+                }
+              }
 
     const filtrarUsuarios = () => {
         return usuarios.filter((u) => {
@@ -423,9 +438,9 @@ export default function UsuariosListadoPage() {
                                     <th>Segundo apellido</th>
                                     <th>Documento</th>
                                     <th>Correo</th>
-                                    <th>Tipo</th>
-                                    <th style={{ paddingLeft: "25px" }}>Acciones</th>
-                                    <th style={{ paddingLeft: "25px" }}>Estado</th>
+                                    <th className={styles.tipo}>Tipo</th>
+                                    <th className={styles.acciones} style={{ paddingLeft: "25px" }}>Acciones</th>
+                                    <th className={styles.estado} style={{ paddingLeft: "25px" }}>Estado</th>
                                 </tr>
                                 </thead>
                                 <tbody>
@@ -441,7 +456,7 @@ export default function UsuariosListadoPage() {
                                             <td>{u.segApellido ?? ""}</td>
                                             <td>{doc(u)}</td>
                                             <td>{u.correo}</td>
-                                            <td>{u.tipoUsuario}</td>
+                                            <td>{tipoDeUsuario(u)}</td>
                                             <td
                                                 className={styles.actions}
                                                 style={{ paddingLeft: "18px" }}
@@ -583,11 +598,10 @@ export default function UsuariosListadoPage() {
                                             );
                                         }}
                                     >
-                                        <option value="SOCIO">SOCIO</option>
-                                        <option value="NO_SOCIO">NO_SOCIO</option>
-                                        <option value="ADMIN">ADMIN</option>
+                                        <option value="SOCIO">Socio</option>
+                                        <option value="NO_SOCIO">No socio</option>
                                         <option value="AUXILIAR_ADMINISTRATIVO">
-                                            AUXILIAR_ADMINISTRATIVO
+                                            Auxiliar Administrativo
                                         </option>
                                     </select>
                                 </label>

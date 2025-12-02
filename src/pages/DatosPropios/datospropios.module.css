@@ -65,7 +65,8 @@
     padding: 12px 14px;
     border: 1px solid #333;
     border-radius: 12px;
-    background: #fff;
+    background-color: #2f2f2f;
+
     font-size: 15px;
     transition: 0.25s ease;
 }
@@ -172,7 +173,7 @@
 }
 
 .modal input {
-    background: #fff;
+    background-color: #2f2f2f;
     border: none;
     border-radius: 10px;
     padding: 10px 12px;
@@ -222,10 +223,9 @@
     padding: 12px 14px;
     border: 1px solid #333;
     border-radius: 12px;
-    background: #fff;
+    background-color: #2f2f2f;
     font-size: 15px;
     transition: 0.25s ease;
-    color: #111;
     appearance: none;
     box-sizing: border-box;
     background-image: url("data:image/svg+xml;utf8,<svg fill='black' height='24' viewBox='0 0 24 24' width='24' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/></svg>");
