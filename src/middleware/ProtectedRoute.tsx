@@ -2,6 +2,7 @@ import {useEffect, useState} from "react";
 import type {ReactElement} from "react";
 import {Navigate} from "react-router-dom";
 import {isUserAuth, obtainUserAuth} from "@/api/authService";
+import styles from "./ProtectedRoute.module.css"
 
 interface ProtectedRouteProps {
     element: ReactElement;
@@ -36,7 +37,10 @@ export default function ProtectedRoute({ element, roles}: ProtectedRouteProps) {
     }, []);
 
     if(authorized === null){
-        return <div>Cargando...</div>;
+        return <div className={styles.div}>
+            <img src="/android-chrome-512x512.png" className={styles.logo}/>
+            <p className={styles.text}>Cargando...</p>
+            </div>;
     }
       if (!authorized) {
     return <Navigate to="/login" replace />;
