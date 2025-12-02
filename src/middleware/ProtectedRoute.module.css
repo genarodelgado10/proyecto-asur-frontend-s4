@@ -2,24 +2,21 @@
 .logo {
   width: 140px;
   height: 140px;
-
-    filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.4));
-  animation: spin 2s linear infinite;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.4));
+    animation: pulseDark 1.6s ease-in-out infinite;
 }
 
-.text {
-  margin-top: 20px;
-  font-size: 1.2rem;
-  animation: fade 1.5s ease-in-out infinite alternate;
-}
-
-@keyframes spin {
-  0% { transform: rotate(0deg) scale(1); }
-  100% { transform: rotate(360deg) scale(1); }
-}
-
-
-@keyframes fade {
-  from { opacity: .4; }
-  to { opacity: 1; }
+@keyframes pulseDark {
+  0% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+  50% {
+    transform: scale(0.9);
+    filter: brightness(0.5);
+  }
+  100% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
 }
