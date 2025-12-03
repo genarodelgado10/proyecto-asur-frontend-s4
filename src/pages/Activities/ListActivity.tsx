@@ -18,7 +18,7 @@ type Actividad = {
     inscripcion: boolean;
     costo: number;
     fechaInscripcion: string;
-    formaPago: string;
+    tipoPago: string;
     observaciones: string;
     estado: boolean;
     idTipoActividad: number; 
@@ -156,7 +156,7 @@ export default function ActividadesListadoPage() {
         setFormInscripcion(act.inscripcion);
         setFormFechaApertura(act.fechaInscripcion ? act.fechaInscripcion.substring(0, 10) : "");
         setFormCosto(act.costo);
-        setFormTipoPago(act.formaPago);
+        setFormTipoPago(act.tipoPago);
         setFormObservaciones(act.observaciones);
         setFormIdTipo(act.idTipoActividad);
         setFormIdEspacio(act.idEspacio);
@@ -448,7 +448,7 @@ export default function ActividadesListadoPage() {
                                 <div className={styles.detailItem}>
                                     <span className={styles.detailLabel}>Tipo de Actividad</span>
                                     <div className={styles.detailValueContainer}>
-                                        {getNombreTipo(actividadSeleccionada.tipoActividad)}
+                                        {getNombreTipo(actividadSeleccionada.idTipoActividad)}
                                     </div>
                                 </div>
 
@@ -469,7 +469,7 @@ export default function ActividadesListadoPage() {
                                 <div className={styles.detailItem}>
                                     <span className={styles.detailLabel}>Forma de Pago</span>
                                     <div className={styles.detailValueContainer}>
-                                        {actividadSeleccionada.formaPago}
+                                        {actividadSeleccionada.tipoPago}
                                     </div>
                                 </div>
 
@@ -492,14 +492,14 @@ export default function ActividadesListadoPage() {
                                 <div className={styles.detailItem}>
                                     <span className={styles.detailLabel}>Fecha</span>
                                     <div className={styles.detailValueContainer}>
-                                        {actividadSeleccionada.fechaActividad}
+                                        {actividadSeleccionada.fecha}
                                     </div>
                                 </div>
 
                                 <div className={styles.detailItem}>
                                     <span className={styles.detailLabel}>Hora</span>
                                     <div className={styles.detailValueContainer}>
-                                        {actividadSeleccionada.horaActividad}
+                                        {actividadSeleccionada.hora}
                                     </div>
                                 </div>
                                 
