@@ -11,7 +11,6 @@ export default function InscriptionListADM(){
     const [page, setPage] = useState(1);
     const [usuariosMap, setUsuariosMap] = useState<Record<number, Usuario>>({});
     const [activitiesMap, setActivitiesMap] = useState<Record<number, ActividadResponse>>({});
-    const [usuarioMap, setUsuarioMap] = useState<Record<number, Usuario>>({});
     const [tiposMap, setTiposMap] = useState<Record<number, TipoActividadRsp>>({});
     const BASE_URL = import.meta.env.VITE_API_BASE;
 
@@ -23,6 +22,11 @@ export default function InscriptionListADM(){
         const res = await fetch(`${BASE_URL}/inscripcion/listar/filtro`, {credentials: "include"});
         const data = await res.json();
         setInscriptions(data);
+    }
+    const fetchGETUser = async (id : number) => {
+        const res = await fetch(`${BASE_URL}/usuarios/obtener/${id}`, {credentials: "include"});
+        const data = await res.json();
+        setUsuariosMap(prev => ({...prev, [id]: data}));
     }
     const fetchGETActivity = async (id : number) => {
         const res = await fetch(`${BASE_URL}/actividades/obtener/${id}`, {credentials: "include"})
@@ -43,17 +47,23 @@ export default function InscriptionListADM(){
             fetchGETInscriptions();
         }, []);
 
-        inscriptions.forEach(i => {
-            if(i.idActividad && !activitiesMap[a.idActividad]){
-                fetchGETActivity()
+        
+  useEffect(()=>{
+            inscriptions?.forEach(i => {
+            if(i.idActividad && !activitiesMap[i.idActividad]){
+                fetchGETActivity(i.idActividad);
             }
-            activitiesMap.forEach(a =>{
+            if(i.idUsuario && !usuariosMap[i.idUsuario]){
+                fetchGETUser(i.idUsuario);
+            }
+            Object.values(activitiesMap).forEach(a =>{
                 if (a.idTipoActividad && !tiposMap[a.idTipoActividad]) {
                 fetchGetActivityType(a.idTipoActividad);
             }
             })
             
-  });
+        });
+        }, [inscriptions, activitiesMap, usuariosMap, tiposMap]);
 
 
 
@@ -78,11 +88,11 @@ export default function InscriptionListADM(){
                         {inscripcionesPaginadas.map(inscription =>(
                             <>
                             <tr className={styles.tr}>
-                                <td className={styles.td}>{inscription.nombre}</td>
-                                <td className={styles.td}>{tiposMap[inscription.idTipoActividad]?.tipo_act_nombre ?? "Cargando..."}</td>
-                                <td className={styles.td}>{inscription.usuario}</td>
-                                <td className={styles.td}>{inscription.hora}</td>
-                                <td className={styles.td}>{inscription.duracion}</td>
+                                <td className={styles.td}>{activitiesMap[inscription.idActividad]?.nombre ?? "Cargando..."}</td>
+                                <td className={styles.td}>{tiposMap[activitiesMap[inscription.idActividad]?.idTipoActividad]?.tipo_act_nombre ?? "Cargando..."}</td>
+                                <td className={styles.td}>{usuariosMap[inscription.idUsuario]?.correo ?? "Cargando..."}</td>
+                                <td className={styles.td}>{inscription.fechaInscripcion}</td>
+                                <td className={styles.td}>{inscription.insCancelada ? ("Si"):("No")}</td>
                             </tr>
                             </>
                         ))}
@@ -94,6 +104,14 @@ export default function InscriptionListADM(){
             ) : (
                 <p>Cargando actividades...</p>
             )}
+            <div className={styles.page}>
+                    <p>Pagina {page} de {paginasTotales}</p>
+                    <div className={styles.buttonContainer}>
+                        <button onClick={() => setPage(p => Math.max(p - 1, 1))} disabled={page === 1}  className={styles.pageBtn}>Pagina anterior</button>
+                        <button onClick={() => setPage(p => Math.min(p + 1, paginasTotales))} disabled={page === paginasTotales || paginasTotales === 0} className={styles.pageBtn}>Siguiente pagina</button>
+                    </div>
+                    
+                    </div>
         </div>
         </>
     );
