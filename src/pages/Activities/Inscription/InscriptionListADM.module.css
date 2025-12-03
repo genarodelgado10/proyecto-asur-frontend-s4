@@ -1,0 +1,11 @@
+.div{
+  width: 1200px;
+  min-height: calc(100vh - 100px); /* si querés dejar un margen superior */
+  margin-top: 50px;                /* o el valor que quieras */
+  background-color: #181818;
+  border-radius: 15px;
+  filter: drop-shadow(0 0px 5px rgba(0,0,0,0.3));
+  height: 700px;
+  display: flex;
+  flex-direction: column;
+}
