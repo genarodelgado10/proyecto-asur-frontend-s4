@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import Navbar from '@/components/Navbar';
 import styles from "./ListActivity.module.css"; 
+import type { Usuario } from "@/types/UsuarioResponse";
+import { obtainUserAuth } from "@/api/authService";
 
 const BASE_URL = import.meta.env.VITE_API_BASE;
 const API_ACT = `${BASE_URL}/actividades`;
@@ -26,7 +28,7 @@ type Actividad = {
     idUsuario: number;
 };
 
-type TipoActividad = { id: number; nombre: string }; 
+type TipoActividad = { id: number; tipo_act_nombre: string }; 
 type Espacio = { id: number; nombre: string };
 
 export default function ActividadesListadoPage() {
@@ -36,6 +38,13 @@ export default function ActividadesListadoPage() {
 
     const [error, setError] = useState("");
     const [errorDetail, setErrorDetail] = useState("");
+
+    //Filtrado
+    const [nombreFilter, setNombreFilter] = useState("");
+    const [costoFilter, setCostoFilter] = useState("");
+    const [estadoFilter, setEstadoFilter] = useState("");
+    const [tipoActividadFilter, setTipoActividadFilter] = useState("");
+    const [inscripcionFilter, setInscripcionFilter] = useState("");
     
     // Paginación
     const [pagina, setPagina] = useState(1);
@@ -54,6 +63,7 @@ export default function ActividadesListadoPage() {
 
 
     const [formDescripcion, setFormDescripcion] = useState("");
+    const [user, setUser] = useState<Usuario | null>(null);
     const [formObjetivo, setFormObjetivo] = useState("");
     const [formFechaAct, setFormFechaAct] = useState("");
     const [formHoraAct, setFormHoraAct] = useState("");
@@ -64,7 +74,14 @@ export default function ActividadesListadoPage() {
     const [formTipoPago, setFormTipoPago] = useState("");
     const [formObservaciones, setFormObservaciones] = useState("");
     const [formIdTipo, setFormIdTipo] = useState(tipos[0]?.id ?? "");
-    const [formIdEspacio, setFormIdEspacio] = useState(tipos[0]?.id ?? "");
+    const [formIdEspacio, setFormIdEspacio] = useState(espacios[0]?.id ?? "");
+
+    const commonOpts: RequestInit = {
+  credentials: "include",
+  headers: {
+    "Content-Type": "application/json",
+  },
+};
 
 
     const fetchCatalogos = async () => {
@@ -89,7 +106,7 @@ export default function ActividadesListadoPage() {
 
     const fetchActividades = async () => {
         try {
-            const res = await fetch(`${API_ACT}/listar/filtro`, { credentials: "include" });
+            const res = await fetch(`${API_ACT}/listar/filtro?nomActividad=${nombreFilter}&costo=${costoFilter}&idTipoActividad=${tipoActividadFilter}&estado=${estadoFilter}&inscripcion=${inscripcionFilter}`, { credentials: "include" });
 
         if (!res.ok) throw new Error(await res.text());
 
@@ -108,11 +125,22 @@ export default function ActividadesListadoPage() {
             setErrorDetail(typeof e?.message === "string" ? e.message : "");
         }
     };
-
+    
+    useEffect(() => {
+        const fetchUser = async () => {
+              try {
+                const usuario = await obtainUserAuth();
+                setUser(usuario);
+              } catch {
+                setUser(null);
+              }
+            };
+        
+            fetchUser();},[])
     useEffect(() => {  fetchCatalogos();}, []);
-    useEffect(() => { fetchActividades();}, [pagina]);
+    useEffect(() => { fetchActividades();}, [pagina, nombreFilter,costoFilter,tipoActividadFilter,estadoFilter,inscripcionFilter]);
 
-    const getNombreTipo = (id: number) => tipos.find(t => t.id === id)?.nombre || `ID: ${id}`;
+    const getNombreTipo = (id: number) => tipos.find(t => t.id === id)?.tipo_act_nombre || `ID: ${id}`;
     const getNombreEspacio = (id: number) => espacios.find(e => e.id === id)?.nombre || `ID: ${id}`;
 
     const totalPaginas = Math.max(1, Math.ceil(actividades.length / pageSize));
@@ -164,6 +192,35 @@ export default function ActividadesListadoPage() {
         setMostrarModalEditar(true);
     };
 
+const handleReporte = async () => {
+    const res = await fetch(
+        `${BASE_URL}/reportes/actividad/xlsx?nomActividad=${nombreFilter}&costo=${costoFilter}&idTipoActividad=${tipoActividadFilter}&estado=${estadoFilter}&inscripcion=${inscripcionFilter}`,
+        {
+            ...commonOpts,
+            method: "GET",
+        }
+    );
+
+    if (!res.ok) {
+        console.error("Error al generar reporte");
+        return;
+    }
+
+    const blob = await res.blob();
+
+    const url = window.URL.createObjectURL(blob);
+
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "reporte_actividades.xlsx";
+    document.body.appendChild(a);
+
+    a.click();
+
+    a.remove();
+    URL.revokeObjectURL(url);
+};
+
     const handleGuardarCambios = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!actividadSeleccionada) return;
@@ -206,6 +263,9 @@ export default function ActividadesListadoPage() {
         setEditarError(e.message || "No se pudo guardar la actividad.");
     }
 };
+    const tienePermiso = () => {
+        return user?.tipoUsuario === "ADMIN" || user?.tipoUsuario === "AUXILIAR_ADMINISTRATIVO";
+    }
 
     const cerrarModal = () => {
         setMostrarModalEditar(false);
@@ -218,7 +278,63 @@ export default function ActividadesListadoPage() {
             <div className={styles.body}>
                 <div className={styles.card}>
                     <h1 className={styles.title}>Gestión de Actividades</h1>
+                    <div className={styles.filter}>
+                        <div className={styles.filterItem}>
+                            <p className={styles.p}>Nombre</p>
+                            <input value={nombreFilter} type="text" className={styles.input} onChange={(e) => setNombreFilter(e.target.value)}></input>
+                        </div>
+                        <div className={styles.filterItem}>
+                            <p className={styles.p}>Costo</p>
+                            <input value={costoFilter} type="number" className={styles.input} onChange={(e) => setCostoFilter(e.target.value)}></input>
+                        </div>
+                        <div className={styles.filterItem}>
+                            <p className={styles.p}>Estado</p>
+                            <select className={`${styles.select} ${styles.selectFilter}`}
+                                        onChange={(e) => {
+                            const value = e.target.value;
+                            setEstadoFilter(value === "" ? "" : value === "true");
+                            }}>
+                                <option value="" className={styles.option}>Seleccione una opcion</option>
+                                <option value="true" className={styles.option}>Activa</option>
+                                <option value="false" className={styles.option}>Inactiva</option>
+                            </select>
+                        </div>
+                        <div className={styles.filterItem}>
+                            <p className={styles.p}>Tipo de actividad</p>
+                            <select className={`${styles.select} ${styles.selectFilter}`}
+                                    value={tipoActividadFilter}
+                                        onChange={(e) => {
+                                            setTipoActividadFilter(e.target.value as any);
+                                            setPagina(1);
+                                        }}>
+                                <option value="" className={styles.option}>Seleccione una opcion</option>
+                                {tipos ? (
+                                    <>
+                                    {tipos.map((tipo) => (
+                                        <option value={tipo.id} className={styles.option}>{tipo.tipo_act_nombre}</option>
+                                    ))}
+                                    </>
+                                ):(
+                                    <>
+                                    </>
+                                )}
 
+                            </select>
+                        </div>
+                        <div className={styles.filterItem}>
+                            <p className={styles.p}>Requiere inscripcion</p>
+                            <select className={`${styles.select} ${styles.selectFilter}`} onChange={(e) => {
+                            const value = e.target.value;
+                            setInscripcionFilter(value === "" ? "" : value === "true");
+                            }}>
+                                <option value="" className={styles.option}>Seleccione una opcion</option>
+                                <option value="true" className={styles.option}>Si</option>
+                                <option value="false" className={styles.option}>No</option>
+
+                            </select>
+                        </div>   
+
+                    </div>
                     {error && (
                         <div className={styles.errorBar}>
                             <div>
@@ -266,13 +382,13 @@ export default function ActividadesListadoPage() {
                                                 </button>
                                             </td>
 
-                                            <td className={styles.actions}>
+                                            <td className={`${styles.actions} ${!tienePermiso() ? styles.blocked : ''}`}>
                                                 <button className={styles.btnPrimary} onClick={() => abrirModalEdicion(act)}>
                                                     Editar
                                                 </button>
                                             </td>
                                             
-                                            <td className={styles.actions}>
+                                            <td className={`${styles.actions} ${!tienePermiso() ? styles.blocked : ''}`}>
                                                 <label className={styles.switch}>
                                                     <input
                                                         type="checkbox"
@@ -291,6 +407,19 @@ export default function ActividadesListadoPage() {
                                 </tbody>
                             </table>
                             </div>
+                            {tienePermiso() ? (
+                                <>
+                                <div className={`${styles.reporte}`}>
+                            <button onClick={handleReporte} className={styles.reportBtn}>
+                                Descargar reporte
+                                <img src="/download.svg"/>    
+                            </button>    
+                        </div> 
+                                </>
+                            ):(
+                                <></>
+                            )}
+                            
 
                             {/* PAGINACIÓN */}
                             <div className={styles.pagination}>
@@ -334,7 +463,7 @@ export default function ActividadesListadoPage() {
                                     <label className={styles.formFieldFlex1}>
                                         Tipo Actividad
                                         <select value={formIdTipo} onChange={e => setFormIdTipo(Number(e.target.value))}>
-                                            {tipos.map(t => <option key={t.id} value={t.id}>{t.nombre}</option>)}
+                                            {tipos.map(t => <option key={t.id} value={t.id}>{t.tipo_act_nombre}</option>)}
                                         </select>
                                     </label>
                                     <label className={styles.formFieldFlex1}>

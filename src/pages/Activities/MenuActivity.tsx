@@ -57,13 +57,7 @@ export default function MenuActivity() {
                 >
                   Crear actividad
                 </button>
-
-                <button
-                  className={styles.buttonSecondary}
-                  onClick={() => navigate("/activity/modify")}
-                >
-                  Modificar actividad
-                </button>
+                
 
                 <button
                   className={styles.buttonSecondary}
@@ -72,19 +66,12 @@ export default function MenuActivity() {
                   Ver inscripciones
                 </button>
 
-                <button
-                  className={styles.buttonSecondary}
-                  onClick={() => navigate("/activity/reports")}
-                >
-                  Generar reportes
-                </button>
               </>
             )}
 
             <button
               className={styles.buttonSecondary}
-              onClick={() => navigate("/activity/list")}
-            >
+              onClick={() => navigate("/activity/list")}>
               Listar actividad
             </button>
 
