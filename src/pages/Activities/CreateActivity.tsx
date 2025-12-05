@@ -324,7 +324,7 @@ const CreateActivity = () => {
             <option value="">Selecciona una opción</option>
             {tiposActividad.map((tipo) => (
               <option key={tipo.id} value={tipo.id}>
-                {tipo.nombre}
+                {tipo.tipo_act_nombre}
               </option>
             ))}
           </select>
