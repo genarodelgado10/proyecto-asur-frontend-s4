@@ -7,6 +7,7 @@ import {
     mapApiToEspacio,
     ESPACIOS_API,
 } from "./espaciosShared";
+import Navbar from "@/components/Navbar";
 
 const API_BASE = "http://localhost:8080";
 
@@ -177,6 +178,8 @@ export default function ReserveSpace() {
     };
 
     return (
+        <>
+        <Navbar/>
         <div className={styles.createSpace}>
             <img
                 src="/android-chrome-512x512.png"
@@ -384,5 +387,6 @@ export default function ReserveSpace() {
                 </div>
             )}
         </div>
+        </>
     );
 }

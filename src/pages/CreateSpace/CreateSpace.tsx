@@ -1,6 +1,7 @@
 import { useState} from "react";
 import styles from "./CreateSpace.module.css";
 import { useNavigate } from "react-router-dom";
+import Navbar from "@/components/Navbar";
 const API_BASE = import.meta.env.VITE_API_BASE;
 
 
@@ -88,6 +89,8 @@ export default function CreateSpace() {
     };
 
     return (
+        <>
+        <Navbar/>
         <div className={styles.createSpace}>
             <img src="/android-chrome-512x512.png" className={styles.logo} />
             <h1 className={styles.h1}>Ingresar un espacio</h1>
@@ -166,5 +169,7 @@ export default function CreateSpace() {
                 </div>
             </form>
         </div>
+        </>
+        
     );
 }

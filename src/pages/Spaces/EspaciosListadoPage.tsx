@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import styles from "./EspaciosListadoPage.module.css";
 import { obtainUserAuth } from "@/api/authService";
 import { useNavigate } from "react-router-dom";
+import Navbar from "@/components/Navbar";
 
 /* Tipos */
 type FiltroEstado = "todos" | "activos" | "inactivos";
@@ -252,6 +253,8 @@ export default function EspaciosListadoPage() {
     const cancelarBaja = () => setConfirmBaja(null);
 
     return (
+        <>
+        <Navbar/>
         <div className={styles.card}>
             <div className={styles.titleWrap}>
                 <button
@@ -510,5 +513,7 @@ export default function EspaciosListadoPage() {
                 </div>
             )}
         </div>
+        </>
+        
     );
 }
