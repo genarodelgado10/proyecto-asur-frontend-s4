@@ -77,11 +77,10 @@
 }
 .reporte{
     display: flex;
+    position: absolute;
+    top: 525px;
     justify-content: right;
     width: 100%;
-}
-.input{
-  width: 200px;
 }
 .reportBtn{
     display: flex;
@@ -128,6 +127,8 @@
     background: #222;
     border: 1px solid #333;
     height: 28px;
+    width: 200px;
+
 }
 .selectFilter{
     margin-bottom: 15px;
