@@ -9,26 +9,133 @@
 .pagina{
   display: flex;
   justify-content: center;
-  gap: 25px;
+  gap: 10px;
+  margin-top: 39px;
 }
 .usuarios, .info, .actividades, .espacios{
   border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid transparent;
   width: 700px;
-  height: 350px;
+  height: 400px;
+  transition: 0.2s ease;
   box-shadow: 0 0 25px rgba(0, 0, 0, 0.5);
   background-color: #101010;
+}
+.usuarios:hover, .info:hover, .actividades:hover, .espacios:hover{
+  border-color: white;
 }
 .avisos{
   border-radius: 16px;
   width: 600px;
-  height: 720px;
-    box-shadow: 0 0 25px rgba(0, 0, 0, 0.5);
+  height: 700px;
+  box-shadow: 0 0 25px rgba(0, 0, 0, 0.5);
   background-color: #101010;
 }
 .h2{
-  padding-top: 10px;
+  user-select: none;
 }
-.data{
+.izq, .der {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.datos{
+  padding-top: 20px;
+  display: flex;
+  justify-content: center;
+  gap: 25px;
   margin: 10px;
+  flex: 1;
   text-align: left;
+}
+.buttons{
+  display: flex;
+  justify-content: center;
+  align-items: end;
+  margin-top: auto;
+  margin-bottom: 10px;
+  gap: 10px;
+}
+.btn{
+  border-radius: 5px;
+  align-items: end;
+  background-color: #2a2a2a;
+  transition: 0.2s ease;
+  width: 300px;
+  height: 40px;
+}
+.btn:hover{
+  background-color: #1f1f1f;
+  border-color: white;
+}
+.dato{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: 5px;
+  background-color: #2a2a2a;
+  width: 275px;
+  margin-bottom: 10px;
+  transition: 0.2s ease;
+  padding: 10px;
+  height: 20px;
+  user-select: none;
+}
+.dato:hover{
+  background-color: #1f1f1f;
+}
+.numero{
+  font-weight: 600;
+}
+.activos{
+  background-color: #5CE68A;
+  color: #111111;
+}
+.activos:hover{
+  background-color: #419456;
+}
+.inactivos{
+  background-color: #FF5C5C;
+  color: #111111;
+}
+.inactivos:hover{
+  background-color: #883939;
+
+}
+.texto{
+  font-weight: 500;
+  user-select: none;
+}
+.noSocios{
+  background-color: #A892FF;
+  color: #111111;
+}
+.noSocios:hover{
+  background-color: #6751a8;
+}
+.socios{
+  background-color: #FFC94D;
+  color: #111111;
+}
+.socios:hover{
+  background-color: #a38131;
+
+}
+.administrativos{
+  background-color: #0099ff;
+  color: #111111;
+}
+.administrativos:hover{
+  background-color: #337bac;
+
+}
+.registrados{
+  background-color: #B0B0B0;
+  color: #111111;
+}
+.registrados:hover{
+  background-color: #686868;
+
 }
