@@ -15,7 +15,6 @@ export default function CreateInscription() {
     const [canGoToStep2, setCanGoToStep2] = useState(false);
     const [canGoToStep3, setCanGoToStep3] = useState(false);
     const [actividad, setActividad] = useState<ActividadResponse>();
-    const [tipoActividad, setTipoActividad] = useState();
     const [nombre, setNombre] = useState("");
     const navigate = useNavigate();
     const handleTabClick = (tabId: number) => {

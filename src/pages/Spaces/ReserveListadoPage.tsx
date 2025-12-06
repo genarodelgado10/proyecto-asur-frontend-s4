@@ -10,6 +10,7 @@ import {
     mapApiToEspacio,
     type Espacio,
 } from "./espaciosShared";
+import Navbar from "@/components/Navbar";
 
 const API_BASE = "http://localhost:8080";
 const RESERVAS_API = `${API_BASE}/reservaespacios`;
@@ -534,6 +535,8 @@ export default function ReservasListadoPage() {
     }
 
     return (
+        <>
+        <Navbar/>
         <div className={styles.card}>
             {/* Título y Boton Volver */}
             <div className={styles.titleWrap}>
@@ -949,5 +952,6 @@ export default function ReservasListadoPage() {
                 </div>
             )}
         </div>
+        </>
     );
 }
