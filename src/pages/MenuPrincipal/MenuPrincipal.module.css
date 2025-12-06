@@ -151,3 +151,8 @@
   color: #ededed;
   margin-bottom: 26px;
 }
+
+.socialBtnFb:hover,
+.socialBtnIg:hover {
+  color: #ffffff;
+}
