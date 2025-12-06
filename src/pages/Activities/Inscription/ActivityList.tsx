@@ -85,10 +85,10 @@ const fetchGetSpace = async (id: number) => {
                                 <td className={styles.td}>{activity.nombre}</td>
                                 <td className={styles.td}>{activity.fecha}</td>
                                 <td className={styles.td}>{activity.hora}</td>
-                                <td className={styles.td}>{activity.duracion}</td>
+                                <td className={styles.td}>{activity.duracion} Horas</td>
                                 <td className={styles.td}>{espaciosMap[activity.idEspacio]?.nombre ?? "Cargando..."}</td>
                                 <td className={styles.td}>{tiposMap[activity.idTipoActividad]?.tipo_act_nombre ?? "Cargando..."}</td>
-                                <td className={styles.td}>{activity.costo}</td>
+                                <td className={styles.td}>${activity.costo}</td>
                                 <td className={styles.td}>
                                     <button onClick={() => {onSelect(activity)}} className={styles.selectBtn}>Seleccionar</button>
                                 </td>
