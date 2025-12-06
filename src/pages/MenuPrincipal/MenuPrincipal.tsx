@@ -89,7 +89,7 @@ export default function MenuPrincipal() {
                   
                 </div>
                 <div className={styles.buttons}>
-                  <button onClick={() => {navigate("/user/list")}} className={styles.btn}>Listado</button>
+                  <button onClick={() => {navigate("/user/list")}} className={styles.btn}>Listado de usuarios</button>
                   <button onClick={() => {navigate("/register")}} className={styles.btn}>Crear usuario</button>
                 </div>
                 
@@ -149,8 +149,8 @@ export default function MenuPrincipal() {
                   </div>
                 </div>
                 <div className={styles.buttons}>
-                  <button onClick={() => {navigate("/spaces/list")}} className={styles.btn}>Listado</button>
-                  <button onClick={() => {navigate("/spaces/reservations")}} className={styles.btn}>Crear Espacio</button>
+                  <button onClick={() => {navigate("/spaces/list")}} className={styles.btn}>Listado de espacios</button>
+                  <button onClick={() => {navigate("/spaces/reservations")}} className={styles.btn}>Listado de reservas</button>
                 </div>
               </div>
             </div>

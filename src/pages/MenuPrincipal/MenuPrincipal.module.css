@@ -75,6 +75,10 @@
   justify-content: space-between;
   border-radius: 5px;
   background-color: #2a2a2a;
+  word-wrap: break-word;
+      overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
   width: 275px;
   margin-bottom: 10px;
   transition: 0.2s ease;
@@ -136,7 +140,7 @@
 }
 .registrados:hover{
   background-color: #686868;
-
+}
 
 
 .hero {
@@ -286,5 +290,4 @@
 .socialBtnFb:hover,
 .socialBtnIg:hover {
   color: #ffffff;
-}
 }
