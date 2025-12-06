@@ -4,6 +4,7 @@ import styles from "./UsuariosListadoPage.module.css";
 
 const BASE_URL = import.meta.env.VITE_API_BASE;
 const API = `${BASE_URL}/usuarios`;
+const REGEX_LETRAS = /^[A-Za-zÁÉÍÓÚáéíóúÑñ ]+$/;
 
 type TipoUsuario = "SOCIO" | "NO_SOCIO" | "ADMIN" | "AUXILIAR_ADMINISTRATIVO";
 
@@ -25,6 +26,14 @@ type Usuario = {
     codPostal?: string | null;
     nroDocumento?: string | null;
     documento?: string | null;
+};
+
+type SocioResponse = {
+    id: number;
+    categoria: string;
+    dificultadAuditiva: boolean;
+    lenguaSenas: boolean;
+    idSubcomision: number | null;
 };
 
 export default function UsuariosListadoPage() {
@@ -58,6 +67,14 @@ export default function UsuariosListadoPage() {
     const [nroPuerta, setNroPuerta] = useState("");
     const [codPostal, setCodPostal] = useState("");
 
+    const [categoriaSocio, setCategoriaSocio] = useState("");
+    const [dificultadAuditiva, setDificultadAuditiva] = useState("");
+    const [lenguaSenas, setLenguaSenas] = useState("");
+    const [participaSubcomision, setParticipaSubcomision] = useState("");
+    const [nombreSubcomision, setNombreSubcomision] = useState("");
+    const [tieneSocioPrevio, setTieneSocioPrevio] = useState(false);
+    const [socioId, setSocioId] = useState<number | null>(null);
+
     const [editarError, setEditarError] = useState("");
     const [editarErrorDetail, setEditarErrorDetail] = useState("");
 
@@ -66,6 +83,8 @@ export default function UsuariosListadoPage() {
     const [ciudades, setCiudades] = useState<any[]>([]);
 
     const [correoActual, setCorreoActual] = useState<string | null>(null);
+
+    const esSocioSeleccionado = tipoUsuario === "SOCIO";
 
     const fetchUsuarios = async () => {
         try {
@@ -129,21 +148,21 @@ export default function UsuariosListadoPage() {
     };
 
     const doc = (u: Usuario) => u.nroDocumento ?? u.documento ?? "";
-    const tipoDeUsuario = (user : Usuario) => {
-                if(user){
-                    if(user.tipoUsuario == "SOCIO"){
-                        return "Socio";
-                    } else if(user.tipoUsuario == "ADMIN"){
-                        return "Administrador";
-                    } else if(user.tipoUsuario == "NO_SOCIO"){
-                        return "No Socio";
-                    } else if(user.tipoUsuario == "AUXILIAR_ADMINISTRATIVO"){
-                        return "Auxiliar Administrativo";
-                    }
-                }else{
-                    return "NONE";
-                }
-              }
+    const tipoDeUsuario = (user: Usuario) => {
+        if (user) {
+            if (user.tipoUsuario == "SOCIO") {
+                return "Socio";
+            } else if (user.tipoUsuario == "ADMIN") {
+                return "Administrador";
+            } else if (user.tipoUsuario == "NO_SOCIO") {
+                return "No Socio";
+            } else if (user.tipoUsuario == "AUXILIAR_ADMINISTRATIVO") {
+                return "Auxiliar Administrativo";
+            }
+        } else {
+            return "NONE";
+        }
+    };
 
     const filtrarUsuarios = () => {
         return usuarios.filter((u) => {
@@ -188,7 +207,7 @@ export default function UsuariosListadoPage() {
     const inicio = (pagina - 1) * porPagina;
     const usuariosPagina = usuariosFiltrados.slice(inicio, inicio + porPagina);
 
-    const handleEditar = (u: Usuario) => {
+    const handleEditar = async (u: Usuario) => {
         setUsuarioSeleccionado(u);
 
         setPriNombre(u.priNombre ?? "");
@@ -215,9 +234,37 @@ export default function UsuariosListadoPage() {
         setNroPuerta(u.nroPuerta ?? "");
         setCodPostal(u.codPostal ?? "");
 
+        setCategoriaSocio("");
+        setDificultadAuditiva("");
+        setLenguaSenas("");
+        setParticipaSubcomision("");
+        setNombreSubcomision("");
+        setTieneSocioPrevio(false);
+        setSocioId(null);
+
         setEditarError("");
         setEditarErrorDetail("");
         setMostrarModalEditar(true);
+
+        try {
+            const resSocio = await fetch(
+                `${BASE_URL}/socios/obtenerPorUsuario?idUsuario=${u.id}`,
+                { credentials: "include" }
+            );
+            if (resSocio.ok) {
+                const socio: SocioResponse = await resSocio.json();
+                setSocioId(socio.id);
+                setCategoriaSocio(socio.categoria ?? "");
+                setDificultadAuditiva(socio.dificultadAuditiva ? "SI" : "NO");
+                setLenguaSenas(socio.lenguaSenas ? "SI" : "NO");
+                if (socio.idSubcomision != null) {
+                    setParticipaSubcomision("SI");
+                } else {
+                    setParticipaSubcomision("NO");
+                }
+                setTieneSocioPrevio(true);
+            }
+        } catch (e) {}
     };
 
     const handleToggleEstado = async (u: Usuario) => {
@@ -279,6 +326,55 @@ export default function UsuariosListadoPage() {
             return;
         }
 
+        if (tipoUsuario === "SOCIO") {
+            if (!categoriaSocio.trim()) {
+                setEditarError("Ingresá una categoría de socio.");
+                setEditarErrorDetail("");
+                return;
+            }
+            if (
+                categoriaSocio.trim().length > 30 ||
+                !REGEX_LETRAS.test(categoriaSocio.trim())
+            ) {
+                setEditarError(
+                    "La categoría solo puede contener letras y espacios (máx. 30 caracteres)."
+                );
+                setEditarErrorDetail("");
+                return;
+            }
+            if (dificultadAuditiva === "" || lenguaSenas === "") {
+                setEditarError(
+                    "Completá las opciones de dificultad auditiva y lengua de señas."
+                );
+                setEditarErrorDetail("");
+                return;
+            }
+            if (participaSubcomision === "") {
+                setEditarError(
+                    "Indicá si participa o no en alguna subcomisión."
+                );
+                setEditarErrorDetail("");
+                return;
+            }
+            if (participaSubcomision === "SI") {
+                if (!nombreSubcomision.trim()) {
+                    setEditarError("Indicá el nombre de la subcomisión.");
+                    setEditarErrorDetail("");
+                    return;
+                }
+                if (
+                    nombreSubcomision.trim().length > 30 ||
+                    !REGEX_LETRAS.test(nombreSubcomision.trim())
+                ) {
+                    setEditarError(
+                        "El nombre de la subcomisión solo puede contener letras y espacios (máx. 30 caracteres)."
+                    );
+                    setEditarErrorDetail("");
+                    return;
+                }
+            }
+        }
+
         const u = usuarioSeleccionado;
 
         const payload = {
@@ -309,6 +405,30 @@ export default function UsuariosListadoPage() {
                 const t = await res.text();
                 throw new Error(t || "Error al modificar");
             }
+
+            if (tipoUsuario === "SOCIO") {
+                const socioPayload = {
+                    categoria: categoriaSocio.trim(),
+                    dificultadAuditiva: dificultadAuditiva === "SI",
+                    lenguaSenas: lenguaSenas === "SI",
+                    idSubcomision: null,
+                };
+
+                const resSocio = await fetch(
+                    `${BASE_URL}/socios/crearOActualizarDesdeAdmin?idUsuario=${u.id}`,
+                    {
+                        method: "PUT",
+                        headers: { "Content-Type": "application/json" },
+                        credentials: "include",
+                        body: JSON.stringify(socioPayload),
+                    }
+                );
+                if (!resSocio.ok) {
+                    const t2 = await resSocio.text();
+                    throw new Error(t2 || "Error al guardar los datos de socio.");
+                }
+            }
+
             setMostrarModalEditar(false);
             await fetchUsuarios();
         } catch (e: any) {
@@ -696,6 +816,79 @@ export default function UsuariosListadoPage() {
                                         onChange={(e) => setCodPostal(e.target.value)}
                                     />
                                 </label>
+
+                                {esSocioSeleccionado && (
+                                    <>
+                                        <h4>Datos de socio</h4>
+
+                                        <label>
+                                            Categoría de socio
+                                            <input
+                                                type="text"
+                                                required
+                                                value={categoriaSocio}
+                                                onChange={(e) => setCategoriaSocio(e.target.value)}
+                                            />
+                                        </label>
+
+                                        <label>
+                                            ¿Tiene dificultad auditiva?
+                                            <select
+                                                required
+                                                value={dificultadAuditiva}
+                                                onChange={(e) =>
+                                                    setDificultadAuditiva(e.target.value)
+                                                }
+                                            >
+                                                <option value="">Selecciona una opción</option>
+                                                <option value="SI">Sí</option>
+                                                <option value="NO">No</option>
+                                            </select>
+                                        </label>
+
+                                        <label>
+                                            ¿Maneja lengua de señas?
+                                            <select
+                                                required
+                                                value={lenguaSenas}
+                                                onChange={(e) => setLenguaSenas(e.target.value)}
+                                            >
+                                                <option value="">Selecciona una opción</option>
+                                                <option value="SI">Sí</option>
+                                                <option value="NO">No</option>
+                                            </select>
+                                        </label>
+
+                                        <label>
+                                            ¿Participa en alguna subcomisión?
+                                            <select
+                                                required
+                                                value={participaSubcomision}
+                                                onChange={(e) =>
+                                                    setParticipaSubcomision(e.target.value)
+                                                }
+                                            >
+                                                <option value="">Selecciona una opción</option>
+                                                <option value="SI">Sí</option>
+                                                <option value="NO">No</option>
+                                            </select>
+                                        </label>
+
+                                        {participaSubcomision === "SI" && (
+                                            <label>
+                                                Nombre de la subcomisión
+                                                <input
+                                                    type="text"
+                                                    required
+                                                    value={nombreSubcomision}
+                                                    onChange={(e) =>
+                                                        setNombreSubcomision(e.target.value)
+                                                    }
+                                                />
+                                            </label>
+                                        )}
+                                    </>
+                                )}
 
                                 {editarError && (
                                     <div className={styles.errorBar} style={{ marginTop: 6 }}>
