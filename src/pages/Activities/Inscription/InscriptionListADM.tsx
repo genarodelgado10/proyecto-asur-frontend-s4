@@ -14,12 +14,26 @@ export default function InscriptionListADM(){
     const [tiposMap, setTiposMap] = useState<Record<number, TipoActividadRsp>>({});
     const BASE_URL = import.meta.env.VITE_API_BASE;
 
+    const [fechaInicioFilter, setFechaInicioFilter] = useState("");
+    const [fechaFinFilter, setFechaFinFilter] = useState("");
+    const [cancelacionFilter, setCancelacionFilter] = useState("");
+    const [nombreFilter, setNombreFilter] = useState("");
+    const [tipoActividadFilter, setTipoActividadFilter] = useState("");
+
+    
     const paginasTotales = Math.ceil(inscriptions?.length / 5);
     const inicio = (page - 1) * 5;
     const inscripcionesPaginadas = inscriptions?.slice(inicio, inicio + 5);
 
+    const commonOpts: RequestInit = {
+  credentials: "include",
+  headers: {
+    "Content-Type": "application/json",
+  },
+};
+
     const fetchGETInscriptions = async () => {
-        const res = await fetch(`${BASE_URL}/inscripcion/listar/filtro`, {credentials: "include"});
+        const res = await fetch(`${BASE_URL}/inscripcion/listar/filtro?fechaInicio=${fechaInicioFilter}&fechaFin=${fechaFinFilter}&cancelacion=${cancelacionFilter}&nomActividades=${nombreFilter}&nomTipoActividad=${tipoActividadFilter}`, {credentials: "include"});
         const data = await res.json();
         setInscriptions(data);
     }
@@ -42,10 +56,38 @@ export default function InscriptionListADM(){
 
         setTiposMap(prev => ({...prev, [id]: data}));
     };
+    const handleReporte = async () => {
+    const res = await fetch(
+        `${BASE_URL}/reportes/inscripciones/xlsx?fechaInicio=${fechaInicioFilter}&fechaFin=${fechaFinFilter}&cancelacion=${cancelacionFilter}&nomActividades=${nombreFilter}&nomTipoActividad=${tipoActividadFilter}`,
+        {
+            ...commonOpts,
+            method: "GET",
+        }
+    );
+
+    if (!res.ok) {
+        console.error("Error al generar reporte");
+        return;
+    }
+
+    const blob = await res.blob();
+
+    const url = window.URL.createObjectURL(blob);
+
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "reporte_actividades.xlsx";
+    document.body.appendChild(a);
+
+    a.click();
+
+    a.remove();
+    URL.revokeObjectURL(url);
+};
 
         useEffect(()=>{
             fetchGETInscriptions();
-        }, []);
+        }, [fechaInicioFilter, fechaFinFilter, cancelacionFilter, nombreFilter, tipoActividadFilter]);
 
         
   useEffect(()=>{
@@ -71,7 +113,59 @@ export default function InscriptionListADM(){
         <>
         <Navbar/>
         <div className={styles.div}>
-            <h1>Inscripciones</h1>
+            <h2>Inscripciones</h2>
+            <div className={styles.filter}>
+                        <div className={styles.filterItem}>
+                            <p className={styles.p}>Nombre de actividad</p>
+                            <input value={nombreFilter} type="text" className={styles.input} onChange={(e) => setNombreFilter(e.target.value)}></input>
+                        </div>
+                        <div className={styles.filterItem}>
+                            <p className={styles.p}>Tipo de actividad</p>
+                            <select className={`${styles.select} ${styles.selectFilter}`}
+                                    value={tipoActividadFilter}
+                                        onChange={(e) => {
+                                            setTipoActividadFilter(e.target.value as any);
+                                            setPage(1);
+                                        }}>
+                                <option value="" className={styles.option}>Seleccione una opcion</option>
+                                {tiposMap ? (
+                                    <>
+                                   {Object.values(tiposMap).map((tipo) => (
+                                        <option value={tipo.tipo_act_nombre} className={styles.option}>
+                                            {tipo.tipo_act_nombre}
+                                        </option>
+                                    ))}
+                                    </>
+                                ):(
+                                    <>
+                                    </>
+                                )}
+
+                            </select>
+                        </div>
+                        <div className={styles.filterItem}>
+                            <p className={styles.p}>Fecha de Inicio</p>
+                            <input value={fechaInicioFilter} type="date" className={styles.input} onChange={(e) => setFechaInicioFilter(e.target.value)}></input>
+                        </div>
+                        <div className={styles.filterItem}>
+                            <p className={styles.p}>Fecha de Fin</p>
+                            <input value={fechaFinFilter} type="date" className={styles.input} onChange={(e) => setFechaFinFilter(e.target.value)}></input>
+                        </div>
+                        <div className={styles.filterItem}>
+                            <p className={styles.p}>Cancelacion</p>
+                            <select className={`${styles.select} ${styles.selectFilter}`}
+                                        onChange={(e) => {
+                            const value = e.target.value;
+                            setCancelacionFilter(value === "" ? "" : value === "true");
+                            }}>
+                                <option value="" className={styles.option}>Seleccione una opcion</option>
+                                <option value="true" className={styles.option}>Si</option>
+                                <option value="false" className={styles.option}>No</option>
+                            </select>
+                        </div>
+        </div>
+
+                           
             {inscripcionesPaginadas ? (
                 <>
                 <table className={styles.list}>
@@ -104,6 +198,12 @@ export default function InscriptionListADM(){
             ) : (
                 <p>Cargando actividades...</p>
             )}
+            <div className={`${styles.reporte}`}>
+                            <button onClick={handleReporte} className={styles.reportBtn}>
+                                Descargar reporte
+                                <img src="/download.svg"/>    
+                            </button>    
+                        </div> 
             <div className={styles.page}>
                     <p>Pagina {page} de {paginasTotales}</p>
                     <div className={styles.buttonContainer}>
