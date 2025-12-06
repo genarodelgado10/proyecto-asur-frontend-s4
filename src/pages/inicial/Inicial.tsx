@@ -18,7 +18,7 @@ export default function Inicial(){
         <div className={styles.landing}>
             <div className={styles.arriba}>
             <div className={styles.izq}>
-                <h1 className={`${styles.h1} ${styles.bienvenido}`}>Aqui es donde ingresas al sistema</h1>
+                <h1 className={`${styles.h1} ${styles.bienvenido}`}>Portal de Usuarios</h1>
                 <button onClick={handleRegister} className={styles.button}>Registrarse</button>
                 <button onClick={handleLogin} className={styles.button}>Iniciar Sesion</button>
             </div>
