@@ -1,8 +1,8 @@
 :root {
   --btn-text: #ffffff;
-  --btn-bg: linear-gradient(180deg, #3a3a3a, #1f1f1f);   
-  --btn-hover: linear-gradient(180deg, #4a4a4a, #2a2a2a); 
-  --btn-border: #787878; 
+  --btn-bg: linear-gradient(180deg, #3a3a3a, #1f1f1f);
+  --btn-hover: linear-gradient(180deg, #4a4a4a, #2a2a2a);
+  --btn-border: #787878;
   --btn-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
 }
 
@@ -137,4 +137,154 @@
 .registrados:hover{
   background-color: #686868;
 
+
+
+.hero {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 48px;
+  padding-bottom: 120px;
+  position: relative;
+  min-height: calc(100vh - 120px);
+}
+
+.heroContainer {
+  width: min(900px, 76vw);
+  position: relative;
+  padding: 80px 40px 90px;
+  border-radius: 34px;
+  background: rgba(20,20,20,0.88);
+  backdrop-filter: blur(15px) saturate(170%);
+  box-shadow: 0 25px 55px rgba(0,0,0,0.55), inset 0 0 20px rgba(255,255,255,0.03);
+  z-index: 5;
+  text-align: center;
+}
+
+
+.heroContent {
+  position: relative;
+  z-index: 10;
+}
+
+.logoHero {
+  width: 215px;
+  height: auto;
+  margin-bottom: 14px;
+  filter: drop-shadow(0 0 10px rgba(0,0,0,0.6));
+  transition: transform .3s ease, filter .3s ease;
+}
+
+.logoHero:hover {
+  transform: scale(1.08);
+  filter: drop-shadow(0 0 18px rgba(0,0,0,0.75));
+}
+
+.title {
+  font-size: 66px;
+  font-weight: 900;
+  color: #fff;
+  margin-top: 10px;
+  text-shadow: 0 4px 12px rgba(0,0,0,0.65);
+}
+
+.subtitle {
+  font-size: 26px;
+  margin-top: -2px;
+  color: #f0f0f0;
+  text-shadow: 0 3px 10px rgba(0,0,0,0.55);
+}
+
+.description {
+  margin: 25px auto 30px;
+  max-width: 650px;
+  font-size: 20px;
+  color: #fdfdfd;
+  line-height: 1.62;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.45);
+}
+
+.socialButtons {
+  margin-top: 45px;
+  display: flex;
+  gap: 26px;
+  justify-content: center;
+}
+
+.socialBtnFb,
+.socialBtnIg {
+  padding: 14px 34px;
+  border-radius: 999px;
+  font-size: 18px;
+  font-weight: 700;
+  text-decoration: none;
+  color: white;
+  transition: 0.25s ease;
+}
+
+.socialBtnFb {
+  background: #1877f2;
+  box-shadow: 0 6px 20px rgba(24, 119, 242, 0.35);
+}
+
+.socialBtnFb:hover {
+  background: #0f5fcc;
+  transform: translateY(-3px);
+}
+
+.socialBtnIg {
+  background: linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5);
+  box-shadow: 0 6px 20px rgba(250, 126, 30, 0.3);
+}
+
+.socialBtnIg:hover {
+  filter: brightness(1.15);
+  transform: translateY(-3px);
+}
+
+.sideLeft,
+.sideRight {
+  width: 260px;
+  padding: 32px 26px;
+  margin-top: 120px;
+  border-radius: 26px;
+  background: rgba(50,50,50,0.38);
+  backdrop-filter: blur(12px) saturate(150%);
+  color: #f5f5f5;
+  box-shadow: 0 20px 45px rgba(0,0,0,0.35);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.sideLeft {
+  margin-right: 55px;
+}
+
+.sideRight {
+  margin-left: 55px;
+}
+
+.sideLeft:hover,
+.sideRight:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 30px 65px rgba(0,0,0,0.45);
+}
+
+.sideTitle {
+  font-size: 22px;
+  font-weight: 800;
+  margin-bottom: 12px;
+  color: #ffffff;
+}
+
+.sideText {
+  font-size: 17px;
+  line-height: 1.55;
+  color: #ededed;
+  margin-bottom: 26px;
+}
+
+.socialBtnFb:hover,
+.socialBtnIg:hover {
+  color: #ffffff;
+}
 }

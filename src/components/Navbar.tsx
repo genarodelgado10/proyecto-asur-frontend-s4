@@ -91,10 +91,10 @@ export default function Navbar(){
                         {user ? (
                             <>
                         <span onClick={handleUser} className={styles.username}>{user?.priNombre} {user?.priApellido}</span>
-                        <a onClick={() => setShowLogoutModal(true)} className={styles.cerrar}>Cerrar sesion</a>
+                        <a onClick={() => setShowLogoutModal(true)} className={styles.cerrar}>Cerrar sesión</a>
                             </>
                         ):(
-                            <a href="/login">Iniciar sesion</a>
+                            <a href="/login">Iniciar sesión</a>
                         )}
                     </div>
 
@@ -103,7 +103,7 @@ export default function Navbar(){
         {showLogoutModal && (
             <div className={styles.modaloverlay}>
                 <div className={styles.modal}>
-                    <h3>Estas seguro de cerrar sesion?</h3>
+                    <h3>¿Estas seguro de cerrar sesión?</h3>
 
                     <div className={styles.modalbuttons}>
                         <button className={styles.cancelar} onClick={() => setShowLogoutModal(false)}>Cancelar</button>

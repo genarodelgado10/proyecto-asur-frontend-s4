@@ -20,7 +20,7 @@ export default function Inicial(){
             <div className={styles.izq}>
                 <h1 className={`${styles.h1} ${styles.bienvenido}`}>Portal de Usuarios</h1>
                 <button onClick={handleRegister} className={styles.button}>Registrarse</button>
-                <button onClick={handleLogin} className={styles.button}>Iniciar Sesion</button>
+                <button onClick={handleLogin} className={styles.button}>Iniciar Sesión</button>
             </div>
             <div className={styles.der}>
                 <img src="/android-chrome-512x512.png" id={styles.logo}/>
