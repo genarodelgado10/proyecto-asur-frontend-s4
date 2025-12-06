@@ -103,7 +103,7 @@ export default function Navbar(){
         {showLogoutModal && (
             <div className={styles.modaloverlay}>
                 <div className={styles.modal}>
-                    <h3>Estas seguro de cerrar sesión?</h3>
+                    <h3>¿Estas seguro de cerrar sesión?</h3>
 
                     <div className={styles.modalbuttons}>
                         <button className={styles.cancelar} onClick={() => setShowLogoutModal(false)}>Cancelar</button>
