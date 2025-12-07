@@ -34,76 +34,130 @@ export default function Navbar(){
     return (
         <>
         <header className={styles.headerNav}>
-                <div className={styles.navContainer}>
-                    <div className={styles.logoNav}>
-                        <img src="/android-chrome-512x512.png"/>
-                    </div>
-
-                    <nav className={styles.navCenter}>
-                        {user?.tipoUsuario == "ADMIN" ? (
-                            <>
-                        <a onClick={(e) => { e.preventDefault(); goTo("/home");}} className={styles.a}>Inicio</a>
-                        <a onClick={(e) => { e.preventDefault(); goTo("/user/list"); }} className={styles.a}>Usuario</a>
-                        <a onClick={(e) => { e.preventDefault(); goTo("/activity"); }} className={styles.a}>Actividad</a>
-                        <a onClick={(e) => { e.preventDefault(); goTo("/spaces/menu"); }} className={styles.a}>Espacios</a>
-                        <a onClick={(e) => { e.preventDefault(); goTo("/profiles"); }} className={styles.a}>Perfiles</a>
-                        <a onClick={(e) => { e.preventDefault(); goTo("/functionalities"); }} className={styles.a}>Funcionalidades</a>
-                        <a onClick={(e) => { e.preventDefault(); goTo("/audit"); }} className={styles.a}>Auditoría</a>
-
-                            </>
-                        ) : (
-                            <></>
-                        )}
-                        {user?.tipoUsuario == "AUXILIAR_ADMINISTRATIVO" ? (
-                            <>
-                        <a onClick={(e) => { e.preventDefault(); goTo("/home");}} className={styles.a}>Inicio</a>
-                        <a onClick={(e) => { e.preventDefault(); goTo("/user/list"); }} className={styles.a}>Usuario</a>
-                        <a onClick={(e) => { e.preventDefault(); goTo("/activity"); }} className={styles.a}>Actividad</a>
-                        <a onClick={(e) => { e.preventDefault(); goTo("/spaces/menu"); }} className={styles.a}>Espacios</a>
-                            </>
-                        ) : (
-                            <></>
-                        )}
-                        {user?.tipoUsuario == "SOCIO" ? (
-                            <>
-                        <a onClick={(e) => { e.preventDefault(); goTo("/home");}} className={styles.a}>Inicio</a>
-                        <a onClick={(e) => { e.preventDefault(); goTo("/activity"); }} className={styles.a}>Actividad</a>
-                        <a onClick={(e) => { e.preventDefault(); goTo("/spaces/menu"); }} className={styles.a}>Espacios</a>
-                            </>
-                        ) : (
-                            <></>
-                        )}
-                        {user?.tipoUsuario == "NO_SOCIO" ? (
-                            <>
-                        <a onClick={(e) => { e.preventDefault(); goTo("/home");}} className={styles.a}>Inicio</a>
-                        <a onClick={(e) => { e.preventDefault(); goTo("/activity"); }} className={styles.a}>Actividad</a>
-                        <a onClick={(e) => { e.preventDefault(); goTo("/spaces/menu"); }} className={styles.a}>Espacios</a>
-                            </>
-                        ) : (
-                            <></>
-                        )}
-
-                        
-                        
-                    </nav>
-
-                    <div className={styles.userNav}>
-                        {user ? (
-                            <>
-                        <span onClick={handleUser} className={styles.username}>{user?.priNombre} {user?.priApellido}</span>
-                        <a onClick={() => setShowLogoutModal(true)} className={styles.cerrar}>Cerrar sesión</a>
-                            </>
-                        ):(
-                            <a href="/login">Iniciar sesión</a>
-                        )}
-                    </div>
-
+            <div className={styles.navContainer}>
+                <div className={styles.logoNav}>
+                    <img
+                        src="/android-chrome-512x512.png"
+                        onClick={() => goTo("/home")}
+                    />
                 </div>
+
+                <nav className={styles.navCenter}>
+                    {user?.tipoUsuario == "ADMIN" ? (
+                        <>
+                            <a onClick={(e) => {
+                                e.preventDefault();
+                                goTo("/home");
+                            }} className={styles.a}>Inicio</a>
+                            <a onClick={(e) => {
+                                e.preventDefault();
+                                goTo("/user/list");
+                            }} className={styles.a}>Usuario</a>
+                            <a onClick={(e) => {
+                                e.preventDefault();
+                                goTo("/activity");
+                            }} className={styles.a}>Actividad</a>
+                            <a onClick={(e) => {
+                                e.preventDefault();
+                                goTo("/spaces/menu");
+                            }} className={styles.a}>Espacios</a>
+                            <a onClick={(e) => {
+                                e.preventDefault();
+                                goTo("/profiles");
+                            }} className={styles.a}>Perfiles</a>
+                            <a onClick={(e) => {
+                                e.preventDefault();
+                                goTo("/functionalities");
+                            }} className={styles.a}>Funcionalidades</a>
+                            <a onClick={(e) => {
+                                e.preventDefault();
+                                goTo("/audit");
+                            }} className={styles.a}>Auditoría</a>
+
+                        </>
+                    ) : (
+                        <></>
+                    )}
+                    {user?.tipoUsuario == "AUXILIAR_ADMINISTRATIVO" ? (
+                        <>
+                            <a onClick={(e) => {
+                                e.preventDefault();
+                                goTo("/home");
+                            }} className={styles.a}>Inicio</a>
+                            <a onClick={(e) => {
+                                e.preventDefault();
+                                goTo("/user/list");
+                            }} className={styles.a}>Usuario</a>
+                            <a onClick={(e) => {
+                                e.preventDefault();
+                                goTo("/activity");
+                            }} className={styles.a}>Actividad</a>
+                            <a onClick={(e) => {
+                                e.preventDefault();
+                                goTo("/spaces/menu");
+                            }} className={styles.a}>Espacios</a>
+                        </>
+                    ) : (
+                        <></>
+                    )}
+                    {user?.tipoUsuario == "SOCIO" ? (
+                        <>
+                            <a onClick={(e) => {
+                                e.preventDefault();
+                                goTo("/home");
+                            }} className={styles.a}>Inicio</a>
+                            <a onClick={(e) => {
+                                e.preventDefault();
+                                goTo("/activity");
+                            }} className={styles.a}>Actividad</a>
+                            <a onClick={(e) => {
+                                e.preventDefault();
+                                goTo("/spaces/menu");
+                            }} className={styles.a}>Espacios</a>
+                        </>
+                    ) : (
+                        <></>
+                    )}
+                    {user?.tipoUsuario == "NO_SOCIO" ? (
+                        <>
+                            <a onClick={(e) => {
+                                e.preventDefault();
+                                goTo("/home");
+                            }} className={styles.a}>Inicio</a>
+                            <a onClick={(e) => {
+                                e.preventDefault();
+                                goTo("/activity");
+                            }} className={styles.a}>Actividad</a>
+                            <a onClick={(e) => {
+                                e.preventDefault();
+                                goTo("/spaces/menu");
+                            }} className={styles.a}>Espacios</a>
+                        </>
+                    ) : (
+                        <></>
+                    )}
+
+
+                </nav>
+
+                <div className={styles.userNav}>
+                    {user ? (
+                        <>
+                            <span onClick={handleUser}
+                                  className={styles.username}>{user?.priNombre} {user?.priApellido}</span>
+                            <a onClick={() => setShowLogoutModal(true)} className={styles.cerrar}>Cerrar sesión</a>
+                        </>
+                    ) : (
+                        <a href="/login">Iniciar sesión</a>
+                    )}
+                </div>
+
+            </div>
         </header>
-        {showLogoutModal && (
-            <div className={styles.modaloverlay}>
-                <div className={styles.modal}>
-                    <h3>¿Estas seguro de cerrar sesión?</h3>
+            {showLogoutModal && (
+                <div className={styles.modaloverlay}>
+                    <div className={styles.modal}>
+                        <h3>¿Estas seguro de cerrar sesión?</h3>
 
                     <div className={styles.modalbuttons}>
                         <button className={styles.cancelar} onClick={() => setShowLogoutModal(false)}>Cancelar</button>
