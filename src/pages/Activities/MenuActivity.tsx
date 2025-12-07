@@ -61,7 +61,7 @@ export default function MenuActivity() {
 
                 <button
                   className={styles.buttonSecondary}
-                  onClick={() => navigate("/activity/registrations")}
+                  onClick={() => navigate("/activity/inscription/list")}
                 >
                   Ver inscripciones
                 </button>
