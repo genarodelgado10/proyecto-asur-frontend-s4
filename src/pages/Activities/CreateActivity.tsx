@@ -119,23 +119,21 @@ const CreateActivity = () => {
     e.preventDefault();
     setError("");
 
-    if (!formData.nombre.trim()) {
-      setError("El nombre de la actividad es obligatorio.");
-      return;
-    }
-    if (!formData.tipoActividad) {
-      setError("Debes seleccionar un tipo de actividad.");
-      return;
-    }
-    if (!formData.espacio) {
-      setError("Debes seleccionar un espacio.");
-      return;
-    }
+    const hoy = new Date();
+    const fechaAct = new Date(formData.fecha);
+    const horaActividad = formData.hora;
+    const fechaHoraActividad = new Date(`${formData.fecha}T${formData.hora}`);
+    const costoNum = Number(formData.costo);
+
     if (!formData.nombre.trim()) {
       setError("El nombre de la actividad es obligatorio.");
       return;
     }
 
+    if (formData.nombre.length > 100) {
+      setError("El nombre no puede superar los 100 caracteres.");
+      return;
+    }
     if (formData.nombre.trim().length < 3) {
       setError("El nombre debe tener al menos 3 caracteres.");
       return;
@@ -155,19 +153,14 @@ const CreateActivity = () => {
       setError("Debes seleccionar un tipo de actividad.");
       return;
     }
-
     if (!formData.espacio) {
       setError("Debes seleccionar un espacio.");
       return;
     }
-
     if (!formData.fecha) {
       setError("Debes seleccionar una fecha.");
       return;
     }
-
-    const hoy = new Date();
-    const fechaAct = new Date(formData.fecha);
 
     if (fechaAct < new Date(hoy.toDateString())) {
       setError("La fecha de la actividad no puede ser anterior a hoy.");
@@ -178,6 +171,23 @@ const CreateActivity = () => {
       setError("Debes seleccionar una hora.");
       return;
     }
+
+    if (formData.fecha && horaActividad) {
+      const [hh, mm] = horaActividad.split(":").map(Number);
+      fechaAct.setHours(hh, mm, 0, 0);
+
+      if (fechaAct < hoy) {
+        setError("La hora de la actividad no puede estar en el pasado.");
+        return;
+      }
+    }
+    if (formData.fecha && formData.hora) {
+      if (fechaHoraActividad < new Date()) {
+        setError("La fecha y hora de la actividad no pueden estar en el pasado.");
+        return;
+      }
+    }
+
 
     if (!formData.duracion) {
       setError("Debes ingresar la duración de la actividad.");
@@ -203,21 +213,28 @@ const CreateActivity = () => {
       }
     }
 
-    if (formData.costo) {
-      const c = Number(formData.costo);
-      if (isNaN(c) || c <= 0) {
-        setError("El costo debe ser un número mayor o igual a 0.");
-        return;
-      }
+    if (isNaN(costoNum)) {
+      setError("El costo debe ser un número válido.");
+      return;
     }
 
-    if (formData.costo && !formData.tipoPago) {
-      setError("Debes seleccionar un tipo de pago si la actividad tiene costo.");
+    if (costoNum < 0) {
+      setError("El costo no puede ser negativo.");
+      return;
+    }
+
+    if (costoNum > 0 && !formData.tipoPago) {
+      setError("Debe seleccionar un tipo de pago cuando el costo es mayor a 0.");
+      return;
+    }
+
+    if (formData.tipoPago && costoNum === 0) {
+      setError("Debe ingresar un costo mayor a 0 si selecciona una forma de pago.");
       return;
     }
 
     if (formData.observaciones && formData.observaciones.length > 255) {
-      setError("Las observaciones no pueden superar los 100 caracteres.");
+      setError("Las observaciones no pueden superar los 255 caracteres.");
       return;
     }
 
