@@ -142,12 +142,12 @@ export default function Me(){
                 <p className={styles.info}>{ciudad?.nombre}</p>
             </div>
 
-            <p className={styles.p}>Direccion</p>
+            <p className={styles.p}>Dirección</p>
             <div className={styles.fila}>
                 <p className={styles.info}>{user?.calle} | {user?.nroPuerta}</p>
             </div>
 
-            <p className={styles.p}>Codigo Postal</p>
+            <p className={styles.p}>Código Postal</p>
             <div className={styles.fila}>
                 <p className={styles.info}>{user?.codPostal}</p>
             </div>
