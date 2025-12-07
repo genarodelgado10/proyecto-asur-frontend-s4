@@ -32,6 +32,7 @@
 .bienvenido{
     display: flex;
     text-align: center;
+    font-size: 50px;
     margin-bottom: 15px;
     font-weight: 300
 }
@@ -95,6 +96,7 @@
     width: 450px;
     flex-direction: column;
     justify-content: center;
+    align-items: center;
     padding: 25px;
     transition: all 0.4s ease;
     flex: 1;
@@ -123,13 +125,14 @@
 .button{
     letter-spacing: 0.5px;
     margin-top: 10px;
+    border:none;
+    width: 100%;
     filter: drop-shadow(0 0px 5px rgba(0,0,0,0.3));
     background: linear-gradient(135deg, #2a2c6a, #3b3e99, #4c51d9);
     font-weight: 300;
     transition: 0.2s ease;
 }
 button:hover {
-  background-color: #5658d6;
   transform: scale(1.03);
 }
 .arriba{

@@ -85,7 +85,7 @@ export default function LoginForm() {
                         className={`${styles.a} ${styles.p}`}
                         onClick={(e) => {
                             e.preventDefault();
-                            navigate(-1);
+                            navigate("/");
                         }}
                         href="#"
                     >
