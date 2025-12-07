@@ -38,7 +38,7 @@ export default function Navbar(){
                 <div className={styles.logoNav}>
                     <img
                         src="/android-chrome-512x512.png"
-                        onClick={() => goTo("/home")}
+                        onClick={() => goTo("/")}
                     />
                 </div>
 
