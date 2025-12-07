@@ -100,12 +100,18 @@ export default function ActividadesListadoPage() {
                 setEspacios(dataE);
             }
         } catch (e) {
-            console.error("Error cargando tipo de actividad/espacios", e);
+            console.error("Error cargando tipo de actividad o espacios", e);
         }
     };
 
     const fetchActividades = async () => {
         try {
+            if (costoFilter !== "" && !isNaN(Number(costoFilter)) && Number(costoFilter) < 0) {
+            setError("El costo no puede ser negativo.");
+            setErrorDetail("");
+            setActividades([]);
+            return;
+            }
             const res = await fetch(`${API_ACT}/listar/filtro?nomActividad=${nombreFilter}&costo=${costoFilter}&idTipoActividad=${tipoActividadFilter}&estado=${estadoFilter}&inscripcion=${inscripcionFilter}`, { credentials: "include" });
 
         if (!res.ok) throw new Error(await res.text());
@@ -281,11 +287,27 @@ const handleReporte = async () => {
                     <div className={styles.filter}>
                         <div className={styles.filterItem}>
                             <p className={styles.p}>Nombre</p>
-                            <input value={nombreFilter} type="text" className={styles.input} onChange={(e) => setNombreFilter(e.target.value)}></input>
+                                <input
+                                value={nombreFilter}
+                                type="text"
+                                className={styles.input}
+                                onChange={(e) => {
+                                    setNombreFilter(e.target.value);
+                                    setPagina(1);
+                                }}
+                                />
                         </div>
                         <div className={styles.filterItem}>
-                            <p className={styles.p}>Costo</p>
-                            <input value={costoFilter} type="number" className={styles.input} onChange={(e) => setCostoFilter(e.target.value)}></input>
+                            <p className={styles.p}>Costo máximo</p>
+                                <input
+                                value={costoFilter}
+                                type="number"
+                                className={styles.input}
+                                onChange={(e) => {
+                                    setCostoFilter(e.target.value);
+                                    setPagina(1);
+                                }}
+                                />
                         </div>
                         <div className={styles.filterItem}>
                             <p className={styles.p}>Estado</p>
@@ -293,8 +315,9 @@ const handleReporte = async () => {
                                         onChange={(e) => {
                             const value = e.target.value;
                             setEstadoFilter(value === "" ? "" : value === "true");
+                            setPagina(1);
                             }}>
-                                <option value="" className={styles.option}>Seleccione una opcion</option>
+                                <option value="" className={styles.option}>Seleccione una opción</option>
                                 <option value="true" className={styles.option}>Activa</option>
                                 <option value="false" className={styles.option}>Inactiva</option>
                             </select>
@@ -307,7 +330,7 @@ const handleReporte = async () => {
                                             setTipoActividadFilter(e.target.value as any);
                                             setPagina(1);
                                         }}>
-                                <option value="" className={styles.option}>Seleccione una opcion</option>
+                                <option value="" className={styles.option}>Seleccione una opción</option>
                                 {tipos ? (
                                     <>
                                     {tipos.map((tipo) => (
@@ -322,12 +345,14 @@ const handleReporte = async () => {
                             </select>
                         </div>
                         <div className={styles.filterItem}>
-                            <p className={styles.p}>Requiere inscripcion</p>
+                            <p className={styles.p}>Requiere inscripción
+                            </p>
                             <select className={`${styles.select} ${styles.selectFilter}`} onChange={(e) => {
                             const value = e.target.value;
                             setInscripcionFilter(value === "" ? "" : value === "true");
+                            setPagina(1);
                             }}>
-                                <option value="" className={styles.option}>Seleccione una opcion</option>
+                                <option value="" className={styles.option}>Seleccione una opción</option>
                                 <option value="true" className={styles.option}>Si</option>
                                 <option value="false" className={styles.option}>No</option>
 
