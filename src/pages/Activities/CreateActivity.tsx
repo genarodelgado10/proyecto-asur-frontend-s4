@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import styles from "./CreateActivity.module.css";
 import Navbar from "@/components/Navbar";
+import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import type { TipoActividad } from "@/types/TipoActividadResponse";
 
@@ -286,7 +287,10 @@ const CreateActivity = () => {
   return (
     <>
       <Navbar />
-      <div className={styles.container}>
+      <motion.div className={styles.container}
+      initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.2 }}>
         <h1 className={styles.title}>Crear una actividad</h1>
 
         <form className={styles.form} onSubmit={handleSubmit}>
@@ -428,7 +432,7 @@ const CreateActivity = () => {
             Crear actividad
           </button>
         </form>
-      </div>
+      </motion.div>
     </>
   );
 };

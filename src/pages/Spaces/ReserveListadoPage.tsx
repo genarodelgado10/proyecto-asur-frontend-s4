@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import styles from "./EspaciosListadoPage.module.css";
+import { motion } from "framer-motion";
 import type { Usuario } from "@/types/UsuarioResponse";
 import { obtainUserAuth } from "@/api/authService";
 
@@ -537,7 +538,10 @@ export default function ReservasListadoPage() {
     return (
         <>
         <Navbar/>
-        <div className={styles.card}>
+        <motion.div className={styles.card}
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.2 }}>
             {/* Título y Boton Volver */}
             <div className={styles.titleWrap}>
                 <button
@@ -951,7 +955,7 @@ export default function ReservasListadoPage() {
                     </div>
                 </div>
             )}
-        </div>
+        </motion.div>
         </>
     );
 }

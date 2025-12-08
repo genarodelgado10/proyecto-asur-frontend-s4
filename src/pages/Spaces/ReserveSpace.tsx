@@ -2,6 +2,7 @@ import { useState, useMemo, type FormEvent } from "react";
 import styles from "./ReserveSpace.module.css";
 import { useNavigate } from "react-router-dom";
 import type { Espacio } from "./espaciosShared";
+import { motion } from "framer-motion";
 import {
     isApiEspacioArray,
     mapApiToEspacio,
@@ -180,7 +181,10 @@ export default function ReserveSpace() {
     return (
         <>
         <Navbar/>
-        <div className={styles.createSpace}>
+        <motion.div className={styles.createSpace}
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.2 }}>
             <img
                 src="/android-chrome-512x512.png"
                 className={styles.logo}
@@ -386,7 +390,7 @@ export default function ReserveSpace() {
                     </div>
                 </div>
             )}
-        </div>
+        </motion.div>
         </>
     );
 }

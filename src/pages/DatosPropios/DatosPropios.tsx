@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import styles from "./datospropios.module.css";
 import Navbar from "@/components/Navbar";
+import { motion } from "framer-motion";
 
 const BASE_URL = import.meta.env.VITE_API_BASE;
 const API = `${BASE_URL}/usuarios`;
@@ -198,7 +199,10 @@ export default function DatosPropiosPage() {
         <>
         <Navbar/>
         <div className={styles.body}>
-            <div className={styles.card}>
+            <motion.div className={styles.card}
+            initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.2 }}>
                 <h1 className={styles.title}>Mis Datos</h1>
 
                 {error && <div className={styles.errorBar}>{error}</div>}
@@ -316,7 +320,7 @@ export default function DatosPropiosPage() {
                 }}>
                     Cambiar Contraseña
                 </button>
-            </div>
+            </motion.div>
 
             {/* === MODAL === */}
 

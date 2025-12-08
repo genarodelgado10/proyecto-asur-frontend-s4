@@ -1,6 +1,7 @@
 import styles from './Inicial.module.css'
 import Navbar from '@/components/Navbar';
 import { useNavigate } from 'react-router-dom';
+import { motion } from "framer-motion";
 
 export default function Inicial(){
     const navigate = useNavigate();
@@ -15,7 +16,10 @@ export default function Inicial(){
     return (
         <>
         <Navbar/>
-        <div className={styles.landing}>
+        <motion.div className={styles.landing}
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.2 }}>
             <div className={styles.arriba}>
             <div className={styles.izq}>
                 <h1 className={`${styles.h1} ${styles.bienvenido}`}>Portal de Usuarios</h1>
@@ -35,7 +39,7 @@ export default function Inicial(){
             <div className={styles.abajo}>
                 <p className={styles.p}>Bienvenidos a la página oficial de ASUR. Somos la institución social más antigua de la Comunidad Sorda Uruguaya, fundada el 5 de mayo de 1928.</p>
             </div>
-        </div>
+        </motion.div>
             
         
             

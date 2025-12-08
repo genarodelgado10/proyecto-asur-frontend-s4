@@ -1,6 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { obtainUserAuth, logout } from "@/api/authService";
+import { motion } from "framer-motion";
 import styles from "./Navbar.module.css";
 import type { Usuario } from "@/types/UsuarioResponse";
 
@@ -74,7 +75,10 @@ export default function Navbar() {
     return (
         <>
             <header className={styles.headerNav}>
-                <div className={styles.navContainer}>
+                <motion.div className={styles.navContainer}
+                initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.2 }}>
                     <div className={styles.logoNav}>
                         <img
                             src="/android-chrome-512x512.png"
@@ -313,7 +317,7 @@ export default function Navbar() {
                             <a href="/login">Iniciar sesión</a>
                         )}
                     </div>
-                </div>
+                </motion.div>
             </header>
             {showLogoutModal && (
                 <div className={styles.modaloverlay}>
@@ -334,26 +338,6 @@ export default function Navbar() {
                     </div>
                 </div>
             )}
-
-            {/* <header className={styles.header}>
-            <div className={styles.navBar}>
-            <nav className={styles.nav} aria-label="Navegación principal">
-            <img
-              src="/android-chrome-512x512.png"
-              alt="Logo ASUR"
-              className={styles.logo}
-            />
-            <a href="#" onClick={(e) => { e.preventDefault(); goTo("/home"); }}>Inicio</a>
-            <a href="#" onClick={(e) => { e.preventDefault(); goTo("/usuarioslistado"); }}>Usuarios</a>
-            <a href="#" onClick={(e) => { e.preventDefault(); goTo("/profiles"); }}>Perfiles</a>
-            <a href="#" onClick={(e) => { e.preventDefault(); goTo("/funcionalidades"); }}>Funcionalidades</a>
-            <a href="#" onClick={(e) => { e.preventDefault(); goTo("/actividades"); }}>Actividades</a>
-            <a href="#" onClick={(e) => { e.preventDefault(); goTo("/auditoria"); }}>Auditoría</a>
-            <a href="#" onClick={(e) => { e.preventDefault(); goTo("/spaces"); }}>Espacios</a>
-          </nav>
-
-          </div>
-        </header> */}
         </>
     );
 }

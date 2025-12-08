@@ -6,6 +6,7 @@ import { obtainUserAuth } from "@/api/authService";
 import type { UserDashboard } from "@/types/UserDashboard";
 import type { ActividadDashboard } from "@/types/ActividadDashboard";
 import type { EspacioDashboard } from "@/types/EspacioDashboard";
+import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 const BASE_URL = import.meta.env.VITE_API_BASE;
 
@@ -15,6 +16,7 @@ export default function MenuPrincipal() {
   const [actividadDashboard, setActividadDashboard] = useState<ActividadDashboard | null>();
   const [espacioDashboard, setEspacioDashboard] = useState<EspacioDashboard | null>();
   const navigate = useNavigate();
+  const [loadingUser, setLoadingUser] = useState(true);
       const tienePermiso = () => {
         return user?.tipoUsuario === "ADMIN" || user?.tipoUsuario === "AUXILIAR_ADMINISTRATIVO";
     }
@@ -57,6 +59,8 @@ export default function MenuPrincipal() {
                 setUser(usuario);
               } catch {
                 setUser(null);
+              } finally {
+                setLoadingUser(false);
               }
             };
   
@@ -65,13 +69,19 @@ export default function MenuPrincipal() {
             fetchUserDashboard();
             fetchUser();
           }, []);
+  if (loadingUser) {
+  return <></> 
+  }
 
   return (
     <>
         <Navbar/>
         {tienePermiso() ? (
           <>
-          <div className={styles.pagina}>
+          <motion.div className={styles.pagina}
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.2 }}>
             <div className={styles.izq}>
               <div className={styles.usuarios}>
                 <h2 className={styles.h2}>Usuarios</h2>
@@ -154,11 +164,14 @@ export default function MenuPrincipal() {
                 </div>
               </div>
             </div>
-        </div>
+        </motion.div>
           </>
         ):(
           <>
-          <div className={styles.page}>
+          <motion.div className={styles.page}
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.2 }}>
                 <main className={styles.hero}>
 
                     <div className={styles.sideLeft}>
@@ -226,7 +239,7 @@ export default function MenuPrincipal() {
                     </div>
 
                 </main>
-            </div>
+            </motion.div>
           </>
         )}
         

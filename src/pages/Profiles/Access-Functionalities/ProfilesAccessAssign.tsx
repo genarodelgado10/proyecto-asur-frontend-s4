@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import styles from "./ProfilesAccessAssign.module.css";
+import { motion } from "framer-motion";
 
 import {
   getPerfilesSlim,
@@ -148,7 +149,10 @@ export default function ProfilesAccessAssign() {
 
   return (
     <div className={styles.page}>
-      <div className={styles.card}>
+      <motion.div className={styles.card}
+      initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.2 }}>
         <img src={logo} alt="Logo ASUR" className={styles.logo} />
         <h1 className={styles.title}>Asignar Funcionalidades a un Perfil</h1>
 
@@ -252,7 +256,7 @@ export default function ProfilesAccessAssign() {
             </div>
           </div>
         )}
-      </div>
+      </motion.div>
     </div>
   );
 }

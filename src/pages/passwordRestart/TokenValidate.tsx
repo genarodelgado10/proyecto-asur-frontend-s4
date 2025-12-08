@@ -1,6 +1,7 @@
 import {useState} from "react";
 import {useNavigate} from "react-router-dom";
 import styles from "./PasswordRestart.module.css"
+import { motion } from "framer-motion";
 
 export default function TokenValidate(){
     const navigate = useNavigate();
@@ -44,7 +45,10 @@ export default function TokenValidate(){
     return(
         <>
         <img src="/android-chrome-512x512.png" id={styles.logo}/>
-        <div className={styles.div}>
+        <motion.div className={styles.div}
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.2 }}>
             <h2>Enviamos por correo el token de reinicio de contraseña</h2>
             <form onSubmit={handleSubmit}>
                 <input className={styles.input} type="text" placeholder="Token" value={codigo} onChange={(e) => setCodigo(e.target.value)} required ></input>
@@ -53,7 +57,7 @@ export default function TokenValidate(){
                 <p style={{ color: "red" }}>{error}</p>
                 <button type="submit">Cambiar Contraseña</button>
             </form>
-        </div>
+        </motion.div>
         </>
         
     );

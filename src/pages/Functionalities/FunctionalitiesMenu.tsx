@@ -1,6 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import styles from "./FunctionalitiesMenu.module.css";
 import Navbar from '@/components/Navbar';
+import { motion } from "framer-motion";
 
 
 export default function FunctionalitiesMenu() {
@@ -11,7 +12,10 @@ export default function FunctionalitiesMenu() {
     <>
     <Navbar/>
     <div className={styles.page}>
-      <div className={styles.card}>
+      <motion.div className={styles.card}
+      initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.2 }}>
         <img src={logo} alt="Logo ASUR" className={styles.logo} />
         
         <h1 className={styles.title}>Gestión de Funcionalidades</h1>
@@ -31,7 +35,7 @@ export default function FunctionalitiesMenu() {
             Listado de Funcionalidades
           </button>
         </div>
-      </div>
+      </motion.div>
     </div>
     </>
     

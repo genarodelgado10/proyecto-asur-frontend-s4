@@ -3,11 +3,10 @@ import Navbar from "@/components/Navbar";
 import { useState } from "react";
 import ActivityList from "./ActivityList";
 import ActivityDetails from "./ActivityDetails";
-import { useEffect } from "react";
 import Confirm from "./Confirm";
+import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import type { ActividadResponse } from "@/types/ActividadResponse";
-const API_BASE = import.meta.env.VITE_API_BASE;
 
 
 export default function CreateInscription() {
@@ -79,7 +78,10 @@ export default function CreateInscription() {
     return (
         <>
         <Navbar />
-        <div className={styles.div}>
+        <motion.div className={styles.div}
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.2 }}>
             <div className={styles.pasos}>
                 <div onClick={(e) => { e.preventDefault(); handleTabClick(1); }} className={`${styles.p1} ${activeTab === 1 ? styles.activeTab : ''}`}>
             <p>Busca una actividad</p>
@@ -92,7 +94,7 @@ export default function CreateInscription() {
         </div>
             </div>
             {renderContent()}
-        </div>
+        </motion.div>
         </>
     );
 

@@ -1,6 +1,8 @@
 import { useEffect, useState, type FormEvent } from "react";
 import Navbar from "@/components/Navbar";
 import styles from "./UsuariosListadoPage.module.css";
+import { AnimatePresence, motion } from "framer-motion";
+
 
 const BASE_URL = import.meta.env.VITE_API_BASE;
 const API = `${BASE_URL}/usuarios`;
@@ -441,7 +443,10 @@ export default function UsuariosListadoPage() {
         <>
             <Navbar />
             <div className={styles.body}>
-                <div className={styles.card}>
+                <motion.div className={styles.card}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.2 }}>
                     <h1 className={styles.title}>Gestión de Usuarios</h1>
 
                     {error && (
@@ -569,7 +574,11 @@ export default function UsuariosListadoPage() {
                                         correoActual !== null && u.correo === correoActual;
 
                                     return (
-                                        <tr key={u.id}>
+                                        <AnimatePresence>
+                                            <motion.tr key={u.id}
+                                            initial={{ opacity: 0, y: 10 }}
+                                            animate={{ opacity: 1, y: 0 }}
+                                            transition={{ duration: 0.2 }}>
                                             <td>{u.priNombre}</td>
                                             <td>{u.segNombre ?? ""}</td>
                                             <td>{u.priApellido}</td>
@@ -614,7 +623,9 @@ export default function UsuariosListadoPage() {
                                                     <span className={styles.slider} />
                                                 </label>
                                             </td>
-                                        </tr>
+                                        </motion.tr>
+                                        </AnimatePresence>
+                                        
                                     );
                                 })}
 
@@ -651,7 +662,7 @@ export default function UsuariosListadoPage() {
                             </div>
                         </>
                     )}
-                </div>
+                </motion.div>
 
                 {mostrarModalEditar && usuarioSeleccionado && (
                     <div className={styles.overlay} role="dialog" aria-modal="true">

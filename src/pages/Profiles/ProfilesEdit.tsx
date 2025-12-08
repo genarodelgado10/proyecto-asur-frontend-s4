@@ -3,6 +3,7 @@ import type { FormEvent } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { obtenerPerfil, actualizarPerfil } from "../../api/profileService";
 import styles from "./ProfilesEdit.module.css";
+import { motion } from "framer-motion";
 
 type EstadoPerfil = "ACTIVO" | "INACTIVO" | "ELIMINADO";
 
@@ -85,7 +86,10 @@ export default function ProfilesEdit() {
 
   return (
     <div className={styles.page}>
-      <div className={styles.card}>
+      <motion.div className={styles.card}
+      initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.2 }}>
         <img src={logo} alt="Logo ASUR" className={styles.logo} />
         <h1 className={styles.title}>Modificar Perfil</h1>
 
@@ -172,7 +176,7 @@ export default function ProfilesEdit() {
             )}
           </>
         )}
-      </div>
+      </motion.div>
     </div>
   );
 }

@@ -3,6 +3,7 @@ import styles from "./EspaciosListadoPage.module.css";
 import { obtainUserAuth } from "@/api/authService";
 import { useNavigate } from "react-router-dom";
 import Navbar from "@/components/Navbar";
+import { motion } from "framer-motion";
 
 /* Tipos */
 type FiltroEstado = "todos" | "activos" | "inactivos";
@@ -255,7 +256,10 @@ export default function EspaciosListadoPage() {
     return (
         <>
         <Navbar/>
-        <div className={styles.card}>
+        <motion.div className={styles.card}
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.2 }}>
             <div className={styles.titleWrap}>
                 <button
                     className={styles.backBtn}
@@ -512,7 +516,7 @@ export default function EspaciosListadoPage() {
                     </div>
                 </div>
             )}
-        </div>
+        </motion.div>
         </>
         
     );

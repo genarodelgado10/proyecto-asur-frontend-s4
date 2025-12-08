@@ -2,6 +2,7 @@ import { useState} from "react";
 import styles from "./CreateSpace.module.css";
 import { useNavigate } from "react-router-dom";
 import Navbar from "@/components/Navbar";
+import { motion } from "framer-motion";
 const API_BASE = import.meta.env.VITE_API_BASE;
 
 
@@ -91,7 +92,10 @@ export default function CreateSpace() {
     return (
         <>
         <Navbar/>
-        <div className={styles.createSpace}>
+        <motion.div className={styles.createSpace}
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.2 }}>
             <img src="/android-chrome-512x512.png" className={styles.logo} />
             <h1 className={styles.h1}>Ingresar un espacio</h1>
 
@@ -168,7 +172,7 @@ export default function CreateSpace() {
                     <button type="button" onClick={handleReturn} className={styles.buttonSecondary}>Volver</button>
                 </div>
             </form>
-        </div>
+        </motion.div>
         </>
         
     );

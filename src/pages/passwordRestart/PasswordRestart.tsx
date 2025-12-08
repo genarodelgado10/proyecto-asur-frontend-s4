@@ -1,6 +1,7 @@
 import {useState} from "react";
 import {useNavigate} from "react-router-dom";
 import styles from "./PasswordRestart.module.css"
+import { motion } from "framer-motion";
 
 export default function PasswordRestart(){
     const navigate = useNavigate();
@@ -34,7 +35,10 @@ export default function PasswordRestart(){
     return(
         <>
         <img src="/android-chrome-512x512.png" id="logo2"/>
-        <div className={styles.div}>
+        <motion.div className={styles.div}
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.2 }}>
         <h2>Ingresa tu correo para restablecer tu contraseña</h2>
             <form onSubmit={handleSubmit}>
                 <input className={styles.input} type="text" placeholder="Correo" value={email} onChange={(e) => setEmail(e.target.value)} required ></input>
@@ -44,7 +48,7 @@ export default function PasswordRestart(){
                 </div>
             </form>
 
-        </div>
+        </motion.div>
         </>
     );
 }

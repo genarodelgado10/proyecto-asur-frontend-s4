@@ -3,6 +3,7 @@ import type { FormEvent } from "react";
 import { useNavigate } from "react-router-dom";
 import { crearPerfil } from "../../api/profileService";
 import styles from "./ProfilesCreate.module.css";
+import { motion } from "framer-motion";
 
 export default function ProfilesCreate() {
   const navigate = useNavigate();
@@ -48,7 +49,10 @@ export default function ProfilesCreate() {
 
   return (
     <div className={styles.page}>
-      <div className={styles.card}>
+      <motion.div className={styles.card}
+      initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.2 }}>
         <img src={logo} alt="Logo ASUR" className={styles.logo} />
         <h1 className={styles.title}>Alta de Perfil</h1>
 
@@ -120,7 +124,7 @@ export default function ProfilesCreate() {
             </div>
           </div>
         )}
-      </div>
+      </motion.div>
     </div>
   );
 }

@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { Routes, Route,useLocation } from "react-router-dom";
 import ProtectedRoute from "./middleware/ProtectedRoute";
 
 
@@ -56,11 +56,13 @@ import InscriptionList from "./pages/Activities/Inscription/InscriptionList.tsx"
 import Details from "./pages/Activities/Inscription/Details.tsx";
 import CreateInscription from "./pages/Activities/Inscription/CreateInscription.tsx";
 import InscriptionListADM from "./pages/Activities/Inscription/InscriptionListADM.tsx";
+import Layout from "./components/FramerMotion/Layout.tsx";
 
 export default function App() {
+  const location = useLocation();
   return (
-      <BrowserRouter>
-        <Routes>
+      <Layout>
+        <Routes location={location} key={location.pathname}>
 
         {/* comunes */}
         <Route path="/" element={<Inicial />} />
@@ -136,6 +138,6 @@ export default function App() {
 
 
         </Routes>
-      </BrowserRouter>
+      </Layout>
   );
 }
