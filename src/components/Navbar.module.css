@@ -1,3 +1,11 @@
+* {
+    user-select: none;
+}
+
+.userDropdownName {
+    user-select: text;
+}
+
 .headerNav {
     position: fixed;
     top: 0;
@@ -6,13 +14,9 @@
     z-index: 100;
     width: 100%;
     backdrop-filter: saturate(130%) blur(8px);
-    background: linear-gradient(
-            180deg,
-            rgba(30, 30, 30, 0.95),
-            rgba(15, 15, 15, 0.95)
-    );
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+    background: linear-gradient(180deg, rgba(30,30,30,0.95), rgba(15,15,15,0.95));
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.6);
 }
 
 .navContainer {
@@ -24,7 +28,7 @@
     padding: 10px 20px;
 }
 
-.logoNav{
+.logoNav {
     justify-self: start;
     cursor: pointer;
 }
@@ -35,7 +39,7 @@
     transition: 0.2s ease;
 }
 
-.logoNav:hover img{
+.logoNav:hover img {
     transform: scale(1.1);
 }
 
@@ -56,30 +60,30 @@
     font-weight: 600;
 }
 
-.username:hover{
+.username:hover {
     color: rgb(150,150,150);
 }
 
-.a{
+.a {
     cursor: pointer;
     color: white;
     transition: 0.2s ease;
 }
 
-.a:hover{
+.a:hover {
     transform: scale(1.1);
     color: rgb(150,150,150);
 }
 
-.cerrar{
+.cerrar {
     font-size: 15px;
     display: block;
     margin: 0;
     cursor: pointer;
 }
 
-.modaloverlay{
-    position:fixed;
+.modaloverlay {
+    position: fixed;
     display: flex;
     width: 100vw;
     height: 100vh;
@@ -91,10 +95,10 @@
     align-items: center;
     top: 0;
     left: 0;
-    background: rgba(0, 0, 0, 0.5);
+    background: rgba(0,0,0,0.5);
 }
 
-.modal{
+.modal {
     background: #1e1e1e;
     padding: 24px;
     border-radius: 12px;
@@ -105,46 +109,40 @@
     animation: fadeInScale 0.18s ease-out;
 }
 
-.modalbuttons{
+.modalbuttons {
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 15px;
 }
 
-.cancelar{
+.cancelar {
     width: 125px;
     transition: 0.2s ease;
     border: 1px solid transparent;
     background: #555;
 }
 
-.cancelar:hover{
+.cancelar:hover {
     background: #666;
     border-color: white;
 }
 
-.confirmar{
+.confirmar {
     background: #e11d48;
     width: 125px;
     border: 1px solid transparent;
     transition: 0.2s ease;
 }
 
-.confirmar:hover{
+.confirmar:hover {
     background: #be123c;
     border-color: white;
 }
 
 @keyframes fadeInScale {
-    0% {
-        opacity: 0;
-        transform: scale(0.85);
-    }
-    100% {
-        opacity: 1;
-        transform: scale(1);
-    }
+    0% { opacity: 0; transform: scale(0.85); }
+    100% { opacity: 1; transform: scale(1); }
 }
 
 @keyframes fadeOverlay {
@@ -152,7 +150,6 @@
     to { opacity: 1; }
 }
 
-/* Clases nuevas para el avatar y el dropdown */
 .userMenu {
     position: relative;
     display: flex;
@@ -161,15 +158,27 @@
 
 .avatarButton {
     border: none;
-    background: transparent;
+    background: none !important;
     padding: 0;
     cursor: pointer;
+    outline: none !important;
+    -webkit-tap-highlight-color: transparent;
+    border-radius: 9999px;
+}
+
+.avatarButton:hover,
+.avatarButton:active,
+.avatarButton:focus-visible,
+.avatarButton:focus {
+    background: none !important;
+    outline: none !important;
+    box-shadow: none !important;
 }
 
 .avatarCircle {
     width: 32px;
     height: 32px;
-    border-radius: 9999px;
+    border-radius: 9999px !important;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -178,13 +187,14 @@
     color: #ffffff;
     padding: 4px;
     text-transform: uppercase;
-    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.12);
+    background: inherit;
+    box-shadow: 0 0 0 2px rgba(255,255,255,0.12);
     transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
 }
 
 .avatarButton:hover .avatarCircle {
     transform: scale(1.04);
-    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.16);
+    box-shadow: 0 0 0 3px rgba(255,255,255,0.16);
 }
 
 .userDropdown {
@@ -195,8 +205,8 @@
     background: #292929;
     border-radius: 12px;
     padding: 8px;
-    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.65);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 18px 45px rgba(0,0,0,0.65);
+    border: 1px solid rgba(255,255,255,0.08);
     display: flex;
     flex-direction: column;
     gap: 4px;
@@ -218,14 +228,14 @@
 }
 
 .userDropdownItem:hover {
-    background: rgba(55, 65, 81, 0.95);
+    background: rgba(55,65,81,0.95);
     color: #ffffff;
     transform: translateY(-1px);
 }
 
 .userDropdownHeader {
     padding: 8px 10px 11px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
     margin-bottom: 4px;
 }
 
@@ -234,4 +244,5 @@
     font-weight: 600;
     color: #f9fafb;
     white-space: nowrap;
+    user-select: text;
 }
