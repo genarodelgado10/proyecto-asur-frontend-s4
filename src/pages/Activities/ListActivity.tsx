@@ -54,6 +54,7 @@ export default function ActividadesListadoPage() {
     const [actividadSeleccionada, setActividadSeleccionada] = useState<Actividad | null>(null);
     const [mostrarModalEditar, setMostrarModalEditar] = useState(false);
     const [cargandoToggleId, setCargandoToggleId] = useState<number | null>(null);
+    
     const [editarError, setEditarError] = useState("");
 
     // Modal Detalles
@@ -71,7 +72,7 @@ export default function ActividadesListadoPage() {
     const [formInscripcion, setFormInscripcion] = useState(false);
     const [formFechaApertura, setFormFechaApertura] = useState("");
     const [formCosto, setFormCosto] = useState(0);
-    const [formTipoPago, setFormTipoPago] = useState("");
+    const [formTipoPago, setFormTipoPago] = useState<string>("SIN_PAGO");
     const [formObservaciones, setFormObservaciones] = useState("");
     const [formIdTipo, setFormIdTipo] = useState(tipos[0]?.id ?? "");
     const [formIdEspacio, setFormIdEspacio] = useState(espacios[0]?.id ?? "");
@@ -145,6 +146,18 @@ export default function ActividadesListadoPage() {
             fetchUser();},[])
     useEffect(() => {  fetchCatalogos();}, []);
     useEffect(() => { fetchActividades();}, [pagina, nombreFilter,costoFilter,tipoActividadFilter,estadoFilter,inscripcionFilter]);
+    useEffect(() => {
+    if (!actividadSeleccionada) return;
+
+    setFormCosto(actividadSeleccionada.costo ?? 0);
+    setFormTipoPago(actividadSeleccionada.tipoPago ?? "SIN_PAGO");
+    setFormFechaAct(actividadSeleccionada.fecha);
+    setFormHoraAct(actividadSeleccionada.hora);
+    setFormDuracion(actividadSeleccionada.duracion);
+    setFormInscripcion(actividadSeleccionada.inscripcion);
+    setFormFechaApertura(actividadSeleccionada.fechaInscripcion ?? "");
+    }, [actividadSeleccionada]);
+
 
     const getNombreTipo = (id: number) => tipos.find(t => t.id === id)?.tipo_act_nombre || `ID: ${id}`;
     const getNombreEspacio = (id: number) => espacios.find(e => e.id === id)?.nombre || `ID: ${id}`;
@@ -226,11 +239,55 @@ const handleReporte = async () => {
     a.remove();
     URL.revokeObjectURL(url);
 };
+const handleCostoChange = (value: string) => {
+    const num = Number(value);
+    setFormCosto(isNaN(num) ? 0 : num);
 
+    if (value === "" || isNaN(num)) {
+        setFormCosto(0);
+        setFormTipoPago("SIN_PAGO");
+        return;
+    }
+    if (formCosto === 0 && formTipoPago && formTipoPago !== "SIN_PAGO") {
+    setEditarError("Si el costo es 0, solo puede seleccionar SIN_PAGO.");
+    return;
+    }
+};
     const handleGuardarCambios = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!actividadSeleccionada) return;
-
+    if (!formFechaAct) {
+        setEditarError("La fecha de la actividad es obligatoria.");
+        return;
+    }
+    if (!formHoraAct) {
+        setEditarError("La hora de la actividad es obligatoria.");
+        return;
+    }
+    if (formDuracion <= 0) {
+        setEditarError("La duración debe ser mayor a 0.");
+        return;
+    }
+    if (formCosto < 0) {
+        setEditarError("El costo no puede ser menor a 0.");
+        return;
+    }
+    if (formCosto === 0 && formTipoPago && formTipoPago !== "SIN_PAGO") {
+        setEditarError("Si el costo es 0, solo puede seleccionar -sin pago-.");
+        return;
+    }
+    if (formCosto > 0 && (!formTipoPago || formTipoPago === "SIN_PAGO")) {
+        setEditarError("Debe seleccionar un tipo de pago válido cuando el costo es mayor a 0.");
+        return;
+    }
+    if (formInscripcion && !formFechaApertura) {
+        setEditarError("Debe ingresar la fecha de apertura de inscripción.");
+        return;
+    }
+    if (formInscripcion && formFechaApertura > formFechaAct) {
+        setEditarError("La fecha de apertura no puede ser posterior a la fecha de la actividad.");
+        return;
+    }
     const payload = {
         nombre: actividadSeleccionada.nombre,
         descripcion: formDescripcion,
@@ -337,10 +394,7 @@ const handleReporte = async () => {
                                         <option value={tipo.id} className={styles.option}>{tipo.tipo_act_nombre}</option>
                                     ))}
                                     </>
-                                ):(
-                                    <>
-                                    </>
-                                )}
+                                ):( <> </> )}
 
                             </select>
                         </div>
@@ -523,8 +577,11 @@ const handleReporte = async () => {
                                 <div className={styles.formRow}>
                                     <label className={styles.formFieldFlex1}>
                                         Costo ($)
-                                        <input type="number" value={formCosto} onChange={e => setFormCosto(Number(e.target.value))} />
-                                    </label>
+                                        <input 
+                                        type="number"
+                                        value={formCosto}
+                                        onChange={(e) => handleCostoChange(e.target.value)}
+                                        /></label>
                                     <label className={styles.formFieldFlex1}>
                                         Duración (hs)
                                         <input type="number" value={formDuracion} onChange={e => setFormDuracion(Number(e.target.value))} />
@@ -534,11 +591,15 @@ const handleReporte = async () => {
                                 <div className={styles.formRow}>
                                     <label className={styles.formFieldFlex1}>
                                         Tipo Pago
-                                        <select value={formTipoPago} onChange={e => setFormTipoPago(e.target.value)}>
+                                        <select
+                                            value={formTipoPago ?? ""}
+                                            onChange={(e) =>
+                                                setFormTipoPago(e.target.value === "" ? "SIN_PAGO" : e.target.value)}>
                                             <option value="EFECTIVO">Efectivo</option>
                                             <option value="TRANSFER">Transferencia</option>
                                             <option value="DEBITO">Débito</option>
                                             <option value="CREDITO">Crédito</option>
+                                            <option value="SIN_PAGO">Sin pago</option>
                                         </select>
                                     </label>
                                     <label className={styles.checkboxRow}>
