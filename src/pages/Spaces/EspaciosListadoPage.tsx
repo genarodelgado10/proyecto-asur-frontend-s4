@@ -3,7 +3,7 @@ import styles from "./EspaciosListadoPage.module.css";
 import { obtainUserAuth } from "@/api/authService";
 import { useNavigate } from "react-router-dom";
 import Navbar from "@/components/Navbar";
-
+import type { Usuario } from "@/types/UsuarioResponse";
 /* Tipos */
 type FiltroEstado = "todos" | "activos" | "inactivos";
 
@@ -71,11 +71,27 @@ const BASE_URL= import.meta.env.VITE_API_BASE;
 
 const API = `${BASE_URL}/espacios`;
 
+const commonOpts: RequestInit = {
+    credentials: "include",
+    headers: { "Content-Type": "application/json" },
+};
+
 export default function EspaciosListadoPage() {
     const navigate = useNavigate();
 
 
-    useEffect(() => { void obtainUserAuth(); }, []);
+    const [user, setUser] = useState<Usuario | null>(null);
+
+    useEffect(() => {
+        (async () => {
+            try {
+                const u = await obtainUserAuth();
+                setUser(u);
+            } catch {
+                setUser(null);
+            }
+        })();
+    }, []);
 
     const [items, setItems] = useState<Espacio[]>([]);
     const [error, setError] = useState("");
@@ -96,6 +112,9 @@ export default function EspaciosListadoPage() {
     const [editOpen, setEditOpen] = useState<EditForm | null>(null);
 
     const [updateOk, setUpdateOk] = useState<string | null>(null); // nombre del espacio actualizado
+
+    const tienePermiso = () =>
+        user?.tipoUsuario === "ADMIN" || user?.tipoUsuario === "AUXILIAR_ADMINISTRATIVO";
 
 
     const openEditar = (e: Espacio) => {
@@ -176,6 +195,48 @@ export default function EspaciosListadoPage() {
         } catch (err) {
             setError("No se pudo cargar el listado de espacios.");
             setErrorDetail(err instanceof Error ? err.message : String(err));
+        }
+    };
+
+    const handleReporteEspacios = async () => {
+        try {
+            const qs = new URLSearchParams();
+
+            let estadoParam: string | null = null;
+            if (fEstado === "activos") estadoParam = "true";
+            else if (fEstado === "inactivos") estadoParam = "false";
+
+            if (estadoParam !== null) qs.set("estado", estadoParam);
+            if (fNombre.trim()) qs.set("nombre", fNombre.trim());
+
+            const qsStr = qs.toString();
+            const url = `${BASE_URL}/reportes/espacios/xlsx${qsStr ? `?${qsStr}` : ""}`;
+
+            const res = await fetch(url, {
+                ...commonOpts,
+                method: "GET",
+            });
+
+            if (!res.ok) {
+                console.error("Error al generar reporte de espacios");
+                return;
+            }
+
+            const blob = await res.blob();
+
+            const { URL: UrlCtor } = window;
+            const href = UrlCtor.createObjectURL(blob);
+
+            const link = document.createElement("a");
+            link.href = href;
+            link.download = "reporte_espacios.xlsx";
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+
+            UrlCtor.revokeObjectURL(href);
+        } catch (e) {
+            console.error(e);
         }
     };
 
@@ -352,7 +413,22 @@ export default function EspaciosListadoPage() {
                     </tr>
                 )}
                 </tbody>
+
+
+
             </table>
+
+            {tienePermiso() && (
+                <div className={styles.reporte}>
+                    <button
+                        onClick={handleReporteEspacios}
+                        className={styles.reportBtn}
+                    >
+                        Descargar reporte
+                        <img src="/download.svg" />
+                    </button>
+                </div>
+            )}
 
             <div className={styles.pagination}>
                 <button

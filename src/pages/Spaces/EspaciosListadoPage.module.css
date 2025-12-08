@@ -367,3 +367,29 @@
     opacity: 0.6;
     cursor: not-allowed;
 }
+
+/* Estilos Boton Reportes */
+
+.reporte {
+    display: flex;
+    justify-content: flex-end;
+    width: 100%;
+    margin: 10px 0 6px;
+}
+.reportBtn{
+    display: flex;
+    justify-content: center;
+    margin: 10px;
+    align-items: center;
+    background-color: #22c55e;
+    color: black;
+    gap: 7px;
+    height: 40px;
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    transition: 0.2s ease;
+}
+.reportBtn:hover{
+    background-color: #16a34a;
+    border-color: white;
+}
