@@ -208,6 +208,15 @@ export default function Navbar() {
                                 <a
                                     onClick={(e) => {
                                         e.preventDefault();
+                                        goTo("/user/data");
+                                    }}
+                                    className={styles.a}
+                                >
+                                    Usuario
+                                </a>
+                                <a
+                                    onClick={(e) => {
+                                        e.preventDefault();
                                         goTo("/activity");
                                     }}
                                     className={styles.a}
@@ -237,6 +246,15 @@ export default function Navbar() {
                                     className={styles.a}
                                 >
                                     Inicio
+                                </a>
+                                <a
+                                    onClick={(e) => {
+                                        e.preventDefault();
+                                        goTo("/user/data");
+                                    }}
+                                    className={styles.a}
+                                >
+                                    Usuario
                                 </a>
                                 <a
                                     onClick={(e) => {
