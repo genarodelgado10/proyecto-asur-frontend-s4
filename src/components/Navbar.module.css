@@ -1,4 +1,7 @@
-* {
+.headerNav, .navContainer, .logoNav, .logoNav img, .navCenter, .userNav,
+.username, .a, .cerrar, .modaloverlay, .modal, .modalbuttons,
+.cancelar, .confirmar, .userMenu, .avatarButton, .avatarCircle,
+.userDropdown, .userDropdownItem, .userDropdownHeader {
     user-select: none;
 }
 
@@ -158,10 +161,10 @@
 
 .avatarButton {
     border: none;
-    background: none !important;
+    background: none;
     padding: 0;
     cursor: pointer;
-    outline: none !important;
+    outline: none;
     -webkit-tap-highlight-color: transparent;
     border-radius: 9999px;
 }
@@ -170,15 +173,15 @@
 .avatarButton:active,
 .avatarButton:focus-visible,
 .avatarButton:focus {
-    background: none !important;
-    outline: none !important;
-    box-shadow: none !important;
+    background: none;
+    outline: none;
+    box-shadow: none;
 }
 
 .avatarCircle {
     width: 32px;
     height: 32px;
-    border-radius: 9999px !important;
+    border-radius: 9999px;
     display: flex;
     align-items: center;
     justify-content: center;
