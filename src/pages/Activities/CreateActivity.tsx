@@ -21,18 +21,20 @@ const CreateActivity = () => {
     requiereInsc: false,
     fechaInsc: "",
     costo: "",
-    tipoPago: "",
     observaciones: "",
   });
 
   const [tiposActividad, setTiposActividad] = useState<TipoActividad[]>([]);
   const [espacios, setEspacios] = useState<{ id: number; nombre: string }[]>([]);
+  const [formTipoPago, setFormTipoPago] = useState<string>("SIN_PAGO");
   const [error, setError] = useState<string>("");
 
   const tiposPago = [
     { label: "Efectivo", value: "EFECTIVO" },
     { label: "Transferencia", value: "TRANSFER" },
     { label: "Débito", value: "DEBITO" },
+    { label: "Crédito", value: "CREDITO" },
+    { label: "Sin pago", value: "SIN_PAGO" },
   ];
 
   useEffect(() => {
@@ -108,6 +110,13 @@ const CreateActivity = () => {
     const { name, value, type } = e.target;
     const checkedValue =
       type === "checkbox" ? (e.target as HTMLInputElement).checked : value;
+
+    if (name === "costo") {
+      const costoNum = Number(value);
+      if (costoNum === 0) {
+        setFormTipoPago("SIN_PAGO");
+      }
+    }
 
     setFormData({
       ...formData,
@@ -188,7 +197,6 @@ const CreateActivity = () => {
       }
     }
 
-
     if (!formData.duracion) {
       setError("Debes ingresar la duración de la actividad.");
       return;
@@ -223,13 +231,13 @@ const CreateActivity = () => {
       return;
     }
 
-    if (costoNum > 0 && !formData.tipoPago) {
-      setError("Debe seleccionar un tipo de pago cuando el costo es mayor a 0.");
+    if (costoNum > 0 && (!formTipoPago || formTipoPago === "SIN_PAGO")) {
+      setError("Debe seleccionar un tipo de pago válido cuando el costo es mayor a 0.");
       return;
     }
 
-    if (formData.tipoPago && costoNum === 0) {
-      setError("Debe ingresar un costo mayor a 0 si selecciona una forma de pago.");
+    if (costoNum === 0 && formTipoPago !== "SIN_PAGO") {
+      setError("Si el costo es 0, solo puede seleccionar -sin pago-.");
       return;
     }
 
@@ -255,7 +263,7 @@ const CreateActivity = () => {
           inscripcion: formData.requiereInsc,
           fecha_apertura: formData.requiereInsc ? formData.fechaInsc : null,
           costo: formData.costo ? Number(formData.costo) : 0,
-          tipo_pago: formData.costo ? formData.tipoPago : null,
+          tipo_pago: formTipoPago,
           observaciones: formData.observaciones || null
         }),
       });
@@ -289,7 +297,6 @@ const CreateActivity = () => {
         requiereInsc: false,
         fechaInsc: "",
         costo: "",
-        tipoPago: "",
         observaciones: "",
       });
     } catch (error: unknown) {
@@ -421,8 +428,8 @@ const CreateActivity = () => {
           <label>Tipo de pago:</label>
           <select
             name="tipoPago"
-            value={formData.tipoPago}
-            onChange={handleChange}
+            value={formTipoPago}
+            onChange={(e) => setFormTipoPago(e.target.value)}
             className={styles.select}
           >
             <option value="">Selecciona una opción</option>
