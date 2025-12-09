@@ -614,28 +614,6 @@ export default function ReservasListadoPage() {
                 <h1 className={styles.title}>Listado de Reservas de Espacios</h1>
             </div>
 
-            {/* Mensaje de error */}
-            {error && (
-                <div className={styles.errorBar}>
-                    <div>
-                        <div>{error}</div>
-                        {errorDetail && (
-                            <div className={styles.errorDetail}>{errorDetail}</div>
-                        )}
-                    </div>
-                    <div>
-                        <button
-                            className={styles.btnGhost}
-                            onClick={() => {
-                                setError("");
-                                setErrorDetail("");
-                            }}
-                        >
-                            Ocultar
-                        </button>
-                    </div>
-                </div>
-
                 {/* Mensaje de error */}
                 {error && (
                     <div className={styles.errorBar}>
@@ -1052,7 +1030,6 @@ export default function ReservasListadoPage() {
                             </div>
                         </div>
                     </div>
-                </div>
             )}
         </motion.div>
         </>
