@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import Navbar from '@/components/Navbar';
 import styles from "./ListActivity.module.css"; 
 import type { Usuario } from "@/types/UsuarioResponse";
+import { AnimatePresence, motion } from "framer-motion";
 import { obtainUserAuth } from "@/api/authService";
 
 const BASE_URL = import.meta.env.VITE_API_BASE;
@@ -275,7 +276,10 @@ const handleReporte = async () => {
     return (
         <>
             <Navbar />
-            <div className={styles.body}>
+            <motion.div className={styles.body}
+            initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.2 }}>
                 <div className={styles.card}>
                     <h1 className={styles.title}>Gestión de Actividades</h1>
                     <div className={styles.filter}>
@@ -349,7 +353,10 @@ const handleReporte = async () => {
                         <>
                             {/* TABLA */}
                             <div className={styles.tableWrapper}>
-                            <table className={styles.table}>
+                            <motion.table className={styles.table}
+                            initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.2 }}>
                                 <thead>
                                     <tr>
                                         <th>Actividad</th> 
@@ -364,8 +371,12 @@ const handleReporte = async () => {
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    {actividadesPagina.map((act) => (
-                                        <tr key={act.id}>
+                                    <AnimatePresence>
+                                        {actividadesPagina.map((act) => (
+                                        <motion.tr key={act.id}
+                                        initial={{ opacity: 0, y: 10 }}
+                                        animate={{ opacity: 1, y: 0 }}
+                                        transition={{ duration: 0.2 }}>
                                             <td>
                                                 <div className={styles.activityMainText}>{act.nombre}</div>
                                                 <div className={styles.activityDetailText}>{act.descripcion}</div>
@@ -399,13 +410,15 @@ const handleReporte = async () => {
                                                     <span className={styles.slider} />
                                                 </label>
                                             </td>
-                                        </tr>
+                                        </motion.tr>
                                     ))}
+                                    </AnimatePresence>
+                                    
                                     {actividadesPagina.length === 0 && (
                                         <tr><td colSpan={8} className={styles.noData}>Sin actividades registradas</td></tr>
                                     )}
                                 </tbody>
-                            </table>
+                            </motion.table>
                             </div>
                             {tienePermiso() ? (
                                 <>
@@ -657,7 +670,7 @@ const handleReporte = async () => {
                         </div>
                     </div>
                 )}
-            </div>
+            </motion.div>
         </>
     );
 }

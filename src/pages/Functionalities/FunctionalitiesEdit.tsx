@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
 import { useNavigate, useParams } from "react-router-dom";
+import { motion } from "framer-motion";
 import {
   obtenerFuncionalidad,
   actualizarFuncionalidad,
@@ -81,7 +82,10 @@ export default function FunctionalitiesEdit() {
 
   return (
     <div className={styles.page}>
-      <div className={styles.card}>
+      <motion.div className={styles.card}
+      initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.2 }}>
         <img src={logo} alt="Logo ASUR" className={styles.logo} />
         <h1 className={styles.title}>Modificar Funcionalidad</h1>
 
@@ -160,7 +164,7 @@ export default function FunctionalitiesEdit() {
             )}
           </>
         )}
-      </div>
+      </motion.div>
     </div>
   );
 }

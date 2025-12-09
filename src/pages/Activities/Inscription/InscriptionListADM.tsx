@@ -5,6 +5,7 @@ import type { TipoActividadRsp } from "@/types/TipoActividadRsp";
 import type {Usuario} from "@/types/UsuarioResponse";
 import { useState, useEffect } from "react";
 import type { ActividadResponse } from "@/types/ActividadResponse";
+import { AnimatePresence, motion } from "framer-motion";
 
 export default function InscriptionListADM(){
     const [inscriptions, setInscriptions] = useState<InscriptionResponse[]>();
@@ -112,7 +113,10 @@ export default function InscriptionListADM(){
     return(
         <>
         <Navbar/>
-        <div className={styles.div}>
+        <motion.div className={styles.div}
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.2 }}>
             <h2>Inscripciones</h2>
             <div className={styles.filter}>
                         <div className={styles.filterItem}>
@@ -181,13 +185,19 @@ export default function InscriptionListADM(){
                     <tbody>
                         {inscripcionesPaginadas.map(inscription =>(
                             <>
-                            <tr className={styles.tr}>
+                            <AnimatePresence>
+                                <motion.tr className={styles.tr}
+                                initial={{ opacity: 0, y: 10 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                transition={{ duration: 0.2 }}>
                                 <td className={styles.td}>{activitiesMap[inscription.idActividad]?.nombre ?? "Cargando..."}</td>
                                 <td className={styles.td}>{tiposMap[activitiesMap[inscription.idActividad]?.idTipoActividad]?.tipo_act_nombre ?? "Cargando..."}</td>
                                 <td className={styles.td}>{usuariosMap[inscription.idUsuario]?.correo ?? "Cargando..."}</td>
                                 <td className={styles.td}>{inscription.fechaInscripcion}</td>
                                 <td className={styles.td}>{inscription.insCancelada ? ("Si"):("No")}</td>
-                            </tr>
+                            </motion.tr>
+                            </AnimatePresence>
+                            
                             </>
                         ))}
                     </tbody>
@@ -212,7 +222,7 @@ export default function InscriptionListADM(){
                     </div>
                     
                     </div>
-        </div>
+        </motion.div>
         </>
     );
 }

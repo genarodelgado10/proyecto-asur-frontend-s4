@@ -6,6 +6,7 @@ import Navbar from "@/components/Navbar";
 import type { PaisResponse } from "@/types/PaisResponse";
 import type { DepartamentoResponse } from "@/types/DepartamentoResponse";
 import type { CiudadResponse } from "@/types/CiudadResponse";
+import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 export default function Me(){
     const [user, setUser] = useState<Usuario | null>(null);
@@ -96,7 +97,10 @@ export default function Me(){
     return (
         <>
         <Navbar/>
-        <div className={styles.div}>
+        <motion.div className={styles.div}
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.2 }}>
             <h2>Información sobre el usuario</h2>
 
             <div className={styles.data}>
@@ -159,7 +163,7 @@ export default function Me(){
                 <button onClick={handleModificar} className={styles.modificar}>Modificar</button>
                 <button onClick={handleVolver} className={styles.volver}>Volver</button>
             </div>  
-        </div>
+        </motion.div>
         </>
     );
 }

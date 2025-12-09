@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import styles from "./MenuActivity.module.css"; 
 import Navbar from "@/components/Navbar";
@@ -41,7 +42,11 @@ export default function MenuActivity() {
   return (
     <>
       <Navbar />
-      <div className={styles.pageLarge}>
+      <motion.div className={styles.pageLarge}
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.2 }}
+      >
         <div className={styles.card}>
           <img src={logo} alt="Logo ASUR" className={styles.logo} />
 
@@ -90,7 +95,7 @@ export default function MenuActivity() {
             </button>
           </div>
         </div>
-      </div>
+      </motion.div>
     </>
   );
 }

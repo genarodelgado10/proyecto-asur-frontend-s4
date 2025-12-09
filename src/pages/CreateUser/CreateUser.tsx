@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import type { FormEvent, ChangeEvent } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import styles from "./CreateUser.module.css";
+import { motion } from "framer-motion";
 
 import type { PaisResponse } from "@/types/PaisResponse";
 import type { CiudadResponse } from "@/types/CiudadResponse";
@@ -422,7 +423,10 @@ export default function CreateUser() {
 
   return (
     <div className={styles.page}>
-      <div className={styles.card}>
+      <motion.div className={styles.card}
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.2 }}>
         <img
           src="/android-chrome-512x512.png"
           alt="Logo ASUR"
@@ -906,7 +910,7 @@ export default function CreateUser() {
             </div>
           </div>
         )}
-      </div>
+      </motion.div>
     </div>
   );
 }

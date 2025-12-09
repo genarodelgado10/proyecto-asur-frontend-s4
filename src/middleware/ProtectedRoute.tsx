@@ -1,5 +1,6 @@
 import {useEffect, useState} from "react";
 import type {ReactElement} from "react";
+import { motion } from "framer-motion";
 import {Navigate} from "react-router-dom";
 import {isUserAuth, obtainUserAuth} from "@/api/authService";
 import styles from "./ProtectedRoute.module.css"
@@ -44,9 +45,12 @@ export default function ProtectedRoute({ element, roles}: ProtectedRouteProps) {
     }, []);
 
     if(authorized === null){
-        return <div className={styles.div}>
+        return <motion.div className={styles.div}
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.2 }}>
             <img src="/android-chrome-512x512.png" className={styles.logo}/>
-            </div>;
+            </motion.div>;
     }
       if (!authorized) {
     return <Navigate to="/login" replace />;

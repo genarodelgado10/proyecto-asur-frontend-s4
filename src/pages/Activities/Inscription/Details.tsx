@@ -5,6 +5,8 @@ import type { TipoActividadRsp } from "@/types/TipoActividadRsp.ts";
 import type { EspacioResponse } from "@/types/EspacioResponse.ts";
 import { useNavigate, useLocation } from "react-router-dom";
 import Navbar from "@/components/Navbar";
+import { motion } from "framer-motion";
+
 const API_BASE = import.meta.env.VITE_API_BASE;
 
 export default function Details(){
@@ -60,7 +62,10 @@ export default function Details(){
     return(
         <>
         <Navbar/>
-        <div className={styles.div}>
+        <motion.div className={styles.div}
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.2 }}>
             <h1>Detalles</h1>
             <div className={styles.data}>
                 <div className={styles.izq}>
@@ -93,7 +98,7 @@ export default function Details(){
                 <button onClick={() =>{navigate("/activity/inscription/me")}} className={styles.return}>Volver</button>
                 <button onClick={() =>{handleCancel(idActividad)}} className={styles.cancel}>Cancelar Inscripcion</button>
             </div>
-        </div>
+        </motion.div>
             
         </>
     );
