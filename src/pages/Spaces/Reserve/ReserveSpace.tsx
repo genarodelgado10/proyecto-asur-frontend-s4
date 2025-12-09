@@ -1,13 +1,13 @@
 import { useState, useMemo, type FormEvent } from "react";
 import styles from "./ReserveSpace.module.css";
 import { useNavigate } from "react-router-dom";
-import type { Espacio } from "./espaciosShared";
+import type { Espacio } from "@/pages/Spaces/espaciosShared";
 import { motion } from "framer-motion";
 import {
     isApiEspacioArray,
     mapApiToEspacio,
     ESPACIOS_API,
-} from "./espaciosShared";
+} from "@/pages/Spaces/espaciosShared";
 import Navbar from "@/components/Navbar";
 
 const API_BASE = "http://localhost:8080";
