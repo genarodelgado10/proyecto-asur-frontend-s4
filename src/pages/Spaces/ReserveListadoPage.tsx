@@ -15,6 +15,12 @@ import Navbar from "@/components/Navbar";
 
 const API_BASE = "http://localhost:8080";
 const RESERVAS_API = `${API_BASE}/reservaespacios`;
+const REPORTES_API = `${API_BASE}/reportes`;
+
+const commonOpts: RequestInit = {
+    credentials: "include",
+    headers: { "Content-Type": "application/json" },
+};
 
 /* Tipos para reservas  */
 
@@ -247,6 +253,25 @@ export default function ReservasListadoPage() {
 
     /* Carga de reservas  */
 
+
+
+    const buildReservasQueryString = () => {
+        const qs = new URLSearchParams();
+
+        if (fTipo === "reservas") {
+            qs.set("resCancelada", "false");
+        } else if (fTipo === "cancelaciones") {
+            qs.set("resCancelada", "true");
+        }
+
+        if (fFechaDesde) qs.set("fechaDesde", fFechaDesde);
+        if (fFechaHasta) qs.set("fechaHasta", fFechaHasta);
+
+        fEspaciosIds.forEach((id) => qs.append("espaciosIds", id));
+
+        return qs.toString();
+    };
+
     const fetchReservas = async () => {
         try {
             setLoading(true);
@@ -300,6 +325,40 @@ export default function ReservasListadoPage() {
             setErrorDetail(err instanceof Error ? err.message : String(err));
         } finally {
             setLoading(false);
+        }
+    };
+
+    // Reporte de Reserva Espacios
+    const handleReporteReservas = async () => {
+        try {
+            const qsStr = buildReservasQueryString();
+            const url = `${REPORTES_API}/reservas/xlsx${qsStr ? `?${qsStr}` : ""}`;
+
+            const res = await fetch(url, {
+                ...commonOpts,
+                method: "GET",
+            });
+
+            if (!res.ok) {
+                console.error("Error al generar reporte de reservas de espacios");
+                return;
+            }
+
+            const blob = await res.blob();
+
+            const { URL: UrlCtor } = window;
+            const href = UrlCtor.createObjectURL(blob);
+
+            const link = document.createElement("a");
+            link.href = href;
+            link.download = "reporte_reservas_espacios.xlsx";
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+
+            UrlCtor.revokeObjectURL(href);
+        } catch (e) {
+            console.error(e);
         }
     };
 
@@ -576,268 +635,354 @@ export default function ReservasListadoPage() {
                         </button>
                     </div>
                 </div>
-            )}
 
-            {/* Filtros solo para admin/auxiliar */}
-            {esAdminLike && (
-                <>
-                    <div className={styles.filterBar}>
-                        <label className={styles.filterLabel}>Fecha desde</label>
-                        <input
-                            type="date"
-                            className={styles.input}
-                            value={fFechaDesde}
-                            onChange={(e) => setFFechaDesde(e.target.value)}
-                        />
-
-                        <label className={styles.filterLabel}>Fecha hasta</label>
-                        <input
-                            type="date"
-                            className={styles.input}
-                            value={fFechaHasta}
-                            onChange={(e) => setFFechaHasta(e.target.value)}
-                        />
-
-                        <label className={styles.filterLabel}>Tipo</label>
-                        <select
-                            className={styles.select}
-                            value={fTipo}
-                            onChange={(e) => setFTipo(e.target.value as FiltroTipo)}
-                        >
-                            <option value="todas">Reservas y cancelaciones</option>
-                            <option value="reservas">Solo reservas</option>
-                            <option value="cancelaciones">Solo canceladas</option>
-                        </select>
-
-                        <label className={styles.filterLabel}>Espacios</label>
-                        <select
-                            multiple
-                            className={styles.select}
-                            value={fEspaciosIds}
-                            onChange={handleChangeEspacios}
-                            style={{ minWidth: 160, minHeight: 70 }}
-                        >
-                            {espacios.map((e) => (
-                                <option key={e.id} value={String(e.id)}>
-                                    {e.nombre}
-                                </option>
-                            ))}
-                        </select>
-                    </div>
-
-                    {/* Fila de acciones de filtros */}
-                    <div className={styles.filterActions}>
-                        <button
-                            className={styles.btnPrimary}
-                            onClick={() => void fetchReservas()}
-                            disabled={loading}
-                        >
-                            {loading ? "Buscando..." : "Aplicar filtros"}
-                        </button>
-
-                        <button
-                            className={styles.btnGhost}
-                            type="button"
-                            onClick={handleLimpiarFiltros}
-                        >
-                            Limpiar
-                        </button>
-                    </div>
-
-                    {/* Errores de espacios */}
-                    {errorEspacios && (
-                        <div className={styles.errorBar}>
-                            <div>{errorEspacios}</div>
+                {/* Mensaje de error */}
+                {error && (
+                    <div className={styles.errorBar}>
+                        <div>
+                            <div>{error}</div>
+                            {errorDetail && (
+                                <div className={styles.errorDetail}>{errorDetail}</div>
+                            )}
                         </div>
-                    )}
-                </>
-            )}
+                        <div>
+                            <button
+                                className={styles.btnGhost}
+                                onClick={() => {
+                                    setError("");
+                                    setErrorDetail("");
+                                }}
+                            >
+                                Ocultar
+                            </button>
+                        </div>
+                    </div>
+                )}
 
-            {/* Resumen */}
-            <div style={{ marginBottom: 8, fontSize: 13, color: "#ccc" }}>
-                <strong>Total registros:</strong> {totalReservas} —{" "}
-                <strong>Activas:</strong> {totalActivas} —{" "}
-                <strong>Canceladas:</strong> {totalCanceladas}
-            </div>
+                {/* Filtros solo para admin/auxiliar */}
+                {esAdminLike && (
+                    <>
+                        <div className={styles.filterBar}>
+                            <label className={styles.filterLabel}>Fecha desde</label>
+                            <input
+                                type="date"
+                                className={styles.input}
+                                value={fFechaDesde}
+                                onChange={(e) => setFFechaDesde(e.target.value)}
+                            />
 
-            {/* Tabla */}
-            <table className={styles.table}>
-                <thead>
-                <tr>
-                    <th>Fecha</th>
-                    <th>Hora</th>
-                    <th>Espacio</th>
-                    {esAdminLike && <th>ID Usu</th>}
-                    <th>Duración (h)</th>
-                    <th>Cant. pers</th>
-                    <th>Imp. pagado</th>
-                    <th>Imp. total</th>
-                    <th>Saldo Pend</th>
-                    <th>Estado Reserva</th>
-                    <th>Cancelar</th>
-                </tr>
-                </thead>
-                <tbody>
-                {pageSlice.map((r) => {
-                    const nombreEspacio =
-                        r.espacioNombre ||
-                        (r.espacioId != null
-                            ? espaciosIndex.get(r.espacioId) ?? "-"
-                            : "-");
+                            <label className={styles.filterLabel}>Fecha hasta</label>
+                            <input
+                                type="date"
+                                className={styles.input}
+                                value={fFechaHasta}
+                                onChange={(e) => setFFechaHasta(e.target.value)}
+                            />
 
-                    const usuarioDisplay =
-                        r.usuarioId != null ? `#${r.usuarioId}` : "-";
+                            <label className={styles.filterLabel}>Tipo</label>
+                            <select
+                                className={styles.select}
+                                value={fTipo}
+                                onChange={(e) => setFTipo(e.target.value as FiltroTipo)}
+                            >
+                                <option value="todas">Reservas y cancelaciones</option>
+                                <option value="reservas">Solo reservas</option>
+                                <option value="cancelaciones">Solo canceladas</option>
+                            </select>
 
-                    let estadoTexto: string;
-                    let estadoClass: string;
+                            <label className={styles.filterLabel}>Espacios</label>
+                            <select
+                                multiple
+                                className={styles.select}
+                                value={fEspaciosIds}
+                                onChange={handleChangeEspacios}
+                                style={{minWidth: 160, minHeight: 70}}
+                            >
+                                {espacios.map((e) => (
+                                    <option key={e.id} value={String(e.id)}>
+                                        {e.nombre}
+                                    </option>
+                                ))}
+                            </select>
+                        </div>
 
-                    if (r.resCancelada) {
-                        estadoTexto = "Cancelada";
-                        estadoClass = styles.estadoCancelado;
-                    } else if (r.saldoPendiente !== null && r.saldoPendiente <= 0) {
-                        estadoTexto = "Reservado";
-                        estadoClass = styles.estadoReservado;
-                    } else {
-                        estadoTexto = "Pendiente";
-                        estadoClass = styles.estadoPendiente;
-                    }
+                        {/* Fila de acciones de filtros */}
+                        <div className={styles.filterActions}>
+                            <button
+                                className={styles.btnPrimary}
+                                onClick={() => void fetchReservas()}
+                                disabled={loading}
+                            >
+                                {loading ? "Buscando..." : "Aplicar filtros"}
+                            </button>
 
-                    return (
-                        <tr key={r.id}>
-                            <td>{r.fecha || "-"}</td>
-                            <td>{r.hora || "-"}</td>
-                            <td>{nombreEspacio}</td>
-                            {esAdminLike && <td>{usuarioDisplay}</td>}
-                            <td>{r.duracion}</td>
-                            <td>{r.cantidadPersonas}</td>
-                            <td>{r.impPagado ?? "-"}</td>
-                            <td>{r.impAPagar ?? "-"}</td>
-                            <td>{r.saldoPendiente ?? "-"}</td>
-                            <td className={styles.estadoCell}>
-                                <div className={styles.estadoWrap}>
-                                    <span className={estadoClass}>{estadoTexto}</span>
+                            <button
+                                className={styles.btnGhost}
+                                type="button"
+                                onClick={handleLimpiarFiltros}
+                            >
+                                Limpiar
+                            </button>
+                        </div>
 
-                                    {esAdminLike &&
-                                        !r.resCancelada &&
-                                        r.saldoPendiente !== null &&
-                                        r.saldoPendiente > 0 && (
-                                            <button
-                                                type="button"
-                                                className={styles.btnAbonar}
-                                                onClick={() => abrirModalAbono(r)}
-                                                disabled={loading}
-                                            >
-                                                Abonar
-                                            </button>
-                                        )}
-                                </div>
+                        {/* Reporte de Reservas*/}
+
+
+                        {/* Errores de espacios */}
+                        {errorEspacios && (
+                            <div className={styles.errorBar}>
+                                <div>{errorEspacios}</div>
+                            </div>
+                        )}
+                    </>
+                )}
+
+                {/* Resumen */}
+                <div style={{marginBottom: 8, fontSize: 13, color: "#ccc"}}>
+                    <strong>Total registros:</strong> {totalReservas} —{" "}
+                    <strong>Activas:</strong> {totalActivas} —{" "}
+                    <strong>Canceladas:</strong> {totalCanceladas}
+                </div>
+
+                {/* Tabla */}
+                <table className={styles.table}>
+                    <thead>
+                    <tr>
+                        <th>Fecha</th>
+                        <th>Hora</th>
+                        <th>Espacio</th>
+                        {esAdminLike && <th>ID Usu</th>}
+                        <th>Duración (h)</th>
+                        <th>Cant. pers</th>
+                        <th>Imp. pagado</th>
+                        <th>Imp. total</th>
+                        <th>Saldo Pend</th>
+                        <th>Estado Reserva</th>
+                        <th>Cancelar</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    {pageSlice.map((r) => {
+                        const nombreEspacio =
+                            r.espacioNombre ||
+                            (r.espacioId != null
+                                ? espaciosIndex.get(r.espacioId) ?? "-"
+                                : "-");
+
+                        const usuarioDisplay =
+                            r.usuarioId != null ? `#${r.usuarioId}` : "-";
+
+                        let estadoTexto: string;
+                        let estadoClass: string;
+
+                        if (r.resCancelada) {
+                            estadoTexto = "Cancelada";
+                            estadoClass = styles.estadoCancelado;
+                        } else if (r.saldoPendiente !== null && r.saldoPendiente <= 0) {
+                            estadoTexto = "Reservado";
+                            estadoClass = styles.estadoReservado;
+                        } else {
+                            estadoTexto = "Pendiente";
+                            estadoClass = styles.estadoPendiente;
+                        }
+
+                        return (
+                            <tr key={r.id}>
+                                <td>{r.fecha || "-"}</td>
+                                <td>{r.hora || "-"}</td>
+                                <td>{nombreEspacio}</td>
+                                {esAdminLike && <td>{usuarioDisplay}</td>}
+                                <td>{r.duracion}</td>
+                                <td>{r.cantidadPersonas}</td>
+                                <td>{r.impPagado ?? "-"}</td>
+                                <td>{r.impAPagar ?? "-"}</td>
+                                <td>{r.saldoPendiente ?? "-"}</td>
+                                <td className={styles.estadoCell}>
+                                    <div className={styles.estadoWrap}>
+                                        <span className={estadoClass}>{estadoTexto}</span>
+
+                                        {esAdminLike &&
+                                            !r.resCancelada &&
+                                            r.saldoPendiente !== null &&
+                                            r.saldoPendiente > 0 && (
+                                                <button
+                                                    type="button"
+                                                    className={styles.btnAbonar}
+                                                    onClick={() => abrirModalAbono(r)}
+                                                    disabled={loading}
+                                                >
+                                                    Abonar
+                                                </button>
+                                            )}
+                                    </div>
+                                </td>
+
+                                <td className={styles.accionesCell}>
+                                    {!r.resCancelada ? (
+                                        <button
+                                            type="button"
+                                            className={styles.btnCancelarReserva}
+                                            onClick={() => abrirModalCancelar(r)}
+                                            disabled={loading}
+                                        >
+                                            Cancelar
+                                        </button>
+                                    ) : esAdminLike ? (
+                                        <button
+                                            type="button"
+                                            className={styles.btnActivarReserva}
+                                            onClick={() => abrirModalActivar(r)}
+                                            disabled={loading}
+                                        >
+                                            Activar
+                                        </button>
+                                    ) : (
+                                        <span style={{fontSize: 12, color: "#777"}}>—</span>
+                                    )}
+                                </td>
+                            </tr>
+                        );
+                    })}
+
+                    {pageSlice.length === 0 && (
+                        <tr>
+                            <td colSpan={columnCount} className={styles.noData}>
+                                Sin resultados
                             </td>
+                        </tr>
+                    )}
+                    </tbody>
+                </table>
 
-                            <td className={styles.accionesCell}>
-                                {!r.resCancelada ? (
+                {/* Boton Reporte de Reservas */}
+                {esAdminLike && (
+                <div className={styles.reporte}>
+                    <button
+                        onClick={handleReporteReservas}
+                        className={styles.reportBtn}
+                        disabled={loading}
+                    >
+                        Descargar reporte
+                        <img src="/download.svg"/>
+                    </button>
+                </div>
+                )}
+
+                {/* Paginación */}
+                <div className={styles.pagination}>
+                    <button
+                        className={styles.pageBtn}
+                        disabled={pagina === 1}
+                        onClick={() => setPagina((p) => Math.max(1, p - 1))}
+                    >
+                        Anterior
+                    </button>
+                    <span className={styles.pageInfo}>
+          Página {pagina} de {totalPaginas}
+        </span>
+                    <button
+                        className={styles.pageBtn}
+                        disabled={pagina === totalPaginas}
+                        onClick={() => setPagina((p) => Math.min(totalPaginas, p + 1))}
+                    >
+                        Siguiente
+                    </button>
+                </div>
+
+                {/* Abono Reserva */}
+                {abonoReserva && (
+                    <div className={styles.overlay}>
+                        <div className={styles.modal}>
+                            <h2 className={styles.modalTitle}>
+                                Abonar reserva #{abonoReserva?.id}
+                            </h2>
+
+                            <p className={styles.modalText}>
+                                <strong>Espacio:</strong> {espacioNombreModal} —{" "}
+                                <strong>Fecha:</strong> {abonoReserva?.fecha || "-"} —{" "}
+                                <strong>Hora:</strong> {abonoReserva?.hora || "-"}
+                            </p>
+
+                            <form onSubmit={confirmarAbono}>
+                                <div className={styles.formGrid}>
+                                    <div className={styles.field}>
+                                        <span className={styles.label}>Importe total</span>
+                                        <span>{abonoReserva?.impAPagar ?? "-"}</span>
+                                    </div>
+                                    <div className={styles.field}>
+                                        <span className={styles.label}>Pagado hasta ahora</span>
+                                        <span>{abonoReserva?.impPagado ?? 0}</span>
+                                    </div>
+                                    <div className={`${styles.field} ${styles.colSpan2}`}>
+                                        <span className={styles.label}>Saldo pendiente</span>
+                                        <span>{abonoReserva?.saldoPendiente ?? 0}</span>
+                                    </div>
+
+                                    <div className={`${styles.field} ${styles.colSpan2}`}>
+                                        <label className={styles.label} htmlFor="abonoMonto">
+                                            Monto a abonar
+                                        </label>
+                                        <input
+                                            id="abonoMonto"
+                                            type="number"
+                                            min={0}
+                                            step="0.01"
+                                            className={styles.input}
+                                            value={abonoMonto}
+                                            onChange={(e) => setAbonoMonto(e.target.value)}
+                                        />
+                                        {abonoError && (
+                                            <span className={styles.errorDetail}>{abonoError}</span>
+                                        )}
+                                    </div>
+                                </div>
+
+                                <div
+                                    className={`${styles.modalActions} ${styles.modalActionsCenter}`}
+                                >
                                     <button
                                         type="button"
-                                        className={styles.btnCancelarReserva}
-                                        onClick={() => abrirModalCancelar(r)}
+                                        className={styles.btnGhost}
+                                        onClick={cerrarModalAbono}
                                         disabled={loading}
                                     >
                                         Cancelar
                                     </button>
-                                ) : esAdminLike ? (
                                     <button
-                                        type="button"
-                                        className={styles.btnActivarReserva}
-                                        onClick={() => abrirModalActivar(r)}
+                                        type="submit"
+                                        className={styles.btnPrimary}
                                         disabled={loading}
                                     >
-                                        Activar
+                                        {loading ? "Abonando..." : "Confirmar abono"}
                                     </button>
-                                ) : (
-                                    <span style={{fontSize: 12, color: "#777"}}>—</span>
-                                )}
-                            </td>
-                        </tr>
-                    );
-                })}
-
-                {pageSlice.length === 0 && (
-                    <tr>
-                        <td colSpan={columnCount} className={styles.noData}>
-                            Sin resultados
-                        </td>
-                    </tr>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
                 )}
-                </tbody>
-            </table>
 
-            {/* Paginación */}
-            <div className={styles.pagination}>
-                <button
-                    className={styles.pageBtn}
-                    disabled={pagina === 1}
-                    onClick={() => setPagina((p) => Math.max(1, p - 1))}
-                >
-                    Anterior
-                </button>
-                <span className={styles.pageInfo}>
-          Página {pagina} de {totalPaginas}
-        </span>
-                <button
-                    className={styles.pageBtn}
-                    disabled={pagina === totalPaginas}
-                    onClick={() => setPagina((p) => Math.min(totalPaginas, p + 1))}
-                >
-                    Siguiente
-                </button>
-            </div>
+                {/* Cancelar Reserva */}
+                {cancelReserva && (
+                    <div className={styles.overlay}>
+                        <div className={styles.modal}>
+                            <h2 className={styles.modalTitle}>
+                                Cancelar reserva #{cancelReserva?.id}
+                            </h2>
 
-            {/* Abono Reserva */}
-            {abonoReserva && (
-                <div className={styles.overlay}>
-                    <div className={styles.modal}>
-                        <h2 className={styles.modalTitle}>
-                            Abonar reserva #{abonoReserva?.id}
-                        </h2>
+                            <p className={styles.modalText}>
+                                <strong>Espacio:</strong> {espacioNombreModalCancel} —{" "}
+                                <strong>Fecha:</strong> {cancelReserva?.fecha || "-"} —{" "}
+                                <strong>Hora:</strong> {cancelReserva?.hora || "-"}
+                            </p>
 
-                        <p className={styles.modalText}>
-                            <strong>Espacio:</strong> {espacioNombreModal} —{" "}
-                            <strong>Fecha:</strong> {abonoReserva?.fecha || "-"} —{" "}
-                            <strong>Hora:</strong> {abonoReserva?.hora || "-"}
-                        </p>
+                            <p className={styles.modalText}>
+                                ¿Confirmás la cancelación de esta reserva? El espacio quedará
+                                liberado.
+                            </p>
 
-                        <form onSubmit={confirmarAbono}>
-                            <div className={styles.formGrid}>
-                                <div className={styles.field}>
-                                    <span className={styles.label}>Importe total</span>
-                                    <span>{abonoReserva?.impAPagar ?? "-"}</span>
-                                </div>
-                                <div className={styles.field}>
-                                    <span className={styles.label}>Pagado hasta ahora</span>
-                                    <span>{abonoReserva?.impPagado ?? 0}</span>
-                                </div>
-                                <div className={`${styles.field} ${styles.colSpan2}`}>
-                                    <span className={styles.label}>Saldo pendiente</span>
-                                    <span>{abonoReserva?.saldoPendiente ?? 0}</span>
-                                </div>
-
-                                <div className={`${styles.field} ${styles.colSpan2}`}>
-                                    <label className={styles.label} htmlFor="abonoMonto">
-                                        Monto a abonar
-                                    </label>
-                                    <input
-                                        id="abonoMonto"
-                                        type="number"
-                                        min={0}
-                                        step="0.01"
-                                        className={styles.input}
-                                        value={abonoMonto}
-                                        onChange={(e) => setAbonoMonto(e.target.value)}
-                                    />
-                                    {abonoError && (
-                                        <span className={styles.errorDetail}>{abonoError}</span>
-                                    )}
-                                </div>
-                            </div>
+                            {cancelError && (
+                                <div className={styles.errorDetail}>{cancelError}</div>
+                            )}
 
                             <div
                                 className={`${styles.modalActions} ${styles.modalActionsCenter}`}
@@ -845,112 +990,66 @@ export default function ReservasListadoPage() {
                                 <button
                                     type="button"
                                     className={styles.btnGhost}
-                                    onClick={cerrarModalAbono}
+                                    onClick={cerrarModalCancelar}
                                     disabled={loading}
                                 >
-                                    Cancelar
+                                    Volver
                                 </button>
                                 <button
-                                    type="submit"
-                                    className={styles.btnPrimary}
+                                    type="button"
+                                    className={styles.btnDanger}
+                                    onClick={confirmarCancelacion}
                                     disabled={loading}
                                 >
-                                    {loading ? "Abonando..." : "Confirmar abono"}
+                                    {loading ? "Cancelando..." : "Confirmar cancelación"}
                                 </button>
                             </div>
-                        </form>
-                    </div>
-                </div>
-            )}
-
-            {/* Cancelar Reserva */}
-            {cancelReserva && (
-                <div className={styles.overlay}>
-                    <div className={styles.modal}>
-                        <h2 className={styles.modalTitle}>
-                            Cancelar reserva #{cancelReserva?.id}
-                        </h2>
-
-                        <p className={styles.modalText}>
-                            <strong>Espacio:</strong> {espacioNombreModalCancel} —{" "}
-                            <strong>Fecha:</strong> {cancelReserva?.fecha || "-"} —{" "}
-                            <strong>Hora:</strong> {cancelReserva?.hora || "-"}
-                        </p>
-
-                        <p className={styles.modalText}>
-                            ¿Confirmás la cancelación de esta reserva? El espacio quedará
-                            liberado.
-                        </p>
-
-                        {cancelError && (
-                            <div className={styles.errorDetail}>{cancelError}</div>
-                        )}
-
-                        <div
-                            className={`${styles.modalActions} ${styles.modalActionsCenter}`}
-                        >
-                            <button
-                                type="button"
-                                className={styles.btnGhost}
-                                onClick={cerrarModalCancelar}
-                                disabled={loading}
-                            >
-                                Volver
-                            </button>
-                            <button
-                                type="button"
-                                className={styles.btnDanger}
-                                onClick={confirmarCancelacion}
-                                disabled={loading}
-                            >
-                                {loading ? "Cancelando..." : "Confirmar cancelación"}
-                            </button>
                         </div>
                     </div>
-                </div>
-            )}
+                )}
 
-            {/* Activar Reserva (solo admin) */}
-            {activarReserva && (
-                <div className={styles.overlay}>
-                    <div className={styles.modal}>
-                        <h2 className={styles.modalTitle}>
-                            Activar reserva #{activarReserva.id}
-                        </h2>
+                {/* Activar Reserva (solo admin) */}
+                {activarReserva && (
+                    <div className={styles.overlay}>
+                        <div className={styles.modal}>
+                            <h2 className={styles.modalTitle}>
+                                Activar reserva #{activarReserva.id}
+                            </h2>
 
-                        <p className={styles.modalText}>
-                            <strong>Espacio:</strong> {espacioNombreModalActivar} —{" "}
-                            <strong>Fecha:</strong> {activarReserva.fecha || "-"} —{" "}
-                            <strong>Hora:</strong> {activarReserva.hora || "-"}
-                        </p>
+                            <p className={styles.modalText}>
+                                <strong>Espacio:</strong> {espacioNombreModalActivar} —{" "}
+                                <strong>Fecha:</strong> {activarReserva.fecha || "-"} —{" "}
+                                <strong>Hora:</strong> {activarReserva.hora || "-"}
+                            </p>
 
-                        <p className={styles.modalText}>
-                            ¿Confirmás la activación de esta reserva? Volverá a quedar activa.
-                        </p>
+                            <p className={styles.modalText}>
+                                ¿Confirmás la activación de esta reserva? Volverá a quedar activa.
+                            </p>
 
-                        {activarError && (
-                            <div className={styles.errorDetail}>{activarError}</div>
-                        )}
+                            {activarError && (
+                                <div className={styles.errorDetail}>{activarError}</div>
+                            )}
 
-                        <div
-                            className={`${styles.modalActions} ${styles.modalActionsCenter}`}
-                        >
-                            <button
-                                type="button"
-                                className={styles.btnGhost}
-                                onClick={cerrarModalActivar}
-                                disabled={loading}
+                            <div
+                                className={`${styles.modalActions} ${styles.modalActionsCenter}`}
                             >
-                                Volver
-                            </button>
-                            <button
-                                type="button"
-                                className={styles.btnPrimary}
-                                onClick={confirmarActivacion}
-                                disabled={loading}
-                            >
-                                {loading ? "Activando..." : "Confirmar activación"}
-                            </button>
+                                <button
+                                    type="button"
+                                    className={styles.btnGhost}
+                                    onClick={cerrarModalActivar}
+                                    disabled={loading}
+                                >
+                                    Volver
+                                </button>
+                                <button
+                                    type="button"
+                                    className={styles.btnPrimary}
+                                    onClick={confirmarActivacion}
+                                    disabled={loading}
+                                >
+                                    {loading ? "Activando..." : "Confirmar activación"}
+                                </button>
+                            </div>
                         </div>
                     </div>
                 </div>
