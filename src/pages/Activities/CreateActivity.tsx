@@ -130,7 +130,6 @@ const CreateActivity = () => {
 
     const hoy = new Date();
     const fechaAct = new Date(formData.fecha);
-    const horaActividad = formData.hora;
     const fechaHoraActividad = new Date(`${formData.fecha}T${formData.hora}`);
     const costoNum = Number(formData.costo);
 
@@ -181,15 +180,6 @@ const CreateActivity = () => {
       return;
     }
 
-    if (formData.fecha && horaActividad) {
-      const [hh, mm] = horaActividad.split(":").map(Number);
-      fechaAct.setHours(hh, mm, 0, 0);
-
-      if (fechaAct < hoy) {
-        setError("La hora de la actividad no puede estar en el pasado.");
-        return;
-      }
-    }
     if (formData.fecha && formData.hora) {
       if (fechaHoraActividad < new Date()) {
         setError("La fecha y hora de la actividad no pueden estar en el pasado.");
@@ -329,6 +319,7 @@ const CreateActivity = () => {
             name="descripcion"
             value={formData.descripcion}
             onChange={handleChange}
+            required
           />
 
           <label>Objetivo:</label>
@@ -336,6 +327,7 @@ const CreateActivity = () => {
             name="objetivo"
             value={formData.objetivo}
             onChange={handleChange}
+            required
           />
 
           <label>Tipo de actividad:</label>
@@ -344,6 +336,7 @@ const CreateActivity = () => {
             value={formData.tipoActividad}
             onChange={handleChange}
             className={styles.select}
+            required
           >
             <option value="">Selecciona una opción</option>
             {tiposActividad.map((tipo) => (
@@ -359,6 +352,7 @@ const CreateActivity = () => {
             name="fecha"
             value={formData.fecha}
             onChange={handleChange}
+            required
           />
 
           <label>Hora:</label>
@@ -367,6 +361,7 @@ const CreateActivity = () => {
             name="hora"
             value={formData.hora}
             onChange={handleChange}
+            required
           />
 
           <label>Duración (horas):</label>
@@ -376,6 +371,7 @@ const CreateActivity = () => {
             placeholder="Ej: 2"
             value={formData.duracion}
             onChange={handleChange}
+            required
           />
 
           <label>Espacio:</label>
@@ -384,6 +380,7 @@ const CreateActivity = () => {
             value={formData.espacio}
             onChange={handleChange}
             className={styles.select}
+            required
           >
             <option value="">Selecciona un espacio</option>
             {espacios.map((esp) => (
@@ -423,6 +420,7 @@ const CreateActivity = () => {
             name="costo"
             value={formData.costo}
             onChange={handleChange}
+            required
           />
 
           <label>Tipo de pago:</label>
@@ -431,6 +429,7 @@ const CreateActivity = () => {
             value={formTipoPago}
             onChange={(e) => setFormTipoPago(e.target.value)}
             className={styles.select}
+            required
           >
             <option value="">Selecciona una opción</option>
             {tiposPago.map((pago) => (

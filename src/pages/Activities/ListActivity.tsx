@@ -288,6 +288,12 @@ const handleCostoChange = (value: string) => {
         setEditarError("La fecha de apertura no puede ser posterior a la fecha de la actividad.");
         return;
     }
+    if (formCosto === 0) {
+        setFormTipoPago("SIN_PAGO");
+    }
+    if (!formInscripcion) {
+        setFormFechaApertura("");
+    }
     const payload = {
         nombre: actividadSeleccionada.nombre,
         descripcion: formDescripcion,
@@ -541,13 +547,13 @@ const handleCostoChange = (value: string) => {
                                 <div className={styles.formRow}>
                                     <label className={styles.formFieldFlex1}>
                                         Tipo Actividad
-                                        <select value={formIdTipo} onChange={e => setFormIdTipo(Number(e.target.value))}>
+                                        <select value={formIdTipo} onChange={e => setFormIdTipo(Number(e.target.value))} required>
                                             {tipos.map(t => <option key={t.id} value={t.id}>{t.tipo_act_nombre}</option>)}
                                         </select>
                                     </label>
                                     <label className={styles.formFieldFlex1}>
                                         Espacio / Lugar
-                                        <select value={formIdEspacio} onChange={e => setFormIdEspacio(Number(e.target.value))}>
+                                        <select value={formIdEspacio} onChange={e => setFormIdEspacio(Number(e.target.value))} required>
                                             {espacios.map(e => <option key={e.id} value={e.id}>{e.nombre}</option>)}
                                         </select>
                                     </label>
@@ -555,22 +561,22 @@ const handleCostoChange = (value: string) => {
 
                                 <label>
                                     Descripción
-                                    <textarea value={formDescripcion} onChange={e => setFormDescripcion(e.target.value)} />
+                                    <textarea value={formDescripcion} onChange={e => setFormDescripcion(e.target.value)} required />
                                 </label>
                                 
                                 <label>
                                     Objetivo
-                                    <textarea value={formObjetivo} onChange={e => setFormObjetivo(e.target.value)} />
+                                    <textarea value={formObjetivo} onChange={e => setFormObjetivo(e.target.value)} required />
                                 </label>
 
                                 <div className={styles.formRow}>
                                     <label className={styles.formFieldFlex1}>
                                         Fecha Actividad
-                                        <input type="date" value={formFechaAct} onChange={e => setFormFechaAct(e.target.value)} />
+                                        <input type="date" value={formFechaAct} onChange={e => setFormFechaAct(e.target.value)} required/>
                                     </label>
                                     <label className={styles.formFieldFlex1}>
                                         Hora
-                                        <input type="time" step="1" value={formHoraAct} onChange={e => setFormHoraAct(e.target.value)} />
+                                        <input type="time" step="1" value={formHoraAct} onChange={e => setFormHoraAct(e.target.value)} required />
                                     </label>
                                 </div>
 
@@ -581,10 +587,11 @@ const handleCostoChange = (value: string) => {
                                         type="number"
                                         value={formCosto}
                                         onChange={(e) => handleCostoChange(e.target.value)}
+                                        required
                                         /></label>
                                     <label className={styles.formFieldFlex1}>
                                         Duración (hs)
-                                        <input type="number" value={formDuracion} onChange={e => setFormDuracion(Number(e.target.value))} />
+                                        <input type="number" value={formDuracion} onChange={e => setFormDuracion(Number(e.target.value))} required/>
                                     </label>
                                 </div>
 
@@ -593,6 +600,7 @@ const handleCostoChange = (value: string) => {
                                         Tipo Pago
                                         <select
                                             value={formTipoPago ?? ""}
+                                            required
                                             onChange={(e) =>
                                                 setFormTipoPago(e.target.value === "" ? "SIN_PAGO" : e.target.value)}>
                                             <option value="EFECTIVO">Efectivo</option>
