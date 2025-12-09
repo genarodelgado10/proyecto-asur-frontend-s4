@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import styles from "./EspaciosListadoPage.module.css";
+import styles from "@/pages/Spaces/ListSpace/EspaciosListadoPage.module.css";
 import { motion } from "framer-motion";
 import type { Usuario } from "@/types/UsuarioResponse";
 import { obtainUserAuth } from "@/api/authService";
@@ -10,7 +10,7 @@ import {
     isApiEspacioArray,
     mapApiToEspacio,
     type Espacio,
-} from "./espaciosShared";
+} from "@/pages/Spaces/espaciosShared";
 import Navbar from "@/components/Navbar";
 
 const API_BASE = "http://localhost:8080";
