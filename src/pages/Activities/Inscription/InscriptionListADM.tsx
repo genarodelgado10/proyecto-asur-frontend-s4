@@ -92,6 +92,8 @@ export default function InscriptionListADM(){
 
         
   useEffect(()=>{
+        if (!inscriptions) return;
+
             inscriptions?.forEach(i => {
             if(i.idActividad && !activitiesMap[i.idActividad]){
                 fetchGETActivity(i.idActividad);
@@ -99,14 +101,15 @@ export default function InscriptionListADM(){
             if(i.idUsuario && !usuariosMap[i.idUsuario]){
                 fetchGETUser(i.idUsuario);
             }
+        });
+        }, [inscriptions]);
+        useEffect(() => {
             Object.values(activitiesMap).forEach(a =>{
                 if (a.idTipoActividad && !tiposMap[a.idTipoActividad]) {
                 fetchGetActivityType(a.idTipoActividad);
             }
             })
-            
-        });
-        }, [inscriptions, activitiesMap, usuariosMap, tiposMap]);
+        },[activitiesMap])
 
 
 
