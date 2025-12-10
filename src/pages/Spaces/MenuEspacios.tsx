@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import styles from "./MenuSpaces.module.css";
 import Navbar from '@/components/Navbar';
+import { motion } from "framer-motion";
 
 
 import { obtainUserAuth, isUserAuth } from "@/api/authService";
@@ -85,7 +86,10 @@ export default function MenuEspacios() {
         <>
         <Navbar/>
         <div className={styles.page}>
-            <div className={styles.card}>
+            <motion.div className={styles.card}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.2 }}>
                 <div className={styles.header}>
                     <button
                         className={styles.backBtn}
@@ -137,7 +141,7 @@ export default function MenuEspacios() {
 
                 </div>
             </div>
-        </div>
+        </motion.div>
         </div>
         </>
         

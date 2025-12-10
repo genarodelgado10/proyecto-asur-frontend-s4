@@ -1,5 +1,6 @@
 import { useState, useEffect, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
+import { motion } from "framer-motion";
 import {
   listarFuncionalidades,
   bajaLogicaFuncionalidad,
@@ -92,7 +93,10 @@ export default function FunctionalitiesList() {
 
   return (
     <div className={styles.page}>
-      <div className={styles.card}>
+      <motion.div className={styles.card}
+      initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.2 }}>
         <img src={logo} alt="Logo ASUR" className={styles.logo} />
         <h1 className={styles.title}>Listado de Funcionalidades</h1>
 
@@ -218,7 +222,7 @@ export default function FunctionalitiesList() {
             </div>
           </div>
         )}
-      </div>
+      </motion.div>
     </div>
   );
 }

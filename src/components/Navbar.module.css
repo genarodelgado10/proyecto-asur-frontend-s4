@@ -1,92 +1,107 @@
-.headerNav {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 100;
-  width: 100%;
-  backdrop-filter: saturate(130%) blur(8px);
-  background: linear-gradient(
-    180deg,
-    rgba(30, 30, 30, 0.95),
-    rgba(15, 15, 15, 0.95)
-  );
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+.headerNav, .navContainer, .logoNav, .logoNav img, .navCenter, .userNav,
+.username, .a, .cerrar, .modaloverlay, .modal, .modalbuttons,
+.cancelar, .confirmar, .userMenu, .avatarButton, .avatarCircle,
+.userDropdown, .userDropdownItem, .userDropdownHeader {
+    user-select: none;
 }
 
+.userDropdownName {
+    user-select: text;
+}
+
+.headerNav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    width: 100%;
+    backdrop-filter: saturate(130%) blur(8px);
+    background: linear-gradient(180deg, rgba(30,30,30,0.95), rgba(15,15,15,0.95));
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.6);
+}
 
 .navContainer {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  min-height: 45px;
-  gap: 20px;
-  padding: 10px 20px;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    min-height: 45px;
+    gap: 20px;
+    padding: 10px 20px;
 }
-.logoNav{
-  justify-self: start;
 
+.logoNav {
+    justify-self: start;
+    cursor: pointer;
 }
+
 .logoNav img {
-  height: 40px;
-  width: auto;
-  transition: 0.2s ease;
+    height: 40px;
+    width: auto;
+    transition: 0.2s ease;
 }
-.logoNav:hover img{
-  transform: scale(1.1);
+
+.logoNav:hover img {
+    transform: scale(1.1);
 }
 
 .navCenter {
-  display: flex;
-  gap: 45px;
-  justify-self: center;
+    display: flex;
+    gap: 45px;
+    justify-self: center;
 }
 
 .userNav {
-  justify-self: end;
+    justify-self: end;
 }
 
 .username {
-  font-size: 16px;
-  transition: 0.2s ease;
-  cursor: pointer;
-  font-weight: 600;
+    font-size: 16px;
+    transition: 0.2s ease;
+    cursor: pointer;
+    font-weight: 600;
 }
-.username:hover{
-  color: rgb(150,150,150);
+
+.username:hover {
+    color: rgb(150,150,150);
 }
-.a{
-  cursor: pointer;
-  color: white;
-  transition: 0.2s ease;
+
+.a {
+    cursor: pointer;
+    color: white;
+    transition: 0.2s ease;
 }
-.a:hover{
-  transform: scale(1.1);
-  color: rgb(150,150,150);
+
+.a:hover {
+    transform: scale(1.1);
+    color: rgb(150,150,150);
 }
-.cerrar{
-  font-size: 15px;
-  display: block;
-  margin: 0;
-  cursor: pointer;
+
+.cerrar {
+    font-size: 15px;
+    display: block;
+    margin: 0;
+    cursor: pointer;
 }
-.modaloverlay{
-  position:fixed;
-  display: flex;
-  width: 100vw;
-  height: 100vh;
-  transition: 0.2s ease;
-  animation: fadeOverlay 0.2s ease-out;
-  backdrop-filter: blur(6px);
-  z-index: 999;
-  justify-content: center;
-  align-items: center;
-  top: 0;
-  left: 0;
-  background: rgba(0, 0, 0, 0.5);
+
+.modaloverlay {
+    position: fixed;
+    display: flex;
+    width: 100vw;
+    height: 100vh;
+    transition: 0.2s ease;
+    animation: fadeOverlay 0.2s ease-out;
+    backdrop-filter: blur(6px);
+    z-index: 999;
+    justify-content: center;
+    align-items: center;
+    top: 0;
+    left: 0;
+    background: rgba(0,0,0,0.5);
 }
-.modal{
+
+.modal {
     background: #1e1e1e;
     padding: 24px;
     border-radius: 12px;
@@ -96,43 +111,141 @@
     box-shadow: 0 0 20px rgba(0,0,0,0.3);
     animation: fadeInScale 0.18s ease-out;
 }
-.modalbuttons{
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 15px;
+
+.modalbuttons {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
 }
-.cancelar{
-  width: 125px;
-  transition: 0.2s ease;
-  border: 1px solid transparent;
-  background: #555;
+
+.cancelar {
+    width: 125px;
+    transition: 0.2s ease;
+    border: 1px solid transparent;
+    background: #555;
 }
-.cancelar:hover{
-  background: #666;
-  border-color: white;
+
+.cancelar:hover {
+    background: #666;
+    border-color: white;
 }
-.confirmar{
-  background: #e11d48;
-  width: 125px;
-  border: 1px solid transparent;
-  transition: 0.2s ease;
+
+.confirmar {
+    background: #e11d48;
+    width: 125px;
+    border: 1px solid transparent;
+    transition: 0.2s ease;
 }
-.confirmar:hover{
-  background: #be123c;
-  border-color: white;
+
+.confirmar:hover {
+    background: #be123c;
+    border-color: white;
 }
+
 @keyframes fadeInScale {
-    0% {
-        opacity: 0;
-        transform: scale(0.85);
-    }
-    100% {
-        opacity: 1;
-        transform: scale(1);
-    }
+    0% { opacity: 0; transform: scale(0.85); }
+    100% { opacity: 1; transform: scale(1); }
 }
+
 @keyframes fadeOverlay {
     from { opacity: 0; }
     to { opacity: 1; }
+}
+
+.userMenu {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.avatarButton {
+    border: none;
+    background: none;
+    padding: 0;
+    cursor: pointer;
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+    border-radius: 9999px;
+}
+
+.avatarButton:hover,
+.avatarButton:active,
+.avatarButton:focus-visible,
+.avatarButton:focus {
+    background: none;
+    outline: none;
+    box-shadow: none;
+}
+
+.avatarCircle {
+    width: 32px;
+    height: 32px;
+    border-radius: 9999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 15px;
+    color: #ffffff;
+    padding: 4px;
+    text-transform: uppercase;
+    background: inherit;
+    box-shadow: 0 0 0 2px rgba(255,255,255,0.12);
+    transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+}
+
+.avatarButton:hover .avatarCircle {
+    transform: scale(1.04);
+    box-shadow: 0 0 0 3px rgba(255,255,255,0.16);
+}
+
+.userDropdown {
+    position: absolute;
+    right: 0;
+    top: 42px;
+    min-width: 160px;
+    background: #292929;
+    border-radius: 12px;
+    padding: 8px;
+    box-shadow: 0 18px 45px rgba(0,0,0,0.65);
+    border: 1px solid rgba(255,255,255,0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    animation: fadeInScale 0.16s ease-out;
+    z-index: 150;
+}
+
+.userDropdownItem {
+    width: 100%;
+    border: none;
+    background: transparent;
+    color: #e5e7eb;
+    font-size: 14px;
+    text-align: left;
+    padding: 8px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease, transform 0.1s ease;
+}
+
+.userDropdownItem:hover {
+    background: rgba(55,65,81,0.95);
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
+.userDropdownHeader {
+    padding: 8px 10px 11px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    margin-bottom: 4px;
+}
+
+.userDropdownName {
+    font-size: 14px;
+    font-weight: 600;
+    color: #f9fafb;
+    white-space: nowrap;
+    user-select: text;
 }

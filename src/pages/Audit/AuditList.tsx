@@ -1,6 +1,8 @@
 import { useState, useEffect, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import Navbar from "@/components/Navbar";
+import { motion } from "framer-motion";
+
 import styles from "./AuditList.module.css";
 
 import {
@@ -217,7 +219,10 @@ export default function AuditList() {
   return (
     <>
       <Navbar />
-      <div className={styles.page}>
+      <motion.div className={styles.page}
+      initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.2 }}>
         <div className={styles.card}>
           <img src={logo} alt="Logo ASUR" className={styles.logo} />
           <h1 className={styles.title}>Listado de Auditoría</h1>
@@ -368,7 +373,7 @@ export default function AuditList() {
             </>
           )}
         </div>
-      </div>
+      </motion.div>
     </>
   );
 }

@@ -3,6 +3,8 @@ import styles from "./InscriptionList.module.css"
 import type {ActividadResponse} from "@/types/ActividadResponse.ts";
 import Navbar from "@/components/Navbar";
 import { useNavigate } from "react-router-dom";
+import { AnimatePresence, motion } from "framer-motion";
+
 
 export default function InscriptionList(){
     const [page, setPage] = useState(1);
@@ -62,7 +64,10 @@ const fetchGetSpace = async (id: number) => {
     return(
         <>
         <Navbar />
-        <div className={styles.div}>
+        <motion.div className={styles.div}
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.2 }}>
             <h1>Mis Inscripciones</h1>
                 {actividadesPaginadas ? (
                 <>
@@ -82,7 +87,11 @@ const fetchGetSpace = async (id: number) => {
                     <tbody>
                         {actividadesPaginadas.map(activity =>(
                             <>
-                            <tr className={`${styles.tr} ${activity.estado == false ? styles.blocked : ''}`}>
+                            <AnimatePresence>
+                                <motion.tr className={`${styles.tr} ${activity.estado == false ? styles.blocked : ''}`}
+                                initial={{ opacity: 0, y: 10 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                transition={{ duration: 0.2 }}>
                                 <td className={styles.td}>{activity.nombre}</td>
                                 <td className={styles.td}>{activity.fecha}</td>
                                 <td className={styles.td}>{activity.hora}</td>
@@ -93,7 +102,9 @@ const fetchGetSpace = async (id: number) => {
                                 <td className={styles.td}>
                                     <button onClick={() => {handleDetails(activity)}} className={styles.selectBtn}>Detalles</button>
                                 </td>
-                            </tr>
+                            </motion.tr>
+                            </AnimatePresence>
+                            
                             </>
                         ))}
                     </tbody>
@@ -111,7 +122,7 @@ const fetchGetSpace = async (id: number) => {
                         <button onClick={() => setPage(p => Math.min(p + 1, paginasTotales))} disabled={page === paginasTotales || paginasTotales === 0} className={styles.pageBtn}>Siguiente pagina</button>
                     </div>
                 </div>
-                </div>
+                </motion.div>
         </>
     );
 }

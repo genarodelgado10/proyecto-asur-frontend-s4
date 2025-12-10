@@ -1,6 +1,8 @@
 import { useNavigate } from "react-router-dom";
 import styles from "./AuditMenu.module.css";
 import Navbar from "@/components/Navbar";
+import { motion } from "framer-motion";
+
 
 export default function AuditMenu() {
   const navigate = useNavigate();
@@ -9,7 +11,10 @@ export default function AuditMenu() {
   return (
     <>
       <Navbar />
-      <div className={styles.page}>
+      <motion.div className={styles.page}
+      initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.2 }}>
         <div className={styles.card}>
           <img src={logo} alt="Logo ASUR" className={styles.logo} />
 
@@ -24,7 +29,7 @@ export default function AuditMenu() {
             </button>
           </div>
         </div>
-      </div>
+      </motion.div>
     </>
   );
 }

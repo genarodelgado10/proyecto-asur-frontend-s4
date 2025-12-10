@@ -1,7 +1,9 @@
 import styles from "@/pages/activities/Inscription/ActivityDetails.module.css"
 import type { ActividadResponse } from "@/types/ActividadResponse";
 import { useEffect, useState } from "react";
-import type { TipoActividad } from "@/types/TipoActividadRsp";
+import { motion } from "framer-motion";
+
+import type { TipoActividadRsp } from "@/types/TipoActividadRsp";
 import type { EspacioResponse } from "@/types/EspacioResponse";
 const API_BASE = import.meta.env.VITE_API_BASE;
 
@@ -13,7 +15,7 @@ interface ActivityDetailsProps{
 
 export default function ActivityDetails({activity, onFinish}): ActivityDetailsProps {
     
-    const [tipoActividad, setTipoActividad] = useState<TipoActividad>();
+    const [tipoActividad, setTipoActividad] = useState<TipoActividadRsp>();
     const [espacio, setEspacio] = useState<EspacioResponse>();
     
     const fetchGetActivityType = async (id : number) => {
@@ -37,7 +39,10 @@ export default function ActivityDetails({activity, onFinish}): ActivityDetailsPr
     }, [activity]);
     return(
         <>
-            <div className={styles.data}>
+            <motion.div className={styles.data}
+            initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.2 }}>
                 <div className={styles.izq}>
                 <p className={styles.desc}>Nombre de la actividad</p>
             <div className={styles.info}><p className={styles.p}>{activity.nombre}</p></div>
@@ -63,7 +68,7 @@ export default function ActivityDetails({activity, onFinish}): ActivityDetailsPr
             <div className={styles.info}><p className={styles.p}>{activity.fechaInscripcion}</p></div>
             </div>
                 
-            </div>
+            </motion.div>
         <div className={styles.btns}>
                 <button onClick={onFinish} className={styles.inscrBtn}>Inscribirse</button>
             </div>

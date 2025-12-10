@@ -1,6 +1,7 @@
 import styles from "@/pages/Activities/Inscription/Confirm.module.css"
 import type { ActividadResponse } from "@/types/ActividadResponse";
 import { useEffect, useState } from "react";
+import { motion } from "framer-motion";
 
 const API_BASE = import.meta.env.VITE_API_BASE;
 
@@ -10,14 +11,13 @@ interface ConfirmProps {
 }
 
 export default function Confirm({ activity, onFinish }: ConfirmProps) {
-  const [idActividad, setIdActividad] = useState<number | null>(null);
+  const [idActividad, setIdActividad] = useState<number | null>();
 
   const fetchGETActivity = async (name: string) => {
     try {
       const res = await fetch(`${API_BASE}/actividades/obtenerID?nombre=${name}`, {
         credentials: "include",
       });
-
       const data = await res.json();
       setIdActividad(data.idActividad);
     } catch (err: unknown) {
@@ -58,7 +58,10 @@ export default function Confirm({ activity, onFinish }: ConfirmProps) {
   }, [activity]);
 
   return (
-    <div className={styles.div}>
+    <motion.div className={styles.div}
+    initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.2 }}>
       <h1 className={styles.h1}>¿Desea realizar la inscripción?</h1>
 
 
@@ -66,6 +69,6 @@ export default function Confirm({ activity, onFinish }: ConfirmProps) {
         <button onClick={handleConfirm} className={styles.confirm}>Confirmar</button>
         <button className={styles.cancel} onClick={onFinish}>Cancelar</button>
       </div>
-    </div>
+    </motion.div>
   );
 }

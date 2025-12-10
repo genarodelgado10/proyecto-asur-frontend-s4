@@ -1,6 +1,8 @@
 import type { ActividadResponse } from "@/types/ActividadResponse";
 import styles from "@/pages/Activities/Inscription/Activitylist.module.css"
 import { useEffect, useState } from "react";
+import {AnimatePresence, motion } from "framer-motion";
+
 import type { EspacioResponse } from "@/types/EspacioResponse";
 import type { TipoActividadRsp } from "@/types/TipoActividadRsp";
     interface ActivityListProps {
@@ -81,18 +83,23 @@ const fetchGetSpace = async (id: number) => {
                     <tbody>
                         {actividadesPaginadas.map(activity =>(
                             <>
-                            <tr className={styles.tr}>
+                            <AnimatePresence>
+                                <motion.tr className={styles.tr}
+                                initial={{ opacity: 0, y: 10 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                transition={{ duration: 0.2 }}>
                                 <td className={styles.td}>{activity.nombre}</td>
                                 <td className={styles.td}>{activity.fecha}</td>
                                 <td className={styles.td}>{activity.hora}</td>
-                                <td className={styles.td}>{activity.duracion}</td>
+                                <td className={styles.td}>{activity.duracion} Horas</td>
                                 <td className={styles.td}>{espaciosMap[activity.idEspacio]?.nombre ?? "Cargando..."}</td>
                                 <td className={styles.td}>{tiposMap[activity.idTipoActividad]?.tipo_act_nombre ?? "Cargando..."}</td>
-                                <td className={styles.td}>{activity.costo}</td>
+                                <td className={styles.td}>${activity.costo}</td>
                                 <td className={styles.td}>
                                     <button onClick={() => {onSelect(activity)}} className={styles.selectBtn}>Seleccionar</button>
                                 </td>
-                            </tr>
+                            </motion.tr>
+                            </AnimatePresence>
                             </>
                         ))}
                     </tbody>

@@ -1,24 +1,23 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { Routes, Route,useLocation } from "react-router-dom";
 import ProtectedRoute from "./middleware/ProtectedRoute";
 
 
-import LoginPage from "./pages/login/LoginPage";
-import PasswordReset from "./pages/passwordRestart/PasswordRestart";
-import CreateUser from "./pages/CreateUser/CreateUser";
+import LoginPage from "./pages/User/login/LoginPage.tsx";
+import PasswordReset from "./pages/User/passwordRestart/PasswordRestart.tsx";
+import CreateUser from "./pages/User/CreateUser/CreateUser.tsx";
 import MenuPrincipal from "./pages/MenuPrincipal/MenuPrincipal";
-import CreateSpace from "./pages/CreateSpace/CreateSpace";
-import CreatedSpace from "./pages/CreateSpace/Created";
+import CreateSpace from "./pages/Spaces/CreateSpace/CreateSpace.tsx";
+import CreatedSpace from "./pages/Spaces/CreateSpace/Created.tsx";
 import MenuEspacios from "./pages/Spaces/MenuEspacios";
-import ReserveSpace from "./pages/Spaces/ReserveSpace";
-import DatosPropios from "./pages/DatosPropios/DatosPropios.tsx";
-import UsuariosListadoPage from "./pages/ListUsers/UsuariosListadoPage";
-import Created from "./pages/CreateUser/Created";
-import TokenValidate from "./pages/passwordRestart/TokenValidate";
-import NewPassword from "./pages/passwordRestart/NewPassword";
+import ReserveSpace from "./pages/Spaces/Reserve/ReserveSpace";
+import DatosPropios from "./pages/User/DatosPropios/DatosPropios.tsx";
+import UsuariosListadoPage from "./pages/User/ListUsers/UsuariosListadoPage";
+import Created from "./pages/User/CreateUser/Created";
+import TokenValidate from "./pages/User/passwordRestart/TokenValidate.tsx";
+import NewPassword from "./pages/User/passwordRestart/NewPassword.tsx";
 import Inicial from "./pages/inicial/Inicial";
 import Unauthorized from "./pages/error/Unauthorized/Unauthorized";
-import Me from "./pages/Me/Me";
-import Sessionended from "./pages/error/ended-session/Ended-session";
+import Me from "./pages/User/Me/Me";
 
 // --- Profiles ---
 import ProfilesMenu from "./pages/Profiles/ProfilesMenu";
@@ -26,8 +25,8 @@ import ProfilesCreate from "./pages/Profiles/ProfilesCreate";
 import ProfilesList from "./pages/Profiles/ProfilesList";
 import ProfilesEdit from "./pages/Profiles/ProfilesEdit";
 
-import EspaciosListadoPage from "./pages/Spaces/EspaciosListadoPage";
-import ReservasListadoPage from "./pages/Spaces/ReserveListadoPage";
+import EspaciosListadoPage from "./pages/Spaces/ListSpace/EspaciosListadoPage.tsx";
+import ReservasListadoPage from "./pages/Spaces/Reserve/ReserveListadoPage";
 
 
 // --- Profiles Access Functionalities ---
@@ -55,11 +54,14 @@ import "./index.css";
 import InscriptionList from "./pages/Activities/Inscription/InscriptionList.tsx";
 import Details from "./pages/Activities/Inscription/Details.tsx";
 import CreateInscription from "./pages/Activities/Inscription/CreateInscription.tsx";
+import InscriptionListADM from "./pages/Activities/Inscription/InscriptionListADM.tsx";
+import Layout from "./components/FramerMotion/Layout.tsx";
 
 export default function App() {
+  const location = useLocation();
   return (
-      <BrowserRouter>
-        <Routes>
+      <Layout>
+        <Routes location={location} key={location.pathname}>
 
         {/* comunes */}
         <Route path="/" element={<Inicial />} />
@@ -85,14 +87,6 @@ export default function App() {
         <Route path="/reset/token" element={<TokenValidate />} />
         <Route path="/reset/end" element={<NewPassword />} />
         <Route path="/error/unauthorized" element={<Unauthorized />} />
-        <Route path="/error/expired" element={<Sessionended />} />
-
-          {/* registro y errores */}
-          <Route path="/register/finish" element={<Created />} />
-          <Route path="/reset/token" element={<TokenValidate />} />
-          <Route path="/reset/end" element={<NewPassword />} />
-          <Route path="/error/unauthorized" element={<Unauthorized />} />
-          <Route path="/error/expired" element={<Sessionended />} />
 
           {/* usuarios (usa siempre la misma ruta) */}
           <Route path="/user/list" element={<ProtectedRoute element={<UsuariosListadoPage />} roles={["ADMIN", "AUXILIAR_ADMINISTRATIVO"]}/>} />
@@ -103,7 +97,7 @@ export default function App() {
           <Route path="/profiles" element={<ProtectedRoute element={<ProfilesMenu />} roles={["ADMIN"]}/>} />
           <Route path="/profiles/new" element={<ProtectedRoute element={<ProfilesCreate />} roles={["ADMIN"]}/>} />
           <Route path="/profiles/list" element={<ProtectedRoute element={<ProfilesList />} roles={["ADMIN"]}/>} />
-          <Route path="/profiles/id/edit" element={<ProtectedRoute element={<ProfilesEdit />} roles={["ADMIN"]}/>} />
+          <Route path="/profiles/:id/edit" element={<ProtectedRoute element={<ProfilesEdit />} roles={["ADMIN"]}/>} />
 
           {/* accesos de funcionalidades */}
           <Route path="/profiles/access" element={<ProtectedRoute element={<ProfilesAccessMenu />} roles={["ADMIN"]}/>} />
@@ -120,6 +114,7 @@ export default function App() {
           <Route path="/activity" element={<ProtectedRoute element={<MenuActivity />}/>} />
           <Route path="/activity/create" element={<ProtectedRoute element={<CreateActivity />} roles={["ADMIN", "AUXILIAR_ADMINISTRATIVO"]}/>} />
           <Route path="/activity/inscription/create" element={<ProtectedRoute element={<CreateInscription />}/>}/>
+          <Route path="/activity/inscription/list" element={<ProtectedRoute element={<InscriptionListADM />} roles={["ADMIN", "AUXILIAR_ADMINISTRATIVO"]}/>}/>
           <Route path="/activity/list" element={<ProtectedRoute element={<ListActivity />}/>} />
           <Route path="/activity/inscription/me" element={<ProtectedRoute element={<InscriptionList/>}/>}/>
           <Route path="/activity/inscription/info" element={<ProtectedRoute element={<Details/>}/>}/>
@@ -134,6 +129,6 @@ export default function App() {
 
 
         </Routes>
-      </BrowserRouter>
+      </Layout>
   );
 }
